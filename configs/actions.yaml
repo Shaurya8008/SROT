@@ -1,0 +1,9 @@
+# Phase 8: dominant source -> recommended action text
+threshold: 0.35
+max_ratio: 1.35
+actions:
+  Traffic: "Traffic exhaust leads here. Stagger peak-hour traffic, enforce PUC checks, add bus priority on this corridor."
+  Dust: "Dust leads here. Mechanical sweeping and sprinkling will actually help. Check construction sites for covers."
+  Burning: "Local burning is high. Inspect waste/biomass fires in this ward; sprinkling will not help against smoke."
+  Industry: "An industrial source stands out. Send an enforcement inspection to units in this ward."
+  Regional smoke: "Upwind smoke dominates. Local sprinkling will not help; issue a health advisory and protect sensitive groups."

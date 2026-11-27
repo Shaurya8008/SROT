@@ -63,8 +63,8 @@ srot/
 ## Quickstart
 
 ```bash
-# 1. environment (Python 3.11+)
-python3.11 -m venv .venv
+# 1. environment (Python 3.13 used for validation)
+python3.13 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 

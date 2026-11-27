@@ -1,0 +1,30 @@
+city: Delhi
+seed: 42
+
+# Delhi + NCR study box (lon/lat). Verify against your ward file.
+bbox: {west: 76.80, south: 28.38, east: 77.40, north: 28.92}
+
+# One winter season is the minimum; adjust to the data you can actually get.
+period: {start: "2025-10-01", end: "2026-02-28"}
+
+crs: {storage: "EPSG:4326", metric: "EPSG:32643"}   # UTM 43N covers Delhi
+
+wards:
+  path: data/raw/wards/delhi_wards.geojson          # 2022 MCD ward boundaries, converted from OpenCity KML
+  id_col: Ward_No
+  name_col: WardName
+
+stations:
+  cpcb_dir: data/raw/cpcb                           # CPCB CSVs; flat or <year>/site_*.csv (Kaggle export)
+  meta_csv: configs/stations_meta.csv               # columns: station_id, station_name, lat, lon
+  use_openaq: false                                 # needs OPENAQ_API_KEY in .env
+
+fires:
+  source: VIIRS_SNPP_SP                             # _SP = archive, _NRT = near-real-time
+  # Upwind source region: Punjab, Haryana, western UP, Delhi (verify coverage)
+  bbox: {west: 73.5, south: 27.0, east: 79.0, north: 32.5}
+
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed

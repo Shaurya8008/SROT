@@ -1,0 +1,60 @@
+station_id,station_name,lat,lon
+site_5024,Alipur,28.797,77.133
+site_301,Anand Vihar,28.646,77.316
+site_1420,Ashok Vihar,28.695,77.181
+site_108,Aya Nagar,28.47,77.133
+site_1560,Bawana,28.799,77.034
+site_104,Burari Crossing,28.727,77.202
+site_103,CRRI Mathura Road,28.58,77.25
+site_118,DTU,28.75,77.117
+site_1421,Dr. Karni Singh Shooting Range,28.498,77.267
+site_106,IGI Airport (T3),28.556,77.1
+site_114,IHBAS Dilshad Garden,28.684,77.315
+site_117,ITO,28.629,77.241
+site_1423,Jahangirpuri,28.733,77.162
+site_1424,Jawaharlal Nehru Stadium,28.583,77.234
+site_5395,Lodhi Road,28.58,77.227
+site_1425,Major Dhyan Chand National Stadium,28.612,77.237
+site_122,Mandir Marg,28.637,77.2
+site_1561,Mundka,28.683,77.033
+site_115,NSIT Dwarka,28.61,77.033
+site_1427,Najafgarh,28.609,76.98
+site_1426,Narela,28.852,77.092
+site_1429,Nehru Nagar,28.567,77.25
+site_105,North Campus DU,28.688,77.21
+site_1428,Okhla Phase-2,28.55,77.27
+site_1431,Patparganj,28.623,77.287
+site_125,Punjabi Bagh,28.664,77.131
+site_107,Pusa,28.639,77.164
+site_124,R K Puram,28.566,77.18
+site_1430,Rohini,28.732,77.12
+site_113,Shadipur,28.651,77.155
+site_119,Sirifort,28.55,77.215
+site_1432,Sonia Vihar,28.713,77.25
+site_1562,Sri Aurobindo Marg,28.535,77.2
+site_1435,Vivek Vihar,28.672,77.315
+site_1434,Wazirpur,28.7,77.165
+site_1422,Dwarka Sector 8,28.571,77.072
+site_1563,Pusa DPCC,28.639,77.164
+daqi_chandni_chowk,Chandni Chowk,28.656756,77.227234
+daqi_imd_lodhi_road,IMD Lodhi Road,28.595528,77.225749
+daqi_maidan_garhi,Maidan Garhi,28.475672,77.213538
+daqi_chhawla,Chhawla,28.553573,76.993845
+daqi_ghummanhera,Ghummanhera,28.534762,76.91609
+daqi_tikri_kalan,Tikri Kalan,28.67518,76.980506
+daqi_uttam_nagar,Uttam Nagar,28.6375265,77.0571176
+daqi_nih_narela,NIH Narela,28.858447,77.095248
+daqi_karala,Karala,28.7313303,77.0402585
+daqi_jharoda_kalan,Jharoda Kalan,28.645274,76.956375
+daqi_talkatora_garden,Talkatora Garden,28.62181,77.1944633
+daqi_nangloi,Nangloi,28.6835525,77.0742812
+daqi_ghoga,Ghoga,28.818435,77.057932
+daqi_ignou_maidan_garhi,IGNOU_Maidan Garhi,28.493624,77.201159
+daqi_jnu,JNU,28.540721,77.168544
+daqi_nsut_jaffarpur,NSUT Jaffarpur,28.594004,76.909423
+daqi_iit_delhi,IIT Delhi,28.54246,77.191651
+daqi_commonwealth_sports_complex,Commonwealth Sports Complex,28.615828,77.271992
+daqi_vasundhara_enclave,Vasundhara Enclave,28.603699,77.321644
+daqi_cantonment_area,Cantonment Area,28.594169,77.1251
+daqi_badarpur,Badarpur,28.513305,77.32634
+daqi_burari,Burari,28.769667,77.206805

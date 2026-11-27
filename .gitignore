@@ -1,0 +1,17 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+cache/
+.DS_Store
+data/raw/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+*.egg-info/
+.ipynb_checkpoints/
+reports/*.parquet
+reports/*.csv
+reports/model_a_summary.json
