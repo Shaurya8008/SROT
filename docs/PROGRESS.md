@@ -1,4 +1,4 @@
-# SROT project history and Model A benchmark
+# SROT project brief · From station readings to a Delhi ward atlas
 
 SROT began as a synthetic Streamlit demo for exploring air quality in Delhi. The demo presents
 hourly PM2.5, five source proxies, and ward-level action cards. The work since then has built and
@@ -53,5 +53,47 @@ held-out coverage has yet to be calibrated.
 
 The training run exported both estimates for 906,000 ward-hours, a fitted local model, and
 aggregate and station-level benchmark reports. Run `make phase5` after preparing the data and
-feature tables to regenerate these outputs. Source-share validation, real-data action cards, and
-the real-data dashboard are subsequent milestones.
+feature tables to regenerate these outputs. The app publishes daily summaries of the historical field. Source-share validation and real-data action cards are subsequent milestones.
+
+## What a reader can see today
+
+The **ward atlas** opens on Anand Vihar on 1 November 2025. Its modeled daily PM2.5 was **206.0 µg/m³**. Selecting another date or ward updates the map, rank and previous-day change. A reader can compare two wards, or compare one ward against the median across all 250. Each ward receives equal weight in that median. The map colours span the range on the selected date, so use the trend chart to compare concentrations across dates.
+
+The desktop and mobile views read small, published summaries. The exporter averages 24 hourly IDW estimates per ward and rounds the result to one decimal place. With the locally generated station summaries, the app can also overlay a measured daily mean in any of the 30 wards with a qualifying station. It shows the valid-hour count for each selected-day station mean. A monitor represents its own location, and monitors also contribute to the mapped estimate. Agreement in this view is descriptive. The independent performance comparison is the held-out-station benchmark.
+
+The **station benchmark** explains MAE and RMSE and shows the pooled scores. The local research dashboard also exposes every station’s scores. An MAE of 38.67 means the IDW estimate missed the observed hourly concentration by 38.67 µg/m³ on average when the direction of error is ignored. RMSE squares the misses, averages them, and takes a square root. Large misses therefore have more influence. For two misses of 10 and 30 µg/m³ the MAE is 20 and the RMSE is 22.36. Neither metric estimates the error of an individual ward-day.
+
+The **source scenarios** retain the original illustrative grid, three presets, hourly source mix, and example actions. The experimental Model B components can group model contributions and combine them with pollutant fingerprint rules. A real winter source-share export, evaluation of the five proxies, and calibration of uncertainty remain open.
+
+## Deliverables and evidence
+
+| Artifact | What it establishes |
+|---|---|
+| `stations_hourly.parquet` and `station_labels.parquet` | Cleaned historical observations and the subset usable for spatial validation |
+| `ward_static.parquet`, `wind.parquet`, `fires.parquet` | Prepared land-use, meteorological and fire inputs |
+| `features.parquet` and `training_features.parquet` | Full ward-hour grid and station-hour labels retain distinct row identities |
+| `model_a.joblib` and `pm25_field.parquet` | Fitted local model, IDW and corrected hourly estimates, experimental quantile bounds |
+| `reports/model_a_summary.json` and `reports/model_a_folds.csv` | Published pooled errors and local per-station error scores |
+| `app/assets/` | Published daily display data and simplified 2022 MCD boundaries, rebuilt with `python scripts/export_atlas.py` |
+
+Research Parquet files and the trained model are local outputs under `data/processed/`. The initial November sample and portal AQI snapshot also live there. The October–February coverage counts refer to the full Phase 2–5 tables.
+
+## Can SROT predict AQI?
+
+**Yes, as a separate forecasting experiment.** The first experiment would predict a monitored station’s published Indian AQI 24 hours after the issue time in IST. Predicting the published station value supplies a target with a clear timestamp and location. The map currently estimates hourly PM2.5 at ward centroids. India’s overall AQI uses the highest eligible pollutant sub-index and requires at least three pollutants, including PM2.5 or PM10. An hourly PM2.5 concentration on its own cannot establish overall AQI. [CPCB National Air Quality Index methodology](https://cpcb.nic.in/displaypdf.php?id=bmF0aW9uYWwtYWlyLXF1YWxpdHktaW5kZXgvRklOQUwtUkVQT1JUX0FRSV8ucGRm)
+
+The local portal file contains a single snapshot, with 39 non-null AQI values. The multi-year CPCB concentration archive can supply historical predictors. For the target, backfill timestamped portal station AQI and audit its coverage. A fallback is to reconstruct station AQI from sufficient measured pollutants under CPCB averaging, completeness and breakpoint rules, then reconcile it with overlapping portal observations. Retain timestamps and validity flags for both.
+
+Train first on recent AQI, lagged pollutants, rolling summaries ending at issue time and calendar effects. Add weather only when archived forecasts with a known issue time are available. Observed future weather from ERA5 would give an operational forecast information it could never have at issue time. Score persistence first by carrying the latest available AQI forward 24 hours. A second baseline can use the median for the same station and local hour over the preceding week.
+
+Evaluate in forward-moving date blocks with a gap sufficient to keep training targets out of the test window. Keep a final time block untouched. Report MAE in AQI points, category accuracy, errors on severe episodes and coverage after missing readings. Compare errors on identical station-hours. Publish the forecast with issue time, target time and measured out-of-sample error only after it improves on persistence consistently enough to justify using it. Ward-level forecasting would require an additional spatial validation study.
+
+## Next steps in order
+
+1. **Validate the source signals.** Audit the feature names, units and availability used by each fingerprint and model group. Check the residual model’s dependence on IDW before interpreting SHAP groups as source proxies. Define expected responses for Diwali, stubble-peak and rush-hour windows before checking the outputs.
+2. **Export and test Model B.** Generate `source_shares.parquet` with a unique ward and timestamp, five non-negative shares summing to one, total PM2.5 and source uncertainty. Report event, ablation and literature comparisons, including failed checks. The present dataset lacks direct chemical source labels.
+3. **Quantify uncertainty and gate actions.** Measure held-out interval coverage and interval widths by station and distance to a monitor. Validate action thresholds and show low confidence when the evidence is weak. Regional holdouts and a second winter would test generalization beyond the current benchmark.
+4. **Run the 24-hour station AQI pilot in parallel once labels exist.** Record label coverage, freeze time splits, backtest persistence, then train a candidate and compare on the same forecast targets. Show forecast AQI in a separate view only after measured performance is available.
+5. **Release and operate.** Complete Streamlit Community Cloud sign-in and verify a public deployment of the archive. For operational data or forecasts, add scheduled ingestion, freshness timestamps, coverage monitoring, and a last-good snapshot. The historical atlas can run independently of this work.
+
+Optional later additions include Sentinel-5P for a supplementary validation signal and OpenAQ as a second ingestion source. Neither is required to explore the current archive.

@@ -40,9 +40,9 @@ Team **Techteaser**. Keep this file in the repo and keep slide 8 in the pitch. J
 - **False precision.** Do not show single-number shares without a range. Do not quote exact figures to the decimal.
 - **Equity.** Sensor-poor areas are often under-served; wider ranges there are a feature of honesty, but we should say so rather than hide them.
 
-## 6. Demo-specific limitations (current state)
-- The live demo in `srot_demo/` uses **synthetic data**: a grid of fake wards and rule-based sources. It shows the interface and the data contract, not real air quality.
-- Slide 5 numbers are illustrative; slide 7 lists tests, not results. Replace both with real outputs before claiming any performance.
+## 6. Current dashboard scope
+
+The ward atlas displays daily historical IDW estimates on real MCD boundaries. The station overlay reports observed means and their valid-hour counts. The benchmark evaluates same-hour spatial estimates at held-out monitors. Daily ward-level uncertainty and future AQI forecast skill still need evaluation. The source scenarios use an illustrative grid and simulated contributions. Their action examples have no evidentiary weight for a real ward.
 
 ## 7. Wording rules for the pitch
 | Say | Avoid |

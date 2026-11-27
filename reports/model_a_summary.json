@@ -1,0 +1,15 @@
+{
+  "n_stations": 32,
+  "n_rows": 113018,
+  "pooled": {
+    "idw": {
+      "rmse": 61.22202589349116,
+      "mae": 38.66900346017902
+    },
+    "lightgbm": {
+      "rmse": 67.8867464529426,
+      "mae": 44.320242368572075
+    }
+  },
+  "stations_with_lower_lightgbm_rmse": 11
+}

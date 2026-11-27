@@ -14,4 +14,3 @@ data/processed/*
 .ipynb_checkpoints/
 reports/*.parquet
 reports/*.csv
-reports/model_a_summary.json

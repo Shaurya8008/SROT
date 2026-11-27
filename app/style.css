@@ -1,0 +1,27 @@
+:root { --ink:#173d38; --muted:#536861; --rule:#c9cdc1; --paper:#faf8f1; }
+.stApp { background:var(--paper); color:var(--ink); }
+.stMainBlockContainer { max-width:1380px; padding:2.9rem clamp(1rem,4vw,4rem) 3rem; }
+[data-testid="stHeader"] { background:transparent; }
+.mast { display:flex; align-items:center; justify-content:space-between; border-top:4px solid var(--ink); border-bottom:1px solid var(--rule); padding:.55rem 0; color:var(--ink); }
+.wordmark { font: bold 1.25rem/1 Georgia,serif; letter-spacing:-.06em; }
+.mast small,.folio,.kicker { font:600 .69rem/1.4 'IBM Plex Mono',ui-monospace,monospace; letter-spacing:.09em; text-transform:uppercase; }
+.mast small { margin-left:.85rem; color:var(--muted); }
+.folio,.kicker { color:var(--muted); }
+.plate h1 { font:normal clamp(2.75rem,5.2vw,5.1rem)/1 'Instrument Serif',Georgia,serif; letter-spacing:-.065em; margin:0; padding:0; color:var(--ink); }
+.plate p { margin:.65rem 0 .1rem; max-width:67ch; line-height:1.5; color:var(--muted); }
+[data-testid="stSegmentedControl"] button { font-weight:600; }
+.stApp h2,.stApp h3 { color:var(--ink); font-family:'Instrument Serif',Georgia,serif; font-weight:normal; letter-spacing:-.035em; }
+.stApp h2 { font-size:1.8rem; }
+.stApp h3 { font-size:1.4rem; }
+[data-testid="stVerticalBlockBorderWrapper"] { border-color:var(--rule); box-shadow:none; }
+.dossier { border-top:3px solid var(--ink); padding-top:1rem; }
+.dossier h2 { margin:.3rem 0; padding:0; line-height:1.08; font-size:clamp(1.7rem,3vw,2.9rem); }
+.reading { font:normal clamp(3.4rem,5.5vw,5.3rem)/1.12 'Instrument Serif',Georgia,serif; letter-spacing:-.065em; color:var(--ink); }
+.reading small { font:normal .84rem/1.2 Arial,sans-serif; letter-spacing:0; margin-left:.4rem; color:var(--muted); }
+.stats { margin:.7rem 0 .1rem; }
+.stats div { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; padding:.48rem 0; border-top:1px solid var(--rule); }
+.stats dt {color:var(--muted);font-size:.85rem}.stats dd {margin:0;font-weight:650;font-variant-numeric:tabular-nums;}
+.scale { display:flex; gap:.6rem; align-items:center; font: .75rem ui-monospace,monospace; color:var(--ink); }
+.scale i { display:block; height:.48rem; flex:1; background:linear-gradient(to right,#b9daca,#7ab8a2,#e8d695,#e9a65b,#c36440,#843e3d); }
+.captionline { border-top:1px solid var(--rule); margin-top:.65rem; padding-top:.65rem; font-size:.82rem; color:var(--muted); }
+@media(max-width:680px) { .stMainBlockContainer { padding-top:3.6rem; } .mast small {display:none} .folio { font-size:.6rem; } }

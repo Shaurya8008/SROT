@@ -4,7 +4,7 @@ setup:
 	pip install -r requirements.txt
 
 test:
-	pytest -q
+	python -m pytest -q
 
 lint:
 	ruff check src tests scripts app
@@ -34,4 +34,4 @@ phase5:   # held-out station benchmark + final PM2.5 model
 	python scripts/run_phase5.py
 
 app:
-	streamlit run app/main.py
+	python -m streamlit run app/main.py
