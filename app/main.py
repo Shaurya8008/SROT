@@ -31,22 +31,23 @@ def load():
 
 
 geo, wards = load()
+source_shares = Path(__file__).resolve().parents[1] / "data" / "processed" / "source_shares.parquet"
+real_ready = _REAL_AVAILABLE and source_shares.is_file()
 
 st.markdown("## SROT · AQI batata hai kitna kharab. SROT batata hai kyun.")
-st.markdown('<span class="tag">SYNTHETIC DEMO DATA</span> &nbsp; Toggle “Use real data” once <code>source_shares.parquet</code> exists.', unsafe_allow_html=True)
 
 with st.sidebar:
     st.header("Controls")
-    use_real = st.toggle("Use real data (if available)", False) if _REAL_AVAILABLE else False
+    use_real = st.toggle("Use real data", False) if real_ready else False
     scenario = st.selectbox("Scenario", list(SCENARIOS))
     hour = st.slider("Hour of day", 0, 23, 20, format="%d:00")
     show_st = st.toggle("Show station wards", True)
 
-_PARQUET = Path(__file__).resolve().parents[1] / "data" / "processed" / "source_shares.parquet"
-if use_real and _REAL_AVAILABLE and _PARQUET.exists():
-    df = simulate_real(wards, hour, scenario, path=_PARQUET)
+if use_real:
+    df = simulate_real(wards, hour, scenario, path=source_shares)
     st.caption("Using real pipeline output (source_shares.parquet).")
 else:
+    st.markdown('<span class="tag">SYNTHETIC DEMO DATA</span>', unsafe_allow_html=True)
     df = simulate(wards, hour, scenario)
 if "sel" not in st.session_state or st.session_state.sel not in set(df["ward"]):
     st.session_state.sel = df.sort_values("PM2.5", ascending=False).iloc[0]["ward"]
@@ -79,8 +80,8 @@ with right:
     st.markdown(f'<div class="card action"><b style="color:#FF7A1A">Aaj ka action</b><br>{ACTIONS[row["dominant"]]}</div>', unsafe_allow_html=True)
 
 st.markdown("#### Time slider view: source mix across the day for the selected ward")
-if use_real and _REAL_AVAILABLE and _PARQUET.exists():
-    day = pd.concat([simulate_real(wards, h, scenario, path=_PARQUET).assign(hour=h) for h in range(24)])
+if use_real:
+    day = pd.concat([simulate_real(wards, h, scenario, path=source_shares).assign(hour=h) for h in range(24)])
 else:
     day = pd.concat([simulate(wards, h, scenario).assign(hour=h) for h in range(24)])
 d = day[day["ward"] == st.session_state.sel]
