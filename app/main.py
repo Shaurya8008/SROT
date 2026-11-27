@@ -13,10 +13,13 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from app.graphics import INK, PALETTE, UNIT, frame, timeline
+from app.today import show_today
 from src.data.synthetic import ACTIONS, COLORS, SCENARIOS, SOURCES, make_wards, simulate
 
 ASSETS = ROOT / "app/assets"
 STATION_DAILY = ROOT / "data/processed/station_daily.csv"
+LIVE_PM25 = ROOT / "data/processed/live_pm25_snapshot.json"
+ACTION_VALIDATION = ROOT / "data/processed/daily_action_validation.json"
 SHARES = ROOT / "data/processed/source_shares.parquet"
 CONFIG = {"displayModeBar": False, "scrollZoom": False}
 st.set_page_config(page_title="SROT · Delhi air atlas", page_icon="🌫️", layout="wide")
@@ -95,7 +98,7 @@ def show_map(geo, values, names, ward, prefix, stations=None):
             "selected": ward,
             "stations": points,
             "palette": PALETTE,
-            "landmarks": prefix == "atlas",
+            "landmarks": prefix in {"atlas", "recent"},
         },
         on_picked_change=partial(select_on_map, key, prefix + "_ward"),
     )
@@ -305,8 +308,6 @@ def load_pipeline_shares(path, modified_ns):
 
 
 def pipeline_sources():
-    from src.action.actions import action_for
-
     geo, _, names = archive()
     saved = load_pipeline_shares(SHARES, SHARES.stat().st_mtime_ns)
     saved = saved[saved.ward.isin(names)].sort_values("ts")
@@ -342,7 +343,9 @@ def pipeline_sources():
             st.caption(
                 f"Model range {row.lo:.0f}–{row.hi:.0f} {UNIT}. Calibration is pending."
             )
-            st.write(action_for(row.to_dict()))
+        st.caption(
+            "Experimental source proxies. Confirm the source with independent local evidence before choosing a response."
+        )
     series = saved[
         saved.ward.eq(ward)
         & saved.ts.dt.normalize().eq(pd.Timestamp(stamp).normalize())
@@ -423,11 +426,121 @@ def sources():
         )
 
 
+def recent_wards():
+    if not LIVE_PM25.is_file():
+        return
+
+    snapshot = json.loads(LIVE_PM25.read_text())
+    start = pd.Timestamp(snapshot["window_start_ist"])
+    end = pd.Timestamp(snapshot["window_end_ist"])
+    now = pd.Timestamp.now(tz=end.tz)
+    st.subheader("Recent ward PM2.5 estimates")
+    st.caption(
+        f"{start:%d %b %Y · %H:%M}–{end:%H:%M} IST · {snapshot['monitors']} OpenAQ/CPCB monitors reporting in the same hour."
+    )
+    if end.date() != now.date() or now - end > pd.Timedelta(hours=3):
+        st.warning(
+            "This PM2.5 snapshot is older. The map below shows the timestamp above."
+        )
+    if snapshot["failed_sensor_requests"]:
+        st.warning(
+            "Some OpenAQ sensor requests failed. The map uses available observations."
+        )
+    audit = snapshot.get("ncr_audit")
+    if audit:
+        st.caption(
+            f"Same-hour NCR coverage audit · {audit['additional_monitors']} extra monitors "
+            f"outside the original study box. Wards without a monitor within 5 km went from "
+            f"{audit['baseline_wards_without_monitor_5km']} to {audit['expanded_wards_without_monitor_5km']}."
+        )
+    st.caption(
+        "Experimental interpolation at ward centroids. Coverage describes nearby monitors. Ward actions need separate alert and source validation."
+    )
+    geo, _, names = archive()
+    wards = pd.DataFrame(snapshot["wards"]).set_index("ward")
+    uncovered = int(wards.monitors_within_5km.eq(0).sum())
+    st.caption(
+        f"{uncovered} of {len(wards)} ward centroids had no reporting monitor within 5 km."
+    )
+    options = sorted(wards.index, key=names.get)
+    ward = st.selectbox(
+        "Inspect recent ward",
+        options,
+        format_func=lambda w: f"{names[w]} · {int(w):03}",
+        key="recent_ward",
+    )
+    left, right = st.columns([1.65, 1], gap="large")
+    with left:
+        show_map(geo, wards.estimated_pm25, names, ward, "recent")
+    with right:
+        selected = wards.loc[ward]
+        count = int(selected.monitors_within_5km)
+        dossier(
+            "Hourly PM2.5 estimate",
+            names[ward],
+            selected.estimated_pm25,
+            [
+                ("Nearest reporting monitor", f"{selected.nearest_km:.2f} km"),
+                ("Reporting monitors within 5 km", str(count)),
+            ],
+        )
+        if not count:
+            st.warning(
+                "Low local coverage. Verify with a local monitor before acting on this estimate."
+            )
+    st.markdown(
+        "[OpenAQ hourly measurements](https://docs.openaq.org/api/operations/sensor_hourly_measurements_get_v3_sensors__sensors_id__hours_get)"
+    )
+
+
+def action_validation():
+    if not ACTION_VALIDATION.is_file():
+        return
+    results = json.loads(ACTION_VALIDATION.read_text())
+    alerts = results["daily_alerts"]
+    sparse = alerts["all_valid_outside_5km_holdout"]
+    smoke = results["regional_smoke"]["december_february_primary"]
+    up = smoke["upwind_only"]["weighted_difference_ug_m3"]
+    down = smoke["downwind_only_control"]["weighted_difference_ug_m3"]
+    with st.expander("Evidence behind ward actions"):
+        st.write(
+            f"In the winter test, with monitors within 5 km removed, the research "
+            f"cutoff of {alerts['cutoff_ug_m3']:.0f} µg/m³ daily mean missed "
+            f"{sparse['missed_alerts']:,} of {sparse['observed_high']:,} high station-days "
+            f"and generated {sparse['false_alerts']:,} false alerts among {sparse['false_alerts'] + sparse['correct_below_cutoff']:,} days below the cutoff. "
+            "The daily cutoff is for model evaluation."
+        )
+        if up is None or down is None:
+            st.write(
+                "The December–February fire comparison lacked enough matched hours to validate both wind directions."
+            )
+        else:
+            st.write(
+                f"In December–February, measured PM2.5 differed by {up:+.1f} µg/m³ "
+                f"with strong upwind fires and by {down:+.1f} µg/m³ in the downwind control, "
+                "each compared with its matched no-fire hours."
+            )
+        st.caption(
+            "Today's station cards use direct AQI reports. Source-specific ward actions require stronger evidence."
+        )
+
+
+def today():
+    heading(
+        "Delhi’s air today",
+        "See the latest AQI reported by Delhi’s monitoring stations and when each station last updated.",
+    )
+    show_today()
+    recent_wards()
+    action_validation()
+
+
 st.html(
     '<header class="mast"><div><span class="wordmark">SROT</span><small>Delhi air observatory</small></div>'
-    '<span class="folio">Winter archive &nbsp; / &nbsp; 2025–26</span></header>'
+    '<span class="folio">Delhi &nbsp; / &nbsp; Air quality</span></header>'
 )
 pages = {
+    "Today": today,
     "Ward atlas": winter,
     "Station benchmark": validation,
     "Source scenarios": sources,
@@ -436,6 +549,8 @@ page = st.segmented_control(
     "View",
     list(pages),
     default="Ward atlas",
+    key="view",
+    bind="query-params",
     required=True,
     label_visibility="collapsed",
 )

@@ -75,7 +75,7 @@ def normalise_live_aqi(payload: dict) -> pd.DataFrame:
         rows.append({
             "station_id": s.get("station_id"),
             "station_name": s.get("station_name"),
-            "ts": pd.to_datetime(ts, utc=True).tz_localize(None) if ts else pd.NaT,
+            "ts": pd.to_datetime(ts, utc=True, errors="coerce").tz_localize(None) if ts else pd.NaT,
             "lat": s.get("latitude"),
             "lon": s.get("longitude"),
             "aqi": s.get("aqi_value"),

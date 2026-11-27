@@ -88,6 +88,16 @@ Train first on recent AQI, lagged pollutants, rolling summaries ending at issue 
 
 Evaluate in forward-moving date blocks with a gap sufficient to keep training targets out of the test window. Keep a final time block untouched. Report MAE in AQI points, category accuracy, errors on severe episodes and coverage after missing readings. Compare errors on identical station-hours. Publish the forecast with issue time, target time and measured out-of-sample error only after it improves on persistence consistently enough to justify using it. Ward-level forecasting would require an additional spatial validation study.
 
+## Live concentration feed and source checks
+
+Today uses the Delhi government portal for reported station AQI and freshness. The endpoint used by the dashboard provides AQI and lead pollutant. The live ward field needs timestamped hourly PM2.5 concentrations and coordinates.
+
+The CPCB public portal and the data.gov.in resource describe concentration data. During the November 27 check, the data.gov.in API timed out, so the freshness and averaging window of its returned records could not be verified. OpenAQ Explorer lists PM2.5 at CPCB locations including Anand Vihar, Bawana and DTU. Its documented hourly API requires an API key. Samples for those three locations and November 25–27 were unavailable at the documented OpenAQ public archive paths when checked. [CPCB concentration portal](https://www.airquality.cpcb.gov.in/AQI/) · [data.gov.in resource](https://data.gov.in/resource/real-time-air-quality-index-various-locations) · [OpenAQ hourly measurements](https://docs.openaq.org/api/operations/sensor_hourly_measurements_get_v3_sensors__sensors_id__hours_get)
+
+The authenticated OpenAQ API now supplies completed one-hour CPCB PM2.5 averages. The local pull validates the averaging period, units and provider coverage, deduplicates monitors, and runs IDW against the same hour at all 250 ward centroids. Today shows the selected hour and, for each ward, the distance to the nearest reporting monitor and count within 5 km. A local refresh command writes the snapshot, and the view labels old data. Today also lists fresh Very Poor and Severe stations for review. The first ward-alert and directional smoke backtests are recorded in the [action-plan validation report](DAILY_ACTION_VALIDATION.md). [Run and refresh the snapshot](../README.md#build-a-recent-ward-pm25-snapshot)
+
+An exploratory winter audit found higher measured PM2.5 alongside strong upwind fire signals and a smaller weekday rush-hour NO₂ difference. The audit also identified missing pollutant inputs on the ward feature grid. [Source signal audit](SOURCE_SIGNAL_AUDIT.md)
+
 ## Next steps in order
 
 1. **Validate the source signals.** Audit the feature names, units and availability used by each fingerprint and model group. Check the residual model’s dependence on IDW before interpreting SHAP groups as source proxies. Define expected responses for Diwali, stubble-peak and rush-hour windows before checking the outputs.

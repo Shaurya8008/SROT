@@ -17,13 +17,20 @@ python -m streamlit run app/main.py
 
 Open the local address printed by Streamlit. The ward estimates, map and validation benchmark ship with the app. Exploring them requires no API keys or external basemap. Streamlit Community Cloud can run the same entry point using branch `main`, file `app/main.py`, and Python 3.13.
 
-## Explore the three views
+## Explore the dashboard
 
 | View | What you can do | What the numbers represent |
 |---|---|---|
+| **Today** | Check the latest Delhi government AQI, review hotspots and see when a monitor last reported | Reported station and city AQI from the Delhi portal, the leading pollutants, and priority cards with a suggested team and follow-up. Live readings require an internet connection. |
 | **Ward atlas** | Select a date, search or select a ward on the map, compare winter trends and export a CSV | Mean of 24 hourly IDW estimates at each ward centroid, in µg/m³. Optional local monitor lines average the available observed hours at each station. |
 | **Station benchmark** | Switch between MAE and RMSE, read the pooled results and explore individual stations in a local research run | Errors against actual hourly PM2.5 readings. Both methods use identical held-out rows. |
 | **Source scenarios** | Explore an ordinary winter day, a stubble-peak week or Diwali night by hour | Five simulated source contributions on an illustrative grid. Observational source attribution is still under development. |
+
+## Build a recent ward PM2.5 snapshot
+
+Add an OpenAQ API key as `OPENAQ_API_KEY` in the local `.env`, and prepare the `ward_centroids.parquet` output with Phase 1. With the full Python environment installed, run `python scripts/run_live_pm25.py`. Refresh Today to see the local snapshot. The script downloads recent hourly CPCB measurements via OpenAQ and selects the newest eligible hour within three hours that has at least 75% of the best recent monitor count. It shows the hour and nearby monitor coverage alongside IDW estimates. Run it again to update the PM2.5 snapshot. The separate AQI panel fetches portal updates independently.
+
+To audit nearby NCR coverage in the same hour, add `--include-ncr`. The original study-box monitors supply the displayed IDW estimates. The coverage comparison measures the effect of extra monitors from a box extended by 0.25 degrees on each side. See [the action-plan validation report](docs/DAILY_ACTION_VALIDATION.md) for the 27 November comparison and the historical alert backtest.
 
 ## What the winter benchmark found
 
