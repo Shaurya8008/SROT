@@ -77,12 +77,14 @@ def sample_station_hourly(stations: pd.DataFrame, start: str, end: str, seed: in
     """Synthetic hourly pollutant series for each station."""
     rng = np.random.default_rng(seed)
     ts = pd.date_range(start, end, freq="h")
+    hours = ts.hour.to_numpy()
     frames = []
     for _, s in stations.iterrows():
         base = 80 + 60 * rng.random()
-        diurnal = 25 * np.sin((ts.hour.to_numpy() - 8) / 24 * 2 * np.pi)
+        diurnal = 25 * np.sin((hours - 8) / 24 * 2 * np.pi)
         noise = rng.normal(0, 8, len(ts))
         pm25 = np.clip(base + diurnal + noise, 5, None)
+        o3_diurnal = 38 + 26 * np.sin((hours - 9) / 24 * 2 * np.pi)
         frames.append(pd.DataFrame({
             "station_id": s["station_id"],
             "ts": ts,
@@ -91,8 +93,10 @@ def sample_station_hourly(stations: pd.DataFrame, start: str, end: str, seed: in
             "pm25": pm25,
             "pm10": pm25 * rng.uniform(1.5, 2.2),
             "no2": np.clip(pm25 * 0.45 + rng.normal(0, 5, len(ts)), 1, None),
+            "o3": np.clip(o3_diurnal - 0.08 * pm25 + rng.normal(0, 4, len(ts)), 2, None),
             "co": np.clip(pm25 * 0.008 + rng.normal(0, 0.1, len(ts)), 0.1, None),
             "so2": np.clip(pm25 * 0.08 + rng.normal(0, 3, len(ts)), 1, None),
+            "nh3": np.clip(pm25 * 0.22 + rng.normal(0, 4, len(ts)), 2, None),
         }))
     return pd.concat(frames, ignore_index=True)
 

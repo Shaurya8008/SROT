@@ -12,12 +12,14 @@ import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from app.alerts import show_alerts
-from app.graphics import INK, PALETTE, UNIT, frame, timeline
-from app.source_evidence import nearest_fresh_pollutant
-from app.today import POLLUTANT_CHECKS, show_today, station_status
 from src.action.actions import action_for
 from src.data.synthetic import ACTIONS, COLORS, SCENARIOS, SOURCES, make_wards, simulate
+
+from app.alerts import show_alerts
+from app.graphics import INK, PALETTE, UNIT, frame, timeline
+from app.predictive_ai import show_predictive_air_intelligence
+from app.source_evidence import nearest_fresh_pollutant
+from app.today import POLLUTANT_CHECKS, show_today, station_status
 
 ASSETS = ROOT / "app/assets"
 STATION_DAILY = ROOT / "data/processed/station_daily.csv"
@@ -769,9 +771,14 @@ def municipal_alerts():
     show_alerts()
 
 
+def predictive_intelligence():
+    show_predictive_air_intelligence(map_renderer=show_map)
+
+
 pages = {
     "🚨 Alerts": municipal_alerts,
     "Today": today,
+    "Predictive Air Intelligence": predictive_intelligence,
     "Ward atlas": winter,
     "Station benchmark": validation,
     **({"Source attribution": source_attribution_page} if SHARES.is_file() else {}),

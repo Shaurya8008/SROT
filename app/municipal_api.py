@@ -17,10 +17,16 @@ import time
 from datetime import UTC, datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 import pandas as pd
 
+from app.forecast_service import (
+    build_all_forecasts_payload,
+    build_all_wards_forecast_payload,
+    build_horizon_forecast_payload,
+    build_model_performance_payload,
+)
 from app.operations import ack_overdue
 
 DB_PATH = Path(__file__).resolve().parents[1] / "data/processed/municipal_alerts.sqlite3"
@@ -204,6 +210,77 @@ def act(alert_id: str, status: str, officer: str, note: str, path: Path = DB_PAT
 
 class Handler(BaseHTTPRequestHandler):
     db_path = DB_PATH
+    predictor = None
+    reports_dir = Path(__file__).resolve().parents[1] / "reports"
+
+    def _parse_forecast_query(self, query: str) -> dict:
+        params = parse_qs(query, keep_blank_values=False)
+        ward = params.get("ward", [None])[0]
+        ward_name = params.get("ward_name", [None])[0]
+        station_id = params.get("station_id", [None])[0]
+        location = params.get("location", [None])[0]
+        lat_raw = params.get("lat", [None])[0]
+        lon_raw = params.get("lon", [None])[0]
+        prefer_raw = params.get("prefer_live", ["true"])[0].lower()
+        prefer_live = prefer_raw not in {"0", "false", "no"}
+        lat = float(lat_raw) if lat_raw is not None else None
+        lon = float(lon_raw) if lon_raw is not None else None
+        return {
+            "ward": ward,
+            "ward_name": ward_name,
+            "station_id": station_id,
+            "location": location,
+            "lat": lat,
+            "lon": lon,
+            "prefer_live": prefer_live,
+            "predictor": self.predictor,
+        }
+
+    def _handle_forecast_get(self, path: str, query: str) -> bool:
+        if not path.startswith("/api/forecast/"):
+            return False
+        try:
+            if path == "/api/forecast/model-performance":
+                self.respond(200, build_model_performance_payload(self.reports_dir))
+                return True
+            if path == "/api/forecast/wards":
+                kwargs = self._parse_forecast_query(query)
+                grid = build_all_wards_forecast_payload(
+                    prefer_live=kwargs["prefer_live"],
+                    predictor=kwargs["predictor"],
+                )
+                self.respond(200, {
+                    "issue_timestamp": grid["issue_timestamp"],
+                    "generated_at_utc": grid["generated_at_utc"],
+                    "data_source": grid["data_source"],
+                    "station_count": grid["station_count"],
+                    "ward_count": grid["ward_count"],
+                    "model_versions": grid["model_versions"],
+                    "wards": grid["wards"],
+                })
+                return True
+            if path == "/api/forecast/all":
+                kwargs = self._parse_forecast_query(query)
+                self.respond(200, build_all_forecasts_payload(**kwargs))
+                return True
+            horizon_map = {
+                "/api/forecast/6h": 6,
+                "/api/forecast/24h": 24,
+                "/api/forecast/48h": 48,
+                "/api/forecast/72h": 72,
+            }
+            if path in horizon_map:
+                kwargs = self._parse_forecast_query(query)
+                self.respond(200, build_horizon_forecast_payload(horizon_map[path], **kwargs))
+                return True
+            self.respond(404, {"error": "Forecast endpoint not found"})
+            return True
+        except FileNotFoundError as exc:
+            self.respond(503, {"error": str(exc)})
+            return True
+        except ValueError as exc:
+            self.respond(400, {"error": str(exc)})
+            return True
 
     def identity(self) -> tuple[str, str | None] | None:
         supplied = self.headers.get("Authorization", "")
@@ -237,9 +314,12 @@ class Handler(BaseHTTPRequestHandler):
         return value
 
     def do_GET(self) -> None:
-        path = urlparse(self.path).path
+        parsed = urlparse(self.path)
+        path = parsed.path
         if path == "/health":
             self.respond(200, {"status": "ok", "service": "local municipal prototype"})
+            return
+        if self._handle_forecast_get(path, parsed.query):
             return
         identity = self.identity()
         if identity is None:

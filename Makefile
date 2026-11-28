@@ -1,4 +1,4 @@
-.PHONY: setup test lint data ingest phase1 phase2 phase3 era5 phase4 phase5 phase6 app municipal-receiver municipal-desk municipal-field municipal-field-demo municipal-supervisor municipal-publisher municipal-pilot municipal-tabletop live-pm25-schedule
+.PHONY: setup test lint data ingest phase1 phase2 phase3 era5 phase4 phase5 phase6 forecast-data forecast-train forecast-retrain-schedule app municipal-receiver municipal-desk municipal-field municipal-field-demo municipal-supervisor municipal-publisher municipal-pilot municipal-tabletop live-pm25-schedule
 
 setup:
 	pip install -r requirements.txt
@@ -65,3 +65,12 @@ municipal-tabletop:
 
 live-pm25-schedule:
 	python -m scripts.run_live_pm25_schedule
+
+forecast-data:
+	python scripts/prepare_forecast_data.py
+
+forecast-train:
+	python scripts/train_bilstm.py && python scripts/train_lgbm.py
+
+forecast-retrain-schedule:
+	python scripts/retrain_forecast_models.py --interval-hours 24

@@ -1,0 +1,5049 @@
+{
+  "model": "LightGBM-v1.0.0",
+  "horizons_hours": [
+    24,
+    48,
+    72
+  ],
+  "primary_targets": [
+    "pm25",
+    "pm10",
+    "no2",
+    "o3"
+  ],
+  "metadata": {
+    "model_name": "LightGBMMultiHorizonSuite",
+    "version": "1.0.0",
+    "trained_at_utc": "2026-11-28T06:18:29.449189+00:00",
+    "horizons": [
+      24,
+      48,
+      72
+    ],
+    "pollutants": [
+      "pm25",
+      "pm10",
+      "no2",
+      "o3"
+    ],
+    "n_models": 12,
+    "has_quantile_intervals": true,
+    "quantiles": [
+      0.1,
+      0.9
+    ],
+    "feature_names": [
+      "lat",
+      "lon",
+      "pm25",
+      "pm10",
+      "no2",
+      "o3",
+      "so2",
+      "co",
+      "nh3",
+      "temp_c",
+      "rh",
+      "wind_speed",
+      "wind_dir",
+      "pressure_hpa",
+      "rainfall_mm",
+      "blh",
+      "wind_u",
+      "wind_v",
+      "wind_dir_sin",
+      "wind_dir_cos",
+      "hour",
+      "day",
+      "month",
+      "weekday",
+      "day_of_year",
+      "is_weekend",
+      "hour_sin",
+      "hour_cos",
+      "weekday_sin",
+      "weekday_cos",
+      "doy_sin",
+      "doy_cos",
+      "pm25_lag_1h",
+      "pm25_lag_3h",
+      "pm25_lag_6h",
+      "pm25_lag_12h",
+      "pm25_lag_24h",
+      "pm25_diff_1h",
+      "pm25_diff_3h",
+      "pm25_diff_24h",
+      "pm25_roll_mean_6h",
+      "pm25_roll_std_6h",
+      "pm25_roll_mean_12h",
+      "pm25_roll_std_12h",
+      "pm25_roll_mean_24h",
+      "pm25_roll_std_24h",
+      "pm25_prev_day_mean_24h",
+      "pm10_lag_1h",
+      "pm10_lag_3h",
+      "pm10_lag_6h",
+      "pm10_lag_12h",
+      "pm10_lag_24h",
+      "pm10_diff_1h",
+      "pm10_diff_3h",
+      "pm10_diff_24h",
+      "pm10_roll_mean_6h",
+      "pm10_roll_std_6h",
+      "pm10_roll_mean_12h",
+      "pm10_roll_std_12h",
+      "pm10_roll_mean_24h",
+      "pm10_roll_std_24h",
+      "pm10_prev_day_mean_24h",
+      "no2_lag_1h",
+      "no2_lag_3h",
+      "no2_lag_6h",
+      "no2_lag_12h",
+      "no2_lag_24h",
+      "no2_diff_1h",
+      "no2_diff_3h",
+      "no2_diff_24h",
+      "no2_roll_mean_6h",
+      "no2_roll_std_6h",
+      "no2_roll_mean_12h",
+      "no2_roll_std_12h",
+      "no2_roll_mean_24h",
+      "no2_roll_std_24h",
+      "no2_prev_day_mean_24h",
+      "o3_lag_1h",
+      "o3_lag_3h",
+      "o3_lag_6h",
+      "o3_lag_12h",
+      "o3_lag_24h",
+      "o3_diff_1h",
+      "o3_diff_3h",
+      "o3_diff_24h",
+      "o3_roll_mean_6h",
+      "o3_roll_std_6h",
+      "o3_roll_mean_12h",
+      "o3_roll_std_12h",
+      "o3_roll_mean_24h",
+      "o3_roll_std_24h",
+      "o3_prev_day_mean_24h",
+      "temp_c_lag_1h",
+      "temp_c_lag_6h",
+      "temp_c_lag_24h",
+      "temp_c_roll_mean_24h",
+      "rh_lag_1h",
+      "rh_lag_6h",
+      "rh_lag_24h",
+      "rh_roll_mean_24h",
+      "wind_speed_lag_1h",
+      "wind_speed_lag_6h",
+      "wind_speed_lag_24h",
+      "wind_speed_roll_mean_24h",
+      "blh_lag_1h",
+      "blh_lag_6h",
+      "blh_lag_24h",
+      "blh_roll_mean_24h",
+      "pm25_pm10_ratio",
+      "no2_o3_ratio",
+      "station_idx",
+      "target_hour_sin",
+      "target_hour_cos",
+      "target_weekday"
+    ],
+    "best_iterations": {
+      "24h_pm25": 89,
+      "24h_pm10": 95,
+      "24h_no2": 121,
+      "24h_o3": 190,
+      "48h_pm25": 72,
+      "48h_pm10": 73,
+      "48h_no2": 75,
+      "48h_o3": 124,
+      "72h_pm25": 64,
+      "72h_pm10": 105,
+      "72h_no2": 71,
+      "72h_o3": 106
+    },
+    "training_seconds": 534.11,
+    "training_config": {
+      "horizons": [
+        24,
+        48,
+        72
+      ],
+      "pollutants": [
+        "pm25",
+        "pm10",
+        "no2",
+        "o3"
+      ],
+      "n_estimators": 800,
+      "learning_rate": 0.04,
+      "num_leaves": 31,
+      "max_depth": 6,
+      "min_child_samples": 60,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "reg_lambda": 5.0,
+      "reg_alpha": 1.0,
+      "early_stopping_rounds": 40,
+      "train_quantiles": true,
+      "quantile_estimators": 300,
+      "quantiles": [
+        0.1,
+        0.9
+      ],
+      "n_jobs": -1,
+      "seed": 42,
+      "version": "1.0.0"
+    },
+    "val_start": "2025-12-03 19:00:00",
+    "test_start": "2026-05-03 10:00:00"
+  },
+  "validation": {
+    "overall": {
+      "n": 1488707,
+      "mae": 38.982,
+      "rmse": 68.087,
+      "r2": 0.6813,
+      "mape": 46.76,
+      "mape_n": 1428157
+    },
+    "persistence_overall": {
+      "n": 1470743,
+      "mae": 46.41,
+      "rmse": 83.469,
+      "r2": 0.5217,
+      "mape": 50.41,
+      "mape_n": 1411195
+    },
+    "seasonal_naive_overall": {
+      "n": 1468872,
+      "mae": 49.956,
+      "rmse": 88.743,
+      "r2": 0.4602,
+      "mape": 54.4,
+      "mape_n": 1409325
+    },
+    "by_horizon": {
+      "24h": {
+        "overall": {
+          "n": 499698,
+          "mae": 36.214,
+          "rmse": 64.025,
+          "r2": 0.7184,
+          "mape": 42.47,
+          "mape_n": 479361
+        },
+        "pm25": {
+          "model": {
+            "n": 124953,
+            "mae": 42.935,
+            "rmse": 65.22,
+            "r2": 0.5381,
+            "mape": 48.29,
+            "mape_n": 124752
+          },
+          "persistence": {
+            "n": 123678,
+            "mae": 48.286,
+            "rmse": 73.259,
+            "r2": 0.4153,
+            "mape": 50.16,
+            "mape_n": 123479
+          },
+          "seasonal_naive": {
+            "n": 123398,
+            "mae": 57.576,
+            "rmse": 86.67,
+            "r2": 0.1852,
+            "mape": 59.1,
+            "mape_n": 123200
+          }
+        },
+        "pm10": {
+          "model": {
+            "n": 125031,
+            "mae": 75.342,
+            "rmse": 105.977,
+            "r2": 0.396,
+            "mape": 38.73,
+            "mape_n": 125020
+          },
+          "persistence": {
+            "n": 123811,
+            "mae": 87.221,
+            "rmse": 125.938,
+            "r2": 0.1456,
+            "mape": 43.16,
+            "mape_n": 123800
+          },
+          "seasonal_naive": {
+            "n": 123504,
+            "mae": 101.503,
+            "rmse": 142.546,
+            "r2": -0.0926,
+            "mape": 50.06,
+            "mape_n": 123493
+          }
+        },
+        "no2": {
+          "model": {
+            "n": 125298,
+            "mae": 14.208,
+            "rmse": 21.432,
+            "r2": 0.6161,
+            "mape": 35.13,
+            "mape_n": 124299
+          },
+          "persistence": {
+            "n": 124035,
+            "mae": 15.427,
+            "rmse": 24.665,
+            "r2": 0.4919,
+            "mape": 35.36,
+            "mape_n": 123086
+          },
+          "seasonal_naive": {
+            "n": 123812,
+            "mae": 17.918,
+            "rmse": 27.702,
+            "r2": 0.3583,
+            "mape": 41.52,
+            "mape_n": 122842
+          }
+        },
+        "o3": {
+          "model": {
+            "n": 124416,
+            "mae": 12.306,
+            "rmse": 21.04,
+            "r2": 0.6974,
+            "mape": 48.68,
+            "mape_n": 105290
+          },
+          "persistence": {
+            "n": 122973,
+            "mae": 12.717,
+            "rmse": 23.778,
+            "r2": 0.6147,
+            "mape": 50.26,
+            "mape_n": 104119
+          },
+          "seasonal_naive": {
+            "n": 122711,
+            "mae": 14.934,
+            "rmse": 27.156,
+            "r2": 0.4979,
+            "mape": 58.44,
+            "mape_n": 103893
+          }
+        },
+        "persistence_overall": {
+          "n": 494497,
+          "mae": 40.947,
+          "rmse": 74.877,
+          "r2": 0.6147,
+          "mape": 44.52,
+          "mape_n": 474484
+        },
+        "seasonal_naive_overall": {
+          "n": 493425,
+          "mae": 48.015,
+          "rmse": 85.677,
+          "r2": 0.4963,
+          "mape": 52.03,
+          "mape_n": 473428
+        }
+      },
+      "48h": {
+        "overall": {
+          "n": 496245,
+          "mae": 39.896,
+          "rmse": 69.465,
+          "r2": 0.6683,
+          "mape": 47.89,
+          "mape_n": 476076
+        },
+        "pm25": {
+          "model": {
+            "n": 124080,
+            "mae": 47.214,
+            "rmse": 71.381,
+            "r2": 0.4483,
+            "mape": 53.96,
+            "mape_n": 123879
+          },
+          "persistence": {
+            "n": 122549,
+            "mae": 57.678,
+            "rmse": 86.843,
+            "r2": 0.1843,
+            "mape": 59.32,
+            "mape_n": 122351
+          },
+          "seasonal_naive": {
+            "n": 122443,
+            "mae": 60.142,
+            "rmse": 91.046,
+            "r2": 0.105,
+            "mape": 60.6,
+            "mape_n": 122247
+          }
+        },
+        "pm10": {
+          "model": {
+            "n": 124156,
+            "mae": 82.194,
+            "rmse": 114.438,
+            "r2": 0.2974,
+            "mape": 42.42,
+            "mape_n": 124145
+          },
+          "persistence": {
+            "n": 122653,
+            "mae": 101.749,
+            "rmse": 142.864,
+            "r2": -0.0948,
+            "mape": 50.25,
+            "mape_n": 122642
+          },
+          "seasonal_naive": {
+            "n": 122528,
+            "mae": 105.349,
+            "rmse": 147.256,
+            "r2": -0.1611,
+            "mape": 51.7,
+            "mape_n": 122517
+          }
+        },
+        "no2": {
+          "model": {
+            "n": 124438,
+            "mae": 16.19,
+            "rmse": 23.86,
+            "r2": 0.5232,
+            "mape": 41.19,
+            "mape_n": 123439
+          },
+          "persistence": {
+            "n": 122976,
+            "mae": 17.95,
+            "rmse": 27.753,
+            "r2": 0.3545,
+            "mape": 41.65,
+            "mape_n": 122006
+          },
+          "seasonal_naive": {
+            "n": 122851,
+            "mae": 18.982,
+            "rmse": 29.106,
+            "r2": 0.2922,
+            "mape": 44.23,
+            "mape_n": 121874
+          }
+        },
+        "o3": {
+          "model": {
+            "n": 123571,
+            "mae": 13.924,
+            "rmse": 23.039,
+            "r2": 0.6355,
+            "mape": 55.1,
+            "mape_n": 104613
+          },
+          "persistence": {
+            "n": 121890,
+            "mae": 14.975,
+            "rmse": 27.211,
+            "r2": 0.4934,
+            "mape": 58.62,
+            "mape_n": 103240
+          },
+          "seasonal_naive": {
+            "n": 121739,
+            "mae": 15.85,
+            "rmse": 28.048,
+            "r2": 0.462,
+            "mape": 62.11,
+            "mape_n": 103096
+          }
+        },
+        "persistence_overall": {
+          "n": 490068,
+          "mae": 48.118,
+          "rmse": 85.858,
+          "r2": 0.4939,
+          "mape": 52.22,
+          "mape_n": 470239
+        },
+        "seasonal_naive_overall": {
+          "n": 489561,
+          "mae": 50.114,
+          "rmse": 88.931,
+          "r2": 0.458,
+          "mape": 54.36,
+          "mape_n": 469734
+        }
+      },
+      "72h": {
+        "overall": {
+          "n": 492764,
+          "mae": 40.869,
+          "rmse": 70.633,
+          "r2": 0.6568,
+          "mape": 49.98,
+          "mape_n": 472720
+        },
+        "pm25": {
+          "model": {
+            "n": 123197,
+            "mae": 48.213,
+            "rmse": 72.909,
+            "r2": 0.426,
+            "mape": 55.62,
+            "mape_n": 122996
+          },
+          "persistence": {
+            "n": 121584,
+            "mae": 60.323,
+            "rmse": 91.274,
+            "r2": 0.1029,
+            "mape": 60.88,
+            "mape_n": 121388
+          },
+          "seasonal_naive": {
+            "n": 121519,
+            "mae": 62.869,
+            "rmse": 95.255,
+            "r2": 0.0251,
+            "mape": 65.0,
+            "mape_n": 121321
+          }
+        },
+        "pm10": {
+          "model": {
+            "n": 123275,
+            "mae": 83.362,
+            "rmse": 115.93,
+            "r2": 0.2807,
+            "mape": 42.67,
+            "mape_n": 123264
+          },
+          "persistence": {
+            "n": 121671,
+            "mae": 105.642,
+            "rmse": 147.571,
+            "r2": -0.1634,
+            "mape": 51.93,
+            "mape_n": 121660
+          },
+          "seasonal_naive": {
+            "n": 121618,
+            "mae": 108.185,
+            "rmse": 150.84,
+            "r2": -0.2144,
+            "mape": 53.06,
+            "mape_n": 121607
+          }
+        },
+        "no2": {
+          "model": {
+            "n": 123576,
+            "mae": 17.12,
+            "rmse": 25.021,
+            "r2": 0.4751,
+            "mape": 44.05,
+            "mape_n": 122580
+          },
+          "persistence": {
+            "n": 122013,
+            "mae": 19.007,
+            "rmse": 29.151,
+            "r2": 0.2892,
+            "mape": 44.35,
+            "mape_n": 121039
+          },
+          "seasonal_naive": {
+            "n": 121952,
+            "mae": 19.618,
+            "rmse": 29.851,
+            "r2": 0.2547,
+            "mape": 46.15,
+            "mape_n": 120974
+          }
+        },
+        "o3": {
+          "model": {
+            "n": 122716,
+            "mae": 14.723,
+            "rmse": 23.783,
+            "r2": 0.6107,
+            "mape": 58.97,
+            "mape_n": 103880
+          },
+          "persistence": {
+            "n": 120910,
+            "mae": 15.888,
+            "rmse": 28.108,
+            "r2": 0.4585,
+            "mape": 62.31,
+            "mape_n": 102385
+          },
+          "seasonal_naive": {
+            "n": 120797,
+            "mae": 16.253,
+            "rmse": 28.149,
+            "r2": 0.4574,
+            "mape": 64.35,
+            "mape_n": 102261
+          }
+        },
+        "persistence_overall": {
+          "n": 486178,
+          "mae": 50.245,
+          "rmse": 89.124,
+          "r2": 0.4552,
+          "mape": 54.57,
+          "mape_n": 466472
+        },
+        "seasonal_naive_overall": {
+          "n": 485886,
+          "mae": 51.767,
+          "rmse": 91.569,
+          "r2": 0.4258,
+          "mape": 56.85,
+          "mape_n": 466163
+        }
+      }
+    },
+    "by_pollutant": {
+      "pm25": {
+        "model": {
+          "n": 372230,
+          "mae": 46.108,
+          "rmse": 69.898,
+          "r2": 0.471,
+          "mape": 52.61,
+          "mape_n": 371627
+        },
+        "persistence": {
+          "n": 367811,
+          "mae": 55.394,
+          "rmse": 84.091,
+          "r2": 0.2344,
+          "mape": 56.76,
+          "mape_n": 367218
+        },
+        "seasonal_naive": {
+          "n": 367360,
+          "mae": 60.182,
+          "rmse": 91.036,
+          "r2": 0.1052,
+          "mape": 61.55,
+          "mape_n": 366768
+        }
+      },
+      "pm10": {
+        "model": {
+          "n": 372462,
+          "mae": 80.281,
+          "rmse": 112.177,
+          "r2": 0.3249,
+          "mape": 41.26,
+          "mape_n": 372429
+        },
+        "persistence": {
+          "n": 368135,
+          "mae": 98.15,
+          "rmse": 139.039,
+          "r2": -0.037,
+          "mape": 48.42,
+          "mape_n": 368102
+        },
+        "seasonal_naive": {
+          "n": 367650,
+          "mae": 104.995,
+          "rmse": 146.899,
+          "r2": -0.1559,
+          "mape": 51.6,
+          "mape_n": 367617
+        }
+      },
+      "no2": {
+        "model": {
+          "n": 373312,
+          "mae": 15.832,
+          "rmse": 23.477,
+          "r2": 0.5385,
+          "mape": 40.1,
+          "mape_n": 370318
+        },
+        "persistence": {
+          "n": 369024,
+          "mae": 17.451,
+          "rmse": 27.242,
+          "r2": 0.3792,
+          "mape": 40.43,
+          "mape_n": 366131
+        },
+        "seasonal_naive": {
+          "n": 368615,
+          "mae": 18.835,
+          "rmse": 28.895,
+          "r2": 0.302,
+          "mape": 43.95,
+          "mape_n": 365690
+        }
+      },
+      "o3": {
+        "model": {
+          "n": 370703,
+          "mae": 13.645,
+          "rmse": 22.644,
+          "r2": 0.6482,
+          "mape": 54.23,
+          "mape_n": 313783
+        },
+        "persistence": {
+          "n": 365773,
+          "mae": 14.518,
+          "rmse": 26.42,
+          "r2": 0.5228,
+          "mape": 57.03,
+          "mape_n": 309744
+        },
+        "seasonal_naive": {
+          "n": 365247,
+          "mae": 15.676,
+          "rmse": 27.785,
+          "r2": 0.4726,
+          "mape": 61.62,
+          "mape_n": 309250
+        }
+      }
+    }
+  },
+  "test": {
+    "overall": {
+      "n": 1444818,
+      "mae": 24.705,
+      "rmse": 45.745,
+      "r2": 0.5663,
+      "mape": 61.04,
+      "mape_n": 1391053
+    },
+    "persistence_overall": {
+      "n": 1401040,
+      "mae": 28.3,
+      "rmse": 56.483,
+      "r2": 0.3445,
+      "mape": 57.6,
+      "mape_n": 1349216
+    },
+    "seasonal_naive_overall": {
+      "n": 1398046,
+      "mae": 30.752,
+      "rmse": 60.491,
+      "r2": 0.2482,
+      "mape": 63.84,
+      "mape_n": 1346267
+    },
+    "by_horizon": {
+      "24h": {
+        "overall": {
+          "n": 484928,
+          "mae": 23.101,
+          "rmse": 43.473,
+          "r2": 0.6066,
+          "mape": 54.98,
+          "mape_n": 466937
+        },
+        "pm25": {
+          "model": {
+            "n": 119197,
+            "mae": 20.493,
+            "rmse": 30.788,
+            "r2": -0.1312,
+            "mape": 75.16,
+            "mape_n": 117383
+          },
+          "persistence": {
+            "n": 115906,
+            "mae": 20.554,
+            "rmse": 31.406,
+            "r2": -0.181,
+            "mape": 61.72,
+            "mape_n": 114184
+          },
+          "seasonal_naive": {
+            "n": 114811,
+            "mae": 22.797,
+            "rmse": 34.066,
+            "r2": -0.3834,
+            "mape": 70.44,
+            "mape_n": 113087
+          }
+        },
+        "pm10": {
+          "model": {
+            "n": 120810,
+            "mae": 51.872,
+            "rmse": 77.632,
+            "r2": 0.3161,
+            "mape": 57.8,
+            "mape_n": 120680
+          },
+          "persistence": {
+            "n": 117694,
+            "mae": 59.941,
+            "rmse": 93.514,
+            "r2": 0.0175,
+            "mape": 57.39,
+            "mape_n": 117565
+          },
+          "seasonal_naive": {
+            "n": 116590,
+            "mae": 68.845,
+            "rmse": 106.074,
+            "r2": -0.2602,
+            "mape": 70.18,
+            "mape_n": 116460
+          }
+        },
+        "no2": {
+          "model": {
+            "n": 122748,
+            "mae": 10.518,
+            "rmse": 17.676,
+            "r2": 0.5531,
+            "mape": 39.83,
+            "mape_n": 118941
+          },
+          "persistence": {
+            "n": 119917,
+            "mae": 11.386,
+            "rmse": 20.352,
+            "r2": 0.4085,
+            "mape": 40.15,
+            "mape_n": 116330
+          },
+          "seasonal_naive": {
+            "n": 118873,
+            "mae": 12.599,
+            "rmse": 21.644,
+            "r2": 0.3308,
+            "mape": 45.28,
+            "mape_n": 115339
+          }
+        },
+        "o3": {
+          "model": {
+            "n": 122173,
+            "mae": 9.836,
+            "rmse": 17.413,
+            "r2": 0.5596,
+            "mape": 46.72,
+            "mape_n": 109933
+          },
+          "persistence": {
+            "n": 119133,
+            "mae": 10.028,
+            "rmse": 20.52,
+            "r2": 0.3927,
+            "mape": 43.71,
+            "mape_n": 107177
+          },
+          "seasonal_naive": {
+            "n": 117978,
+            "mae": 11.196,
+            "rmse": 21.776,
+            "r2": 0.3162,
+            "mape": 48.83,
+            "mape_n": 106124
+          }
+        },
+        "persistence_overall": {
+          "n": 472650,
+          "mae": 25.383,
+          "rmse": 51.29,
+          "r2": 0.4566,
+          "mape": 50.85,
+          "mape_n": 455256
+        },
+        "seasonal_naive_overall": {
+          "n": 468252,
+          "mae": 28.751,
+          "rmse": 57.658,
+          "r2": 0.3142,
+          "mape": 58.85,
+          "mape_n": 451010
+        }
+      },
+      "48h": {
+        "overall": {
+          "n": 481614,
+          "mae": 25.163,
+          "rmse": 46.37,
+          "r2": 0.5545,
+          "mape": 62.95,
+          "mape_n": 463676
+        },
+        "pm25": {
+          "model": {
+            "n": 118370,
+            "mae": 20.816,
+            "rmse": 28.444,
+            "r2": 0.0361,
+            "mape": 79.98,
+            "mape_n": 116564
+          },
+          "persistence": {
+            "n": 113989,
+            "mae": 22.722,
+            "rmse": 34.028,
+            "r2": -0.378,
+            "mape": 69.45,
+            "mape_n": 112273
+          },
+          "seasonal_naive": {
+            "n": 114421,
+            "mae": 24.437,
+            "rmse": 35.984,
+            "r2": -0.5286,
+            "mape": 76.55,
+            "mape_n": 112705
+          }
+        },
+        "pm10": {
+          "model": {
+            "n": 120003,
+            "mae": 57.131,
+            "rmse": 84.327,
+            "r2": 0.1948,
+            "mape": 68.05,
+            "mape_n": 119874
+          },
+          "persistence": {
+            "n": 115788,
+            "mae": 68.365,
+            "rmse": 105.22,
+            "r2": -0.2374,
+            "mape": 68.6,
+            "mape_n": 115659
+          },
+          "seasonal_naive": {
+            "n": 116247,
+            "mae": 75.04,
+            "rmse": 112.12,
+            "r2": -0.4099,
+            "mape": 77.6,
+            "mape_n": 116119
+          }
+        },
+        "no2": {
+          "model": {
+            "n": 121910,
+            "mae": 11.944,
+            "rmse": 19.083,
+            "r2": 0.481,
+            "mape": 48.77,
+            "mape_n": 118125
+          },
+          "persistence": {
+            "n": 118038,
+            "mae": 12.624,
+            "rmse": 21.694,
+            "r2": 0.3303,
+            "mape": 45.31,
+            "mape_n": 114526
+          },
+          "seasonal_naive": {
+            "n": 118503,
+            "mae": 13.446,
+            "rmse": 22.695,
+            "r2": 0.2724,
+            "mape": 49.03,
+            "mape_n": 114925
+          }
+        },
+        "o3": {
+          "model": {
+            "n": 121331,
+            "mae": 11.067,
+            "rmse": 18.61,
+            "r2": 0.4978,
+            "mape": 54.49,
+            "mape_n": 109113
+          },
+          "persistence": {
+            "n": 117163,
+            "mae": 11.172,
+            "rmse": 21.785,
+            "r2": 0.3175,
+            "mape": 48.82,
+            "mape_n": 105330
+          },
+          "seasonal_naive": {
+            "n": 117541,
+            "mae": 11.752,
+            "rmse": 22.291,
+            "r2": 0.2764,
+            "mape": 52.04,
+            "mape_n": 105630
+          }
+        },
+        "persistence_overall": {
+          "n": 464978,
+          "mae": 28.614,
+          "rmse": 57.27,
+          "r2": 0.3267,
+          "mape": 58.2,
+          "mape_n": 447788
+        },
+        "seasonal_naive_overall": {
+          "n": 466712,
+          "mae": 31.056,
+          "rmse": 60.865,
+          "r2": 0.2393,
+          "mape": 64.02,
+          "mape_n": 449379
+        }
+      },
+      "72h": {
+        "overall": {
+          "n": 478276,
+          "mae": 25.871,
+          "rmse": 47.331,
+          "r2": 0.5377,
+          "mape": 65.27,
+          "mape_n": 460440
+        },
+        "pm25": {
+          "model": {
+            "n": 117539,
+            "mae": 21.197,
+            "rmse": 28.591,
+            "r2": 0.0259,
+            "mape": 82.58,
+            "mape_n": 115736
+          },
+          "persistence": {
+            "n": 113595,
+            "mae": 24.406,
+            "rmse": 35.965,
+            "r2": -0.5272,
+            "mape": 76.48,
+            "mape_n": 111882
+          },
+          "seasonal_naive": {
+            "n": 113566,
+            "mae": 25.171,
+            "rmse": 36.628,
+            "r2": -0.6044,
+            "mape": 81.77,
+            "mape_n": 111831
+          }
+        },
+        "pm10": {
+          "model": {
+            "n": 119172,
+            "mae": 58.031,
+            "rmse": 85.977,
+            "r2": 0.1665,
+            "mape": 65.96,
+            "mape_n": 119043
+          },
+          "persistence": {
+            "n": 115421,
+            "mae": 74.697,
+            "rmse": 111.523,
+            "r2": -0.3888,
+            "mape": 77.12,
+            "mape_n": 115293
+          },
+          "seasonal_naive": {
+            "n": 115391,
+            "mae": 78.902,
+            "rmse": 116.012,
+            "r2": -0.4996,
+            "mape": 85.14,
+            "mape_n": 115262
+          }
+        },
+        "no2": {
+          "model": {
+            "n": 121069,
+            "mae": 12.707,
+            "rmse": 20.052,
+            "r2": 0.4281,
+            "mape": 52.86,
+            "mape_n": 117292
+          },
+          "persistence": {
+            "n": 117668,
+            "mae": 13.462,
+            "rmse": 22.732,
+            "r2": 0.2714,
+            "mape": 49.1,
+            "mape_n": 114098
+          },
+          "seasonal_naive": {
+            "n": 117561,
+            "mae": 13.976,
+            "rmse": 23.264,
+            "r2": 0.2314,
+            "mape": 51.97,
+            "mape_n": 113969
+          }
+        },
+        "o3": {
+          "model": {
+            "n": 120496,
+            "mae": 11.848,
+            "rmse": 19.482,
+            "r2": 0.4502,
+            "mape": 59.47,
+            "mape_n": 108369
+          },
+          "persistence": {
+            "n": 116728,
+            "mae": 11.735,
+            "rmse": 22.301,
+            "r2": 0.2766,
+            "mape": 51.99,
+            "mape_n": 104899
+          },
+          "seasonal_naive": {
+            "n": 116564,
+            "mae": 12.27,
+            "rmse": 22.895,
+            "r2": 0.2366,
+            "mape": 54.87,
+            "mape_n": 104816
+          }
+        },
+        "persistence_overall": {
+          "n": 463412,
+          "mae": 30.962,
+          "rmse": 60.591,
+          "r2": 0.2491,
+          "mape": 63.88,
+          "mape_n": 446172
+        },
+        "seasonal_naive_overall": {
+          "n": 463082,
+          "mae": 32.47,
+          "rmse": 62.865,
+          "r2": 0.191,
+          "mape": 68.7,
+          "mape_n": 445878
+        }
+      }
+    },
+    "by_pollutant": {
+      "pm25": {
+        "model": {
+          "n": 355106,
+          "mae": 20.834,
+          "rmse": 29.299,
+          "r2": -0.0234,
+          "mape": 79.22,
+          "mape_n": 349683
+        },
+        "persistence": {
+          "n": 343490,
+          "mae": 22.547,
+          "rmse": 33.835,
+          "r2": -0.3616,
+          "mape": 69.17,
+          "mape_n": 338339
+        },
+        "seasonal_naive": {
+          "n": 342798,
+          "mae": 24.131,
+          "rmse": 35.572,
+          "r2": -0.505,
+          "mape": 76.23,
+          "mape_n": 337623
+        }
+      },
+      "pm10": {
+        "model": {
+          "n": 359985,
+          "mae": 55.664,
+          "rmse": 82.706,
+          "r2": 0.226,
+          "mape": 63.92,
+          "mape_n": 359597
+        },
+        "persistence": {
+          "n": 348903,
+          "mae": 67.618,
+          "rmse": 103.626,
+          "r2": -0.2019,
+          "mape": 67.64,
+          "mape_n": 348517
+        },
+        "seasonal_naive": {
+          "n": 348228,
+          "mae": 74.246,
+          "rmse": 111.46,
+          "r2": -0.3897,
+          "mape": 77.61,
+          "mape_n": 347841
+        }
+      },
+      "no2": {
+        "model": {
+          "n": 365727,
+          "mae": 11.718,
+          "rmse": 18.956,
+          "r2": 0.4876,
+          "mape": 47.13,
+          "mape_n": 354358
+        },
+        "persistence": {
+          "n": 355623,
+          "mae": 12.484,
+          "rmse": 21.607,
+          "r2": 0.3369,
+          "mape": 44.82,
+          "mape_n": 344954
+        },
+        "seasonal_naive": {
+          "n": 354937,
+          "mae": 13.338,
+          "rmse": 22.541,
+          "r2": 0.2783,
+          "mape": 48.75,
+          "mape_n": 344233
+        }
+      },
+      "o3": {
+        "model": {
+          "n": 364000,
+          "mae": 10.912,
+          "rmse": 18.516,
+          "r2": 0.5028,
+          "mape": 53.53,
+          "mape_n": 327415
+        },
+        "persistence": {
+          "n": 353024,
+          "mae": 10.973,
+          "rmse": 21.542,
+          "r2": 0.3295,
+          "mape": 48.14,
+          "mape_n": 317406
+        },
+        "seasonal_naive": {
+          "n": 352083,
+          "mae": 11.737,
+          "rmse": 22.323,
+          "r2": 0.2767,
+          "mape": 51.9,
+          "mape_n": 316570
+        }
+      }
+    }
+  },
+  "test_rolling_origin_24h": [
+    {
+      "fold": 1,
+      "start_ts": "2026-05-03 10:00:00",
+      "end_ts": "2026-06-22 05:00:00",
+      "n_windows": 44252,
+      "horizon_hours": 24,
+      "overall": {
+        "n": 167667,
+        "mae": 29.439,
+        "rmse": 52.567,
+        "r2": 0.5866,
+        "mape": 59.61,
+        "mape_n": 164068
+      },
+      "by_pollutant": {
+        "pm25": {
+          "n": 41594,
+          "mae": 26.914,
+          "rmse": 40.583,
+          "r2": -0.6499,
+          "mape": 88.89,
+          "mape_n": 41342
+        },
+        "pm10": {
+          "n": 41809,
+          "mae": 65.731,
+          "rmse": 92.957,
+          "r2": 0.1832,
+          "mape": 56.51,
+          "mape_n": 41800
+        },
+        "no2": {
+          "n": 42137,
+          "mae": 12.997,
+          "rmse": 21.538,
+          "r2": 0.5354,
+          "mape": 42.43,
+          "mape_n": 41392
+        },
+        "o3": {
+          "n": 42127,
+          "mae": 12.36,
+          "rmse": 18.223,
+          "r2": 0.5598,
+          "mape": 50.24,
+          "mape_n": 39534
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "start_ts": "2026-06-22 06:00:00",
+      "end_ts": "2026-08-11 01:00:00",
+      "n_windows": 44252,
+      "horizon_hours": 24,
+      "overall": {
+        "n": 164188,
+        "mae": 20.925,
+        "rmse": 42.344,
+        "r2": 0.5859,
+        "mape": 52.12,
+        "mape_n": 156106
+      },
+      "by_pollutant": {
+        "pm25": {
+          "n": 40266,
+          "mae": 16.68,
+          "rmse": 24.418,
+          "r2": 0.1569,
+          "mape": 63.0,
+          "mape_n": 39562
+        },
+        "pm10": {
+          "n": 40905,
+          "mae": 48.968,
+          "rmse": 77.716,
+          "r2": 0.314,
+          "mape": 58.38,
+          "mape_n": 40852
+        },
+        "no2": {
+          "n": 41613,
+          "mae": 9.353,
+          "rmse": 14.921,
+          "r2": 0.5367,
+          "mape": 38.66,
+          "mape_n": 40124
+        },
+        "o3": {
+          "n": 41404,
+          "mae": 8.979,
+          "rmse": 18.423,
+          "r2": 0.4615,
+          "mape": 48.04,
+          "mape_n": 35568
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "start_ts": "2026-08-11 02:00:00",
+      "end_ts": "2026-09-29 21:00:00",
+      "n_windows": 44252,
+      "horizon_hours": 24,
+      "overall": {
+        "n": 152795,
+        "mae": 18.47,
+        "rmse": 32.173,
+        "r2": 0.6429,
+        "mape": 52.88,
+        "mape_n": 146500
+      },
+      "by_pollutant": {
+        "pm25": {
+          "n": 37267,
+          "mae": 17.429,
+          "rmse": 23.394,
+          "r2": 0.2467,
+          "mape": 72.86,
+          "mape_n": 36409
+        },
+        "pm10": {
+          "n": 38026,
+          "mae": 39.714,
+          "rmse": 55.997,
+          "r2": 0.3153,
+          "mape": 58.64,
+          "mape_n": 37958
+        },
+        "no2": {
+          "n": 38928,
+          "mae": 9.078,
+          "rmse": 15.642,
+          "r2": 0.5609,
+          "mape": 38.25,
+          "mape_n": 37357
+        },
+        "o3": {
+          "n": 38574,
+          "mae": 8.01,
+          "rmse": 15.276,
+          "r2": 0.5862,
+          "mape": 41.4,
+          "mape_n": 34776
+        }
+      }
+    }
+  ],
+  "test_rolling_origin_72h": [
+    {
+      "fold": 1,
+      "start_ts": "2026-05-03 10:00:00",
+      "end_ts": "2026-06-21 13:00:00",
+      "n_windows": 43660,
+      "horizon_hours": 72,
+      "overall": {
+        "n": 165418,
+        "mae": 30.624,
+        "rmse": 53.82,
+        "r2": 0.5772,
+        "mape": 63.04,
+        "mape_n": 161717
+      },
+      "by_pollutant": {
+        "pm25": {
+          "n": 41029,
+          "mae": 24.224,
+          "rmse": 31.966,
+          "r2": -0.0147,
+          "mape": 80.78,
+          "mape_n": 40772
+        },
+        "pm10": {
+          "n": 41273,
+          "mae": 69.0,
+          "rmse": 97.877,
+          "r2": 0.0992,
+          "mape": 57.32,
+          "mape_n": 41265
+        },
+        "no2": {
+          "n": 41560,
+          "mae": 14.968,
+          "rmse": 24.134,
+          "r2": 0.424,
+          "mape": 52.24,
+          "mape_n": 40801
+        },
+        "o3": {
+          "n": 41556,
+          "mae": 14.484,
+          "rmse": 20.595,
+          "r2": 0.443,
+          "mape": 61.85,
+          "mape_n": 38879
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "start_ts": "2026-06-21 14:00:00",
+      "end_ts": "2026-08-09 17:00:00",
+      "n_windows": 43660,
+      "horizon_hours": 72,
+      "overall": {
+        "n": 162022,
+        "mae": 24.058,
+        "rmse": 48.268,
+        "r2": 0.45,
+        "mape": 64.18,
+        "mape_n": 154098
+      },
+      "by_pollutant": {
+        "pm25": {
+          "n": 39722,
+          "mae": 18.451,
+          "rmse": 26.016,
+          "r2": 0.0246,
+          "mape": 75.16,
+          "mape_n": 39024
+        },
+        "pm10": {
+          "n": 40363,
+          "mae": 55.628,
+          "rmse": 89.334,
+          "r2": 0.0736,
+          "mape": 67.11,
+          "mape_n": 40310
+        },
+        "no2": {
+          "n": 41076,
+          "mae": 11.641,
+          "rmse": 17.174,
+          "r2": 0.3743,
+          "mape": 53.51,
+          "mape_n": 39602
+        },
+        "o3": {
+          "n": 40861,
+          "mae": 10.807,
+          "rmse": 20.01,
+          "r2": 0.3738,
+          "mape": 60.67,
+          "mape_n": 35162
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "start_ts": "2026-08-09 18:00:00",
+      "end_ts": "2026-09-27 21:00:00",
+      "n_windows": 43660,
+      "horizon_hours": 72,
+      "overall": {
+        "n": 150558,
+        "mae": 22.579,
+        "rmse": 37.698,
+        "r2": 0.5121,
+        "mape": 68.97,
+        "mape_n": 144362
+      },
+      "by_pollutant": {
+        "pm25": {
+          "n": 36718,
+          "mae": 20.764,
+          "rmse": 27.203,
+          "r2": -0.0156,
+          "mape": 92.78,
+          "mape_n": 35870
+        },
+        "pm10": {
+          "n": 37466,
+          "mae": 48.484,
+          "rmse": 65.906,
+          "r2": 0.0588,
+          "mape": 74.29,
+          "mape_n": 37398
+        },
+        "no2": {
+          "n": 38363,
+          "mae": 11.388,
+          "rmse": 17.917,
+          "r2": 0.4276,
+          "mape": 52.89,
+          "mape_n": 36821
+        },
+        "o3": {
+          "n": 38011,
+          "mae": 10.094,
+          "rmse": 17.577,
+          "r2": 0.4416,
+          "mape": 55.51,
+          "mape_n": 34273
+        }
+      }
+    }
+  ],
+  "feature_importance_top15": {
+    "24h_pm25": [
+      {
+        "feature": "pm25",
+        "gain": 16138254639.0,
+        "gain_share": 0.4286,
+        "splits": 164
+      },
+      {
+        "feature": "pm25_lag_1h",
+        "gain": 6489695022.0,
+        "gain_share": 0.1724,
+        "splits": 47
+      },
+      {
+        "feature": "pm25_roll_mean_6h",
+        "gain": 3443971481.0,
+        "gain_share": 0.0915,
+        "splits": 26
+      },
+      {
+        "feature": "pm25_lag_24h",
+        "gain": 2266220775.0,
+        "gain_share": 0.0602,
+        "splits": 128
+      },
+      {
+        "feature": "day_of_year",
+        "gain": 1492298085.0,
+        "gain_share": 0.0396,
+        "splits": 354
+      },
+      {
+        "feature": "doy_sin",
+        "gain": 974803277.0,
+        "gain_share": 0.0259,
+        "splits": 192
+      },
+      {
+        "feature": "pm25_roll_mean_12h",
+        "gain": 841122432.0,
+        "gain_share": 0.0223,
+        "splits": 8
+      },
+      {
+        "feature": "blh_roll_mean_24h",
+        "gain": 808372663.0,
+        "gain_share": 0.0215,
+        "splits": 232
+      },
+      {
+        "feature": "day",
+        "gain": 621998906.0,
+        "gain_share": 0.0165,
+        "splits": 170
+      },
+      {
+        "feature": "doy_cos",
+        "gain": 592533728.0,
+        "gain_share": 0.0157,
+        "splits": 159
+      },
+      {
+        "feature": "station_idx",
+        "gain": 475485679.0,
+        "gain_share": 0.0126,
+        "splits": 203
+      },
+      {
+        "feature": "blh_lag_1h",
+        "gain": 458428334.0,
+        "gain_share": 0.0122,
+        "splits": 132
+      },
+      {
+        "feature": "pm25_prev_day_mean_24h",
+        "gain": 437178138.0,
+        "gain_share": 0.0116,
+        "splits": 61
+      },
+      {
+        "feature": "pm25_roll_mean_24h",
+        "gain": 383659940.0,
+        "gain_share": 0.0102,
+        "splits": 32
+      },
+      {
+        "feature": "weekday_sin",
+        "gain": 237950203.0,
+        "gain_share": 0.0063,
+        "splits": 86
+      }
+    ],
+    "24h_pm10": [
+      {
+        "feature": "pm10",
+        "gain": 41791645762.0,
+        "gain_share": 0.546,
+        "splits": 175
+      },
+      {
+        "feature": "pm10_lag_1h",
+        "gain": 6431970732.0,
+        "gain_share": 0.084,
+        "splits": 36
+      },
+      {
+        "feature": "pm10_roll_mean_24h",
+        "gain": 6103415675.0,
+        "gain_share": 0.0797,
+        "splits": 59
+      },
+      {
+        "feature": "pm10_lag_24h",
+        "gain": 3356306422.0,
+        "gain_share": 0.0439,
+        "splits": 105
+      },
+      {
+        "feature": "day_of_year",
+        "gain": 3264043416.0,
+        "gain_share": 0.0426,
+        "splits": 416
+      },
+      {
+        "feature": "pm25",
+        "gain": 2025513282.0,
+        "gain_share": 0.0265,
+        "splits": 40
+      },
+      {
+        "feature": "station_idx",
+        "gain": 1728860140.0,
+        "gain_share": 0.0226,
+        "splits": 294
+      },
+      {
+        "feature": "pm10_prev_day_mean_24h",
+        "gain": 1681313080.0,
+        "gain_share": 0.022,
+        "splits": 85
+      },
+      {
+        "feature": "doy_sin",
+        "gain": 1571021980.0,
+        "gain_share": 0.0205,
+        "splits": 165
+      },
+      {
+        "feature": "pm10_roll_mean_6h",
+        "gain": 935620154.0,
+        "gain_share": 0.0122,
+        "splits": 11
+      },
+      {
+        "feature": "pm25_lag_24h",
+        "gain": 844701856.0,
+        "gain_share": 0.011,
+        "splits": 22
+      },
+      {
+        "feature": "day",
+        "gain": 772199910.0,
+        "gain_share": 0.0101,
+        "splits": 132
+      },
+      {
+        "feature": "blh_roll_mean_24h",
+        "gain": 749448368.0,
+        "gain_share": 0.0098,
+        "splits": 157
+      },
+      {
+        "feature": "doy_cos",
+        "gain": 670658390.0,
+        "gain_share": 0.0088,
+        "splits": 141
+      },
+      {
+        "feature": "blh_lag_1h",
+        "gain": 581742410.0,
+        "gain_share": 0.0076,
+        "splits": 104
+      }
+    ],
+    "24h_no2": [
+      {
+        "feature": "no2",
+        "gain": 3493213495.91,
+        "gain_share": 0.686,
+        "splits": 327
+      },
+      {
+        "feature": "no2_lag_1h",
+        "gain": 398880762.9,
+        "gain_share": 0.0783,
+        "splits": 98
+      },
+      {
+        "feature": "no2_lag_24h",
+        "gain": 339713367.29,
+        "gain_share": 0.0667,
+        "splits": 261
+      },
+      {
+        "feature": "no2_roll_mean_24h",
+        "gain": 186792324.99,
+        "gain_share": 0.0367,
+        "splits": 67
+      },
+      {
+        "feature": "station_idx",
+        "gain": 118303577.61,
+        "gain_share": 0.0232,
+        "splits": 548
+      },
+      {
+        "feature": "no2_roll_mean_6h",
+        "gain": 109820853.4,
+        "gain_share": 0.0216,
+        "splits": 83
+      },
+      {
+        "feature": "no2_prev_day_mean_24h",
+        "gain": 49307443.69,
+        "gain_share": 0.0097,
+        "splits": 120
+      },
+      {
+        "feature": "day_of_year",
+        "gain": 29074363.7,
+        "gain_share": 0.0057,
+        "splits": 160
+      },
+      {
+        "feature": "hour",
+        "gain": 27272936.7,
+        "gain_share": 0.0054,
+        "splits": 86
+      },
+      {
+        "feature": "doy_cos",
+        "gain": 23721245.3,
+        "gain_share": 0.0047,
+        "splits": 118
+      },
+      {
+        "feature": "doy_sin",
+        "gain": 18344884.3,
+        "gain_share": 0.0036,
+        "splits": 90
+      },
+      {
+        "feature": "rh_lag_6h",
+        "gain": 17415188.1,
+        "gain_share": 0.0034,
+        "splits": 83
+      },
+      {
+        "feature": "no2_o3_ratio",
+        "gain": 17192350.7,
+        "gain_share": 0.0034,
+        "splits": 21
+      },
+      {
+        "feature": "pressure_hpa",
+        "gain": 16088961.7,
+        "gain_share": 0.0032,
+        "splits": 86
+      },
+      {
+        "feature": "no2_roll_mean_12h",
+        "gain": 14834828.6,
+        "gain_share": 0.0029,
+        "splits": 43
+      }
+    ],
+    "24h_o3": [
+      {
+        "feature": "o3",
+        "gain": 4792669476.37,
+        "gain_share": 0.7013,
+        "splits": 392
+      },
+      {
+        "feature": "o3_lag_24h",
+        "gain": 1023526028.62,
+        "gain_share": 0.1498,
+        "splits": 370
+      },
+      {
+        "feature": "o3_lag_1h",
+        "gain": 306668044.51,
+        "gain_share": 0.0449,
+        "splits": 115
+      },
+      {
+        "feature": "hour_cos",
+        "gain": 94169074.61,
+        "gain_share": 0.0138,
+        "splits": 218
+      },
+      {
+        "feature": "station_idx",
+        "gain": 91120383.81,
+        "gain_share": 0.0133,
+        "splits": 713
+      },
+      {
+        "feature": "o3_roll_mean_6h",
+        "gain": 44463448.69,
+        "gain_share": 0.0065,
+        "splits": 120
+      },
+      {
+        "feature": "o3_diff_24h",
+        "gain": 39599459.69,
+        "gain_share": 0.0058,
+        "splits": 130
+      },
+      {
+        "feature": "o3_prev_day_mean_24h",
+        "gain": 35380789.61,
+        "gain_share": 0.0052,
+        "splits": 206
+      },
+      {
+        "feature": "doy_cos",
+        "gain": 31798076.58,
+        "gain_share": 0.0047,
+        "splits": 251
+      },
+      {
+        "feature": "doy_sin",
+        "gain": 25451849.34,
+        "gain_share": 0.0037,
+        "splits": 233
+      },
+      {
+        "feature": "day_of_year",
+        "gain": 24253011.29,
+        "gain_share": 0.0035,
+        "splits": 212
+      },
+      {
+        "feature": "day",
+        "gain": 23106237.02,
+        "gain_share": 0.0034,
+        "splits": 239
+      },
+      {
+        "feature": "target_hour_cos",
+        "gain": 20329969.6,
+        "gain_share": 0.003,
+        "splits": 50
+      },
+      {
+        "feature": "rh",
+        "gain": 19068170.8,
+        "gain_share": 0.0028,
+        "splits": 50
+      },
+      {
+        "feature": "blh_roll_mean_24h",
+        "gain": 16832574.55,
+        "gain_share": 0.0025,
+        "splits": 180
+      }
+    ],
+    "48h_pm25": [
+      {
+        "feature": "pm25",
+        "gain": 12758287426.0,
+        "gain_share": 0.3593,
+        "splits": 100
+      },
+      {
+        "feature": "pm25_lag_1h",
+        "gain": 5275445376.0,
+        "gain_share": 0.1486,
+        "splits": 33
+      },
+      {
+        "feature": "pm25_lag_24h",
+        "gain": 3494541410.0,
+        "gain_share": 0.0984,
+        "splits": 109
+      },
+      {
+        "feature": "pm25_roll_mean_6h",
+        "gain": 2158773386.0,
+        "gain_share": 0.0608,
+        "splits": 17
+      },
+      {
+        "feature": "doy_sin",
+        "gain": 1717261724.0,
+        "gain_share": 0.0484,
+        "splits": 193
+      },
+      {
+        "feature": "day_of_year",
+        "gain": 1646340655.0,
+        "gain_share": 0.0464,
+        "splits": 288
+      },
+      {
+        "feature": "doy_cos",
+        "gain": 1441843480.0,
+        "gain_share": 0.0406,
+        "splits": 186
+      },
+      {
+        "feature": "pm25_roll_mean_24h",
+        "gain": 1096232034.0,
+        "gain_share": 0.0309,
+        "splits": 15
+      },
+      {
+        "feature": "day",
+        "gain": 906312567.0,
+        "gain_share": 0.0255,
+        "splits": 158
+      },
+      {
+        "feature": "blh_roll_mean_24h",
+        "gain": 778180598.0,
+        "gain_share": 0.0219,
+        "splits": 183
+      },
+      {
+        "feature": "pm25_roll_mean_12h",
+        "gain": 683871162.0,
+        "gain_share": 0.0193,
+        "splits": 2
+      },
+      {
+        "feature": "station_idx",
+        "gain": 651007229.0,
+        "gain_share": 0.0183,
+        "splits": 173
+      },
+      {
+        "feature": "blh_lag_1h",
+        "gain": 376455610.0,
+        "gain_share": 0.0106,
+        "splits": 80
+      },
+      {
+        "feature": "pressure_hpa",
+        "gain": 332610892.0,
+        "gain_share": 0.0094,
+        "splits": 56
+      },
+      {
+        "feature": "hour",
+        "gain": 252161689.0,
+        "gain_share": 0.0071,
+        "splits": 79
+      }
+    ],
+    "48h_pm10": [
+      {
+        "feature": "pm10",
+        "gain": 28847676000.0,
+        "gain_share": 0.4017,
+        "splits": 110
+      },
+      {
+        "feature": "pm10_lag_24h",
+        "gain": 7277877428.0,
+        "gain_share": 0.1013,
+        "splits": 73
+      },
+      {
+        "feature": "pm10_roll_mean_24h",
+        "gain": 6753694170.0,
+        "gain_share": 0.094,
+        "splits": 29
+      },
+      {
+        "feature": "pm10_lag_1h",
+        "gain": 3574463180.0,
+        "gain_share": 0.0498,
+        "splits": 18
+      },
+      {
+        "feature": "pm10_prev_day_mean_24h",
+        "gain": 3573879100.0,
+        "gain_share": 0.0498,
+        "splits": 51
+      },
+      {
+        "feature": "day_of_year",
+        "gain": 3538177380.0,
+        "gain_share": 0.0493,
+        "splits": 299
+      },
+      {
+        "feature": "doy_sin",
+        "gain": 2640595406.0,
+        "gain_share": 0.0368,
+        "splits": 174
+      },
+      {
+        "feature": "station_idx",
+        "gain": 2467279060.0,
+        "gain_share": 0.0344,
+        "splits": 272
+      },
+      {
+        "feature": "pm25",
+        "gain": 2384180468.0,
+        "gain_share": 0.0332,
+        "splits": 25
+      },
+      {
+        "feature": "doy_cos",
+        "gain": 2077491700.0,
+        "gain_share": 0.0289,
+        "splits": 152
+      },
+      {
+        "feature": "blh_roll_mean_24h",
+        "gain": 1237434840.0,
+        "gain_share": 0.0172,
+        "splits": 158
+      },
+      {
+        "feature": "day",
+        "gain": 1209638690.0,
+        "gain_share": 0.0168,
+        "splits": 137
+      },
+      {
+        "feature": "pressure_hpa",
+        "gain": 708148160.0,
+        "gain_share": 0.0099,
+        "splits": 66
+      },
+      {
+        "feature": "rh_roll_mean_24h",
+        "gain": 690009050.0,
+        "gain_share": 0.0096,
+        "splits": 81
+      },
+      {
+        "feature": "pm25_lag_24h",
+        "gain": 686946026.0,
+        "gain_share": 0.0096,
+        "splits": 9
+      }
+    ],
+    "48h_no2": [
+      {
+        "feature": "no2",
+        "gain": 2799250180.0,
+        "gain_share": 0.6229,
+        "splits": 219
+      },
+      {
+        "feature": "no2_lag_24h",
+        "gain": 539463249.0,
+        "gain_share": 0.12,
+        "splits": 197
+      },
+      {
+        "feature": "no2_lag_1h",
+        "gain": 340158284.0,
+        "gain_share": 0.0757,
+        "splits": 66
+      },
+      {
+        "feature": "station_idx",
+        "gain": 187197757.0,
+        "gain_share": 0.0417,
+        "splits": 476
+      },
+      {
+        "feature": "no2_roll_mean_24h",
+        "gain": 163836265.0,
+        "gain_share": 0.0365,
+        "splits": 43
+      },
+      {
+        "feature": "no2_prev_day_mean_24h",
+        "gain": 54654992.0,
+        "gain_share": 0.0122,
+        "splits": 86
+      },
+      {
+        "feature": "day_of_year",
+        "gain": 39596046.0,
+        "gain_share": 0.0088,
+        "splits": 132
+      },
+      {
+        "feature": "doy_cos",
+        "gain": 38701431.0,
+        "gain_share": 0.0086,
+        "splits": 100
+      },
+      {
+        "feature": "pressure_hpa",
+        "gain": 36638452.0,
+        "gain_share": 0.0082,
+        "splits": 104
+      },
+      {
+        "feature": "hour",
+        "gain": 33366635.0,
+        "gain_share": 0.0074,
+        "splits": 59
+      },
+      {
+        "feature": "no2_roll_mean_6h",
+        "gain": 27881868.0,
+        "gain_share": 0.0062,
+        "splits": 28
+      },
+      {
+        "feature": "doy_sin",
+        "gain": 18587484.0,
+        "gain_share": 0.0041,
+        "splits": 64
+      },
+      {
+        "feature": "rh_lag_6h",
+        "gain": 16233209.0,
+        "gain_share": 0.0036,
+        "splits": 47
+      },
+      {
+        "feature": "temp_c",
+        "gain": 14083317.0,
+        "gain_share": 0.0031,
+        "splits": 41
+      },
+      {
+        "feature": "no2_o3_ratio",
+        "gain": 12843869.0,
+        "gain_share": 0.0029,
+        "splits": 9
+      }
+    ],
+    "48h_o3": [
+      {
+        "feature": "o3",
+        "gain": 3920162406.99,
+        "gain_share": 0.6142,
+        "splits": 245
+      },
+      {
+        "feature": "o3_lag_24h",
+        "gain": 1323784443.09,
+        "gain_share": 0.2074,
+        "splits": 248
+      },
+      {
+        "feature": "o3_lag_1h",
+        "gain": 308545049.6,
+        "gain_share": 0.0483,
+        "splits": 80
+      },
+      {
+        "feature": "hour_cos",
+        "gain": 142164219.39,
+        "gain_share": 0.0223,
+        "splits": 192
+      },
+      {
+        "feature": "station_idx",
+        "gain": 115362175.48,
+        "gain_share": 0.0181,
+        "splits": 555
+      },
+      {
+        "feature": "o3_prev_day_mean_24h",
+        "gain": 59677129.41,
+        "gain_share": 0.0093,
+        "splits": 209
+      },
+      {
+        "feature": "doy_cos",
+        "gain": 43044082.9,
+        "gain_share": 0.0067,
+        "splits": 180
+      },
+      {
+        "feature": "o3_roll_mean_6h",
+        "gain": 39482396.9,
+        "gain_share": 0.0062,
+        "splits": 67
+      },
+      {
+        "feature": "target_hour_cos",
+        "gain": 35862866.6,
+        "gain_share": 0.0056,
+        "splits": 44
+      },
+      {
+        "feature": "hour",
+        "gain": 30740785.7,
+        "gain_share": 0.0048,
+        "splits": 83
+      },
+      {
+        "feature": "day_of_year",
+        "gain": 28998840.41,
+        "gain_share": 0.0045,
+        "splits": 157
+      },
+      {
+        "feature": "o3_diff_24h",
+        "gain": 28263669.4,
+        "gain_share": 0.0044,
+        "splits": 54
+      },
+      {
+        "feature": "day",
+        "gain": 25182139.0,
+        "gain_share": 0.0039,
+        "splits": 136
+      },
+      {
+        "feature": "doy_sin",
+        "gain": 22633521.8,
+        "gain_share": 0.0035,
+        "splits": 131
+      },
+      {
+        "feature": "pressure_hpa",
+        "gain": 19697614.01,
+        "gain_share": 0.0031,
+        "splits": 108
+      }
+    ],
+    "72h_pm25": [
+      {
+        "feature": "pm25",
+        "gain": 10268700892.0,
+        "gain_share": 0.2918,
+        "splits": 84
+      },
+      {
+        "feature": "pm25_lag_24h",
+        "gain": 4472416508.0,
+        "gain_share": 0.1271,
+        "splits": 86
+      },
+      {
+        "feature": "pm25_lag_1h",
+        "gain": 4243080854.0,
+        "gain_share": 0.1206,
+        "splits": 28
+      },
+      {
+        "feature": "day_of_year",
+        "gain": 2977036284.0,
+        "gain_share": 0.0846,
+        "splits": 293
+      },
+      {
+        "feature": "doy_sin",
+        "gain": 2547870074.0,
+        "gain_share": 0.0724,
+        "splits": 156
+      },
+      {
+        "feature": "doy_cos",
+        "gain": 1984264948.0,
+        "gain_share": 0.0564,
+        "splits": 137
+      },
+      {
+        "feature": "pm25_roll_mean_6h",
+        "gain": 1300443690.0,
+        "gain_share": 0.037,
+        "splits": 8
+      },
+      {
+        "feature": "day",
+        "gain": 950750890.0,
+        "gain_share": 0.027,
+        "splits": 161
+      },
+      {
+        "feature": "pm25_roll_mean_24h",
+        "gain": 915064458.0,
+        "gain_share": 0.026,
+        "splits": 5
+      },
+      {
+        "feature": "station_idx",
+        "gain": 868502510.0,
+        "gain_share": 0.0247,
+        "splits": 184
+      },
+      {
+        "feature": "blh_roll_mean_24h",
+        "gain": 844696350.0,
+        "gain_share": 0.024,
+        "splits": 150
+      },
+      {
+        "feature": "pm25_roll_mean_12h",
+        "gain": 636996538.0,
+        "gain_share": 0.0181,
+        "splits": 4
+      },
+      {
+        "feature": "hour",
+        "gain": 368096200.0,
+        "gain_share": 0.0105,
+        "splits": 79
+      },
+      {
+        "feature": "blh_lag_1h",
+        "gain": 339658320.0,
+        "gain_share": 0.0097,
+        "splits": 57
+      },
+      {
+        "feature": "pm25_prev_day_mean_24h",
+        "gain": 300549940.0,
+        "gain_share": 0.0085,
+        "splits": 30
+      }
+    ],
+    "72h_pm10": [
+      {
+        "feature": "pm10",
+        "gain": 25411865042.0,
+        "gain_share": 0.3392,
+        "splits": 98
+      },
+      {
+        "feature": "pm10_roll_mean_24h",
+        "gain": 7942113658.0,
+        "gain_share": 0.106,
+        "splits": 26
+      },
+      {
+        "feature": "pm10_lag_24h",
+        "gain": 7822904044.0,
+        "gain_share": 0.1044,
+        "splits": 77
+      },
+      {
+        "feature": "day_of_year",
+        "gain": 7261881822.0,
+        "gain_share": 0.0969,
+        "splits": 497
+      },
+      {
+        "feature": "station_idx",
+        "gain": 3245154460.0,
+        "gain_share": 0.0433,
+        "splits": 364
+      },
+      {
+        "feature": "doy_sin",
+        "gain": 3187779398.0,
+        "gain_share": 0.0425,
+        "splits": 234
+      },
+      {
+        "feature": "pm10_prev_day_mean_24h",
+        "gain": 3108619864.0,
+        "gain_share": 0.0415,
+        "splits": 55
+      },
+      {
+        "feature": "pm10_lag_1h",
+        "gain": 3093075788.0,
+        "gain_share": 0.0413,
+        "splits": 17
+      },
+      {
+        "feature": "doy_cos",
+        "gain": 2531964445.0,
+        "gain_share": 0.0338,
+        "splits": 196
+      },
+      {
+        "feature": "day",
+        "gain": 1967598710.0,
+        "gain_share": 0.0263,
+        "splits": 257
+      },
+      {
+        "feature": "blh_roll_mean_24h",
+        "gain": 1225193300.0,
+        "gain_share": 0.0164,
+        "splits": 176
+      },
+      {
+        "feature": "hour",
+        "gain": 956155860.0,
+        "gain_share": 0.0128,
+        "splits": 139
+      },
+      {
+        "feature": "rh_roll_mean_24h",
+        "gain": 897866950.0,
+        "gain_share": 0.012,
+        "splits": 111
+      },
+      {
+        "feature": "pressure_hpa",
+        "gain": 787767280.0,
+        "gain_share": 0.0105,
+        "splits": 100
+      },
+      {
+        "feature": "temp_c_roll_mean_24h",
+        "gain": 569256470.0,
+        "gain_share": 0.0076,
+        "splits": 72
+      }
+    ],
+    "72h_no2": [
+      {
+        "feature": "no2",
+        "gain": 2507166375.0,
+        "gain_share": 0.5867,
+        "splits": 173
+      },
+      {
+        "feature": "no2_lag_24h",
+        "gain": 573800830.0,
+        "gain_share": 0.1343,
+        "splits": 178
+      },
+      {
+        "feature": "no2_lag_1h",
+        "gain": 261983352.0,
+        "gain_share": 0.0613,
+        "splits": 55
+      },
+      {
+        "feature": "station_idx",
+        "gain": 237389058.0,
+        "gain_share": 0.0555,
+        "splits": 460
+      },
+      {
+        "feature": "no2_roll_mean_24h",
+        "gain": 124530952.0,
+        "gain_share": 0.0291,
+        "splits": 20
+      },
+      {
+        "feature": "no2_prev_day_mean_24h",
+        "gain": 79223398.0,
+        "gain_share": 0.0185,
+        "splits": 67
+      },
+      {
+        "feature": "doy_cos",
+        "gain": 62375610.0,
+        "gain_share": 0.0146,
+        "splits": 124
+      },
+      {
+        "feature": "day_of_year",
+        "gain": 44062752.0,
+        "gain_share": 0.0103,
+        "splits": 127
+      },
+      {
+        "feature": "pressure_hpa",
+        "gain": 39166280.0,
+        "gain_share": 0.0092,
+        "splits": 92
+      },
+      {
+        "feature": "hour",
+        "gain": 38936557.0,
+        "gain_share": 0.0091,
+        "splits": 61
+      },
+      {
+        "feature": "no2_roll_mean_6h",
+        "gain": 30247306.0,
+        "gain_share": 0.0071,
+        "splits": 34
+      },
+      {
+        "feature": "doy_sin",
+        "gain": 30051146.0,
+        "gain_share": 0.007,
+        "splits": 86
+      },
+      {
+        "feature": "rh_lag_6h",
+        "gain": 22397504.0,
+        "gain_share": 0.0052,
+        "splits": 56
+      },
+      {
+        "feature": "temp_c",
+        "gain": 17180853.0,
+        "gain_share": 0.004,
+        "splits": 39
+      },
+      {
+        "feature": "temp_c_roll_mean_24h",
+        "gain": 14452327.0,
+        "gain_share": 0.0034,
+        "splits": 32
+      }
+    ],
+    "72h_o3": [
+      {
+        "feature": "o3",
+        "gain": 3388853841.82,
+        "gain_share": 0.5507,
+        "splits": 215
+      },
+      {
+        "feature": "o3_lag_24h",
+        "gain": 1577838337.9,
+        "gain_share": 0.2564,
+        "splits": 200
+      },
+      {
+        "feature": "o3_lag_1h",
+        "gain": 262108809.0,
+        "gain_share": 0.0426,
+        "splits": 80
+      },
+      {
+        "feature": "station_idx",
+        "gain": 158361185.71,
+        "gain_share": 0.0257,
+        "splits": 587
+      },
+      {
+        "feature": "hour_cos",
+        "gain": 156085019.2,
+        "gain_share": 0.0254,
+        "splits": 171
+      },
+      {
+        "feature": "doy_cos",
+        "gain": 57841612.4,
+        "gain_share": 0.0094,
+        "splits": 193
+      },
+      {
+        "feature": "target_hour_cos",
+        "gain": 50250315.0,
+        "gain_share": 0.0082,
+        "splits": 52
+      },
+      {
+        "feature": "hour",
+        "gain": 44681161.3,
+        "gain_share": 0.0073,
+        "splits": 85
+      },
+      {
+        "feature": "day_of_year",
+        "gain": 43196617.81,
+        "gain_share": 0.007,
+        "splits": 175
+      },
+      {
+        "feature": "o3_prev_day_mean_24h",
+        "gain": 39980771.0,
+        "gain_share": 0.0065,
+        "splits": 112
+      },
+      {
+        "feature": "o3_roll_mean_6h",
+        "gain": 37258813.4,
+        "gain_share": 0.0061,
+        "splits": 60
+      },
+      {
+        "feature": "doy_sin",
+        "gain": 35557053.0,
+        "gain_share": 0.0058,
+        "splits": 122
+      },
+      {
+        "feature": "day",
+        "gain": 31374330.1,
+        "gain_share": 0.0051,
+        "splits": 119
+      },
+      {
+        "feature": "o3_diff_24h",
+        "gain": 25814142.1,
+        "gain_share": 0.0042,
+        "splits": 36
+      },
+      {
+        "feature": "rh",
+        "gain": 21793663.9,
+        "gain_share": 0.0035,
+        "splits": 42
+      }
+    ]
+  },
+  "test_sample_actual_vs_predicted": [
+    {
+      "station_id": "site_103",
+      "issue_ts": "2026-05-03 10:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-05-04 10:00:00",
+      "actual_pm25": 15.5,
+      "pred_pm25": 41.68,
+      "actual_pm10": 44.0,
+      "pred_pm10": 131.4,
+      "actual_no2": 23.75,
+      "pred_no2": 22.71,
+      "actual_o3": 23.0,
+      "pred_o3": 49.36
+    },
+    {
+      "station_id": "site_1560",
+      "issue_ts": "2026-05-05 21:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-05-06 21:00:00",
+      "actual_pm25": 105.0,
+      "pred_pm25": 50.8,
+      "actual_pm10": 254.0,
+      "pred_pm10": 158.89,
+      "actual_no2": 33.5,
+      "pred_no2": 17.81,
+      "actual_o3": 14.5,
+      "pred_o3": 28.44
+    },
+    {
+      "station_id": "site_1428",
+      "issue_ts": "2026-05-08 09:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-05-09 09:00:00",
+      "actual_pm25": 57.0,
+      "pred_pm25": 58.0,
+      "actual_pm10": 145.0,
+      "pred_pm10": 132.54,
+      "actual_no2": 14.5,
+      "pred_no2": 20.54,
+      "actual_o3": 40.25,
+      "pred_o3": 39.35
+    },
+    {
+      "station_id": "site_1421",
+      "issue_ts": "2026-05-10 21:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-05-11 21:00:00",
+      "actual_pm25": 77.0,
+      "pred_pm25": 61.46,
+      "actual_pm10": 260.0,
+      "pred_pm10": 176.64,
+      "actual_no2": 85.0,
+      "pred_no2": 38.76,
+      "actual_o3": 19.5,
+      "pred_o3": 38.72
+    },
+    {
+      "station_id": "site_117",
+      "issue_ts": "2026-05-13 09:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-05-14 09:00:00",
+      "actual_pm25": 25.5,
+      "pred_pm25": 76.22,
+      "actual_pm10": 72.25,
+      "pred_pm10": 156.86,
+      "actual_no2": 29.0,
+      "pred_no2": 39.42,
+      "actual_o3": 43.5,
+      "pred_o3": 27.15
+    },
+    {
+      "station_id": "site_105",
+      "issue_ts": "2026-05-15 21:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-05-16 21:00:00",
+      "actual_pm25": 66.05,
+      "pred_pm25": 64.05,
+      "actual_pm10": 244.83,
+      "pred_pm10": 226.63,
+      "actual_no2": 117.04,
+      "pred_no2": 106.26,
+      "actual_o3": 17.23,
+      "pred_o3": 31.03
+    },
+    {
+      "station_id": "site_1562",
+      "issue_ts": "2026-05-18 08:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-05-19 08:00:00",
+      "actual_pm25": 55.0,
+      "pred_pm25": 80.83,
+      "actual_pm10": 315.0,
+      "pred_pm10": 224.95,
+      "actual_no2": 29.73,
+      "pred_no2": 34.1,
+      "actual_o3": 30.73,
+      "pred_o3": 38.31
+    },
+    {
+      "station_id": "site_1430",
+      "issue_ts": "2026-05-20 20:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-05-21 20:00:00",
+      "actual_pm25": 61.0,
+      "pred_pm25": 97.02,
+      "actual_pm10": 354.0,
+      "pred_pm10": 317.3,
+      "actual_no2": 45.25,
+      "pred_no2": 56.77,
+      "actual_o3": 9.15,
+      "pred_o3": 21.04
+    },
+    {
+      "station_id": "site_1423",
+      "issue_ts": "2026-05-23 08:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-05-24 08:00:00",
+      "actual_pm25": 144.0,
+      "pred_pm25": 114.86,
+      "actual_pm10": 355.0,
+      "pred_pm10": 315.03,
+      "actual_no2": 38.98,
+      "pred_no2": 37.9,
+      "actual_o3": 38.83,
+      "pred_o3": 31.53
+    },
+    {
+      "station_id": "site_119",
+      "issue_ts": "2026-05-25 20:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-05-26 20:00:00",
+      "actual_pm25": 47.65,
+      "pred_pm25": 70.94,
+      "actual_pm10": 255.58,
+      "pred_pm10": 303.47,
+      "actual_no2": 21.74,
+      "pred_no2": 30.28,
+      "actual_o3": 6.93,
+      "pred_o3": 17.75
+    },
+    {
+      "station_id": "site_107",
+      "issue_ts": "2026-05-28 08:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-05-29 08:00:00",
+      "actual_pm25": 5.43,
+      "pred_pm25": 96.16,
+      "actual_pm10": 75.75,
+      "pred_pm10": 208.13,
+      "actual_no2": 37.15,
+      "pred_no2": 48.68,
+      "actual_o3": 57.03,
+      "pred_o3": 75.48
+    },
+    {
+      "station_id": "site_301",
+      "issue_ts": "2026-05-30 19:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-05-31 19:00:00",
+      "actual_pm25": 24.0,
+      "pred_pm25": 57.87,
+      "actual_pm10": null,
+      "pred_pm10": 166.29,
+      "actual_no2": null,
+      "pred_no2": 48.49,
+      "actual_o3": 21.05,
+      "pred_o3": 26.09
+    },
+    {
+      "station_id": "site_1432",
+      "issue_ts": "2026-06-02 07:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-06-03 07:00:00",
+      "actual_pm25": 70.0,
+      "pred_pm25": 96.79,
+      "actual_pm10": 191.0,
+      "pred_pm10": 226.36,
+      "actual_no2": 31.8,
+      "pred_no2": 27.42,
+      "actual_o3": 4.73,
+      "pred_o3": 16.14
+    },
+    {
+      "station_id": "site_1425",
+      "issue_ts": "2026-06-04 19:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-06-05 19:00:00",
+      "actual_pm25": 46.0,
+      "pred_pm25": 38.25,
+      "actual_pm10": null,
+      "pred_pm10": 122.38,
+      "actual_no2": 82.28,
+      "pred_no2": 66.93,
+      "actual_o3": 21.53,
+      "pred_o3": 25.03
+    },
+    {
+      "station_id": "site_124",
+      "issue_ts": "2026-06-07 07:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-06-08 07:00:00",
+      "actual_pm25": 28.0,
+      "pred_pm25": 55.89,
+      "actual_pm10": 135.0,
+      "pred_pm10": 151.22,
+      "actual_no2": 31.8,
+      "pred_no2": 45.92,
+      "actual_o3": 3.57,
+      "pred_o3": 7.03
+    },
+    {
+      "station_id": "site_113",
+      "issue_ts": "2026-06-09 19:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-06-10 19:00:00",
+      "actual_pm25": 77.83,
+      "pred_pm25": 101.19,
+      "actual_pm10": 590.33,
+      "pred_pm10": 399.59,
+      "actual_no2": 91.2,
+      "pred_no2": 55.78,
+      "actual_o3": 23.28,
+      "pred_o3": 30.3
+    },
+    {
+      "station_id": "site_1435",
+      "issue_ts": "2026-06-14 18:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-06-15 18:00:00",
+      "actual_pm25": 33.75,
+      "pred_pm25": 39.67,
+      "actual_pm10": 108.0,
+      "pred_pm10": 181.94,
+      "actual_no2": 59.08,
+      "pred_no2": 37.6,
+      "actual_o3": 33.35,
+      "pred_o3": 51.71
+    },
+    {
+      "station_id": "site_1427",
+      "issue_ts": "2026-06-17 06:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-06-18 06:00:00",
+      "actual_pm25": 101.0,
+      "pred_pm25": 35.76,
+      "actual_pm10": 155.0,
+      "pred_pm10": 74.43,
+      "actual_no2": 38.83,
+      "pred_no2": 28.84,
+      "actual_o3": 3.48,
+      "pred_o3": 6.92
+    },
+    {
+      "station_id": "site_1420",
+      "issue_ts": "2026-06-19 18:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-06-20 18:00:00",
+      "actual_pm25": 39.0,
+      "pred_pm25": 37.38,
+      "actual_pm10": 163.0,
+      "pred_pm10": 164.35,
+      "actual_no2": 18.6,
+      "pred_no2": 22.35,
+      "actual_o3": 27.3,
+      "pred_o3": 31.99
+    },
+    {
+      "station_id": "site_115",
+      "issue_ts": "2026-06-22 06:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-06-23 06:00:00",
+      "actual_pm25": 29.3,
+      "pred_pm25": 43.83,
+      "actual_pm10": 193.8,
+      "pred_pm10": 167.14,
+      "actual_no2": 38.24,
+      "pred_no2": 40.86,
+      "actual_o3": 20.53,
+      "pred_o3": 15.82
+    },
+    {
+      "station_id": "site_104",
+      "issue_ts": "2026-06-24 18:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-06-25 18:00:00",
+      "actual_pm25": 28.11,
+      "pred_pm25": 45.52,
+      "actual_pm10": 117.77,
+      "pred_pm10": 101.65,
+      "actual_no2": 29.42,
+      "pred_no2": 31.0,
+      "actual_o3": 85.99,
+      "pred_o3": 85.43
+    },
+    {
+      "station_id": "site_1561",
+      "issue_ts": "2026-06-27 05:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-06-28 05:00:00",
+      "actual_pm25": 28.0,
+      "pred_pm25": 51.99,
+      "actual_pm10": 136.0,
+      "pred_pm10": 158.91,
+      "actual_no2": 110.48,
+      "pred_no2": 88.75,
+      "actual_o3": 4.73,
+      "pred_o3": 6.38
+    },
+    {
+      "station_id": "site_1429",
+      "issue_ts": "2026-06-29 17:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-06-30 17:00:00",
+      "actual_pm25": 73.0,
+      "pred_pm25": 34.74,
+      "actual_pm10": 334.0,
+      "pred_pm10": 179.44,
+      "actual_no2": 30.13,
+      "pred_no2": 15.01,
+      "actual_o3": 48.55,
+      "pred_o3": 63.11
+    },
+    {
+      "station_id": "site_1422",
+      "issue_ts": "2026-07-02 05:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-07-03 05:00:00",
+      "actual_pm25": 24.0,
+      "pred_pm25": 32.38,
+      "actual_pm10": 55.0,
+      "pred_pm10": 113.86,
+      "actual_no2": 16.95,
+      "pred_no2": 20.3,
+      "actual_o3": 9.1,
+      "pred_o3": 13.56
+    },
+    {
+      "station_id": "site_118",
+      "issue_ts": "2026-07-04 17:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-07-05 17:00:00",
+      "actual_pm25": 15.79,
+      "pred_pm25": 41.24,
+      "actual_pm10": 26.0,
+      "pred_pm10": 74.82,
+      "actual_no2": 21.26,
+      "pred_no2": 15.91,
+      "actual_o3": 20.28,
+      "pred_o3": 45.23
+    },
+    {
+      "station_id": "site_106",
+      "issue_ts": "2026-07-07 05:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-07-08 05:00:00",
+      "actual_pm25": 30.02,
+      "pred_pm25": 29.66,
+      "actual_pm10": 71.74,
+      "pred_pm10": 91.0,
+      "actual_no2": 37.76,
+      "pred_no2": 39.78,
+      "actual_o3": 30.64,
+      "pred_o3": 33.24
+    },
+    {
+      "station_id": "site_1563",
+      "issue_ts": "2026-07-09 16:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-07-10 16:00:00",
+      "actual_pm25": 22.0,
+      "pred_pm25": 27.53,
+      "actual_pm10": 69.0,
+      "pred_pm10": 75.77,
+      "actual_no2": 17.2,
+      "pred_no2": 29.6,
+      "actual_o3": 9.2,
+      "pred_o3": 11.76
+    },
+    {
+      "station_id": "site_1431",
+      "issue_ts": "2026-07-12 04:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-07-13 04:00:00",
+      "actual_pm25": 31.0,
+      "pred_pm25": 38.35,
+      "actual_pm10": 114.0,
+      "pred_pm10": 130.97,
+      "actual_no2": 16.78,
+      "pred_no2": 23.99,
+      "actual_o3": 11.18,
+      "pred_o3": 12.06
+    },
+    {
+      "station_id": "site_1424",
+      "issue_ts": "2026-07-14 16:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-07-15 16:00:00",
+      "actual_pm25": 40.0,
+      "pred_pm25": 41.96,
+      "actual_pm10": 211.0,
+      "pred_pm10": 188.8,
+      "actual_no2": 9.9,
+      "pred_no2": 13.2,
+      "actual_o3": 19.65,
+      "pred_o3": 22.41
+    },
+    {
+      "station_id": "site_122",
+      "issue_ts": "2026-07-17 04:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-07-18 04:00:00",
+      "actual_pm25": 33.0,
+      "pred_pm25": 37.69,
+      "actual_pm10": 144.0,
+      "pred_pm10": 161.13,
+      "actual_no2": 44.45,
+      "pred_no2": 45.88,
+      "actual_o3": 1.8,
+      "pred_o3": 23.81
+    },
+    {
+      "station_id": "site_108",
+      "issue_ts": "2026-07-19 16:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-07-20 16:00:00",
+      "actual_pm25": 38.05,
+      "pred_pm25": 39.88,
+      "actual_pm10": 92.19,
+      "pred_pm10": 137.32,
+      "actual_no2": 17.23,
+      "pred_no2": 20.35,
+      "actual_o3": 47.33,
+      "pred_o3": 47.98
+    },
+    {
+      "station_id": "site_5024",
+      "issue_ts": "2026-07-22 03:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-07-23 03:00:00",
+      "actual_pm25": 18.0,
+      "pred_pm25": 29.45,
+      "actual_pm10": 110.0,
+      "pred_pm10": 82.96,
+      "actual_no2": 88.43,
+      "pred_no2": 55.7,
+      "actual_o3": 5.33,
+      "pred_o3": 7.12
+    },
+    {
+      "station_id": "site_1434",
+      "issue_ts": "2026-07-24 15:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-07-25 15:00:00",
+      "actual_pm25": 90.0,
+      "pred_pm25": 48.84,
+      "actual_pm10": 241.0,
+      "pred_pm10": 165.71,
+      "actual_no2": 20.53,
+      "pred_no2": 23.1,
+      "actual_o3": 18.3,
+      "pred_o3": 19.86
+    },
+    {
+      "station_id": "site_1426",
+      "issue_ts": "2026-07-27 03:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-07-28 03:00:00",
+      "actual_pm25": 22.75,
+      "pred_pm25": 36.81,
+      "actual_pm10": 61.0,
+      "pred_pm10": 96.04,
+      "actual_no2": 7.9,
+      "pred_no2": 17.79,
+      "actual_o3": 5.0,
+      "pred_o3": 16.11
+    },
+    {
+      "station_id": "site_125",
+      "issue_ts": "2026-07-29 15:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-07-30 15:00:00",
+      "actual_pm25": 17.0,
+      "pred_pm25": 54.16,
+      "actual_pm10": 62.0,
+      "pred_pm10": 98.6,
+      "actual_no2": 19.13,
+      "pred_no2": 24.84,
+      "actual_o3": 94.8,
+      "pred_o3": 47.1
+    },
+    {
+      "station_id": "site_114",
+      "issue_ts": "2026-08-01 03:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-08-02 03:00:00",
+      "actual_pm25": 23.6,
+      "pred_pm25": 29.16,
+      "actual_pm10": 50.2,
+      "pred_pm10": 62.83,
+      "actual_no2": 10.64,
+      "pred_no2": 12.39,
+      "actual_o3": 2.31,
+      "pred_o3": 5.79
+    },
+    {
+      "station_id": "site_103",
+      "issue_ts": "2026-08-03 15:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-08-04 15:00:00",
+      "actual_pm25": 18.11,
+      "pred_pm25": 28.18,
+      "actual_pm10": 51.23,
+      "pred_pm10": 64.76,
+      "actual_no2": 30.06,
+      "pred_no2": 18.2,
+      "actual_o3": 37.25,
+      "pred_o3": 30.72
+    },
+    {
+      "station_id": "site_1560",
+      "issue_ts": "2026-08-06 02:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-08-07 02:00:00",
+      "actual_pm25": 11.0,
+      "pred_pm25": 34.7,
+      "actual_pm10": 51.0,
+      "pred_pm10": 82.4,
+      "actual_no2": 8.02,
+      "pred_no2": 9.05,
+      "actual_o3": 6.23,
+      "pred_o3": 9.11
+    },
+    {
+      "station_id": "site_1428",
+      "issue_ts": "2026-08-08 14:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-08-09 14:00:00",
+      "actual_pm25": 25.0,
+      "pred_pm25": 30.9,
+      "actual_pm10": 30.0,
+      "pred_pm10": 65.48,
+      "actual_no2": 7.43,
+      "pred_no2": 16.64,
+      "actual_o3": 17.83,
+      "pred_o3": 18.46
+    },
+    {
+      "station_id": "site_1421",
+      "issue_ts": "2026-08-11 02:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-08-12 02:00:00",
+      "actual_pm25": 34.0,
+      "pred_pm25": 27.74,
+      "actual_pm10": 62.0,
+      "pred_pm10": 62.4,
+      "actual_no2": 31.45,
+      "pred_no2": 18.0,
+      "actual_o3": 11.33,
+      "pred_o3": 16.33
+    },
+    {
+      "station_id": "site_105",
+      "issue_ts": "2026-08-16 02:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-08-17 02:00:00",
+      "actual_pm25": 28.25,
+      "pred_pm25": 52.24,
+      "actual_pm10": 95.65,
+      "pred_pm10": 135.95,
+      "actual_no2": 54.13,
+      "pred_no2": 36.14,
+      "actual_o3": 40.79,
+      "pred_o3": 23.17
+    },
+    {
+      "station_id": "site_1562",
+      "issue_ts": "2026-08-18 13:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-08-19 13:00:00",
+      "actual_pm25": 40.0,
+      "pred_pm25": 31.3,
+      "actual_pm10": 132.0,
+      "pred_pm10": 81.8,
+      "actual_no2": 9.68,
+      "pred_no2": 11.55,
+      "actual_o3": 31.9,
+      "pred_o3": 22.98
+    },
+    {
+      "station_id": "site_1430",
+      "issue_ts": "2026-08-21 01:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-08-22 01:00:00",
+      "actual_pm25": null,
+      "pred_pm25": 53.74,
+      "actual_pm10": 125.0,
+      "pred_pm10": 164.13,
+      "actual_no2": 4.83,
+      "pred_no2": 10.83,
+      "actual_o3": 10.48,
+      "pred_o3": 12.73
+    },
+    {
+      "station_id": "site_1423",
+      "issue_ts": "2026-08-23 13:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-08-24 13:00:00",
+      "actual_pm25": 22.0,
+      "pred_pm25": 44.8,
+      "actual_pm10": 82.0,
+      "pred_pm10": 126.1,
+      "actual_no2": null,
+      "pred_no2": 15.42,
+      "actual_o3": 17.65,
+      "pred_o3": 12.26
+    },
+    {
+      "station_id": "site_119",
+      "issue_ts": "2026-08-26 01:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-08-27 01:00:00",
+      "actual_pm25": 62.33,
+      "pred_pm25": 47.36,
+      "actual_pm10": 108.93,
+      "pred_pm10": 83.6,
+      "actual_no2": 28.18,
+      "pred_no2": 33.05,
+      "actual_o3": 10.24,
+      "pred_o3": 13.59
+    },
+    {
+      "station_id": "site_107",
+      "issue_ts": "2026-08-28 13:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-08-29 13:00:00",
+      "actual_pm25": 39.48,
+      "pred_pm25": 41.09,
+      "actual_pm10": 130.55,
+      "pred_pm10": 116.5,
+      "actual_no2": 58.95,
+      "pred_no2": 27.01,
+      "actual_o3": 111.29,
+      "pred_o3": 84.42
+    },
+    {
+      "station_id": "site_301",
+      "issue_ts": "2026-08-31 00:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-09-01 00:00:00",
+      "actual_pm25": 134.0,
+      "pred_pm25": 174.92,
+      "actual_pm10": 439.0,
+      "pred_pm10": 396.04,
+      "actual_no2": 83.33,
+      "pred_no2": 32.93,
+      "actual_o3": 10.78,
+      "pred_o3": 11.96
+    },
+    {
+      "station_id": "site_1432",
+      "issue_ts": "2026-09-02 12:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-09-03 12:00:00",
+      "actual_pm25": 35.0,
+      "pred_pm25": 30.86,
+      "actual_pm10": 106.0,
+      "pred_pm10": 87.8,
+      "actual_no2": 24.55,
+      "pred_no2": 18.59,
+      "actual_o3": 3.43,
+      "pred_o3": 20.66
+    },
+    {
+      "station_id": "site_1425",
+      "issue_ts": "2026-09-05 00:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-09-06 00:00:00",
+      "actual_pm25": null,
+      "pred_pm25": 62.25,
+      "actual_pm10": 50.0,
+      "pred_pm10": 63.33,
+      "actual_no2": 51.2,
+      "pred_no2": 44.9,
+      "actual_o3": 2.88,
+      "pred_o3": 6.01
+    },
+    {
+      "station_id": "site_124",
+      "issue_ts": "2026-09-07 12:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-09-08 12:00:00",
+      "actual_pm25": 42.0,
+      "pred_pm25": 50.24,
+      "actual_pm10": 101.0,
+      "pred_pm10": 94.14,
+      "actual_no2": 15.88,
+      "pred_no2": 18.69,
+      "actual_o3": 33.03,
+      "pred_o3": 39.23
+    },
+    {
+      "station_id": "site_113",
+      "issue_ts": "2026-09-10 00:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-09-11 00:00:00",
+      "actual_pm25": 26.92,
+      "pred_pm25": 59.77,
+      "actual_pm10": 154.0,
+      "pred_pm10": 166.65,
+      "actual_no2": 51.97,
+      "pred_no2": 57.83,
+      "actual_o3": 9.21,
+      "pred_o3": 13.67
+    },
+    {
+      "station_id": "site_1435",
+      "issue_ts": "2026-09-14 23:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-09-15 23:00:00",
+      "actual_pm25": 43.25,
+      "pred_pm25": 53.7,
+      "actual_pm10": 132.25,
+      "pred_pm10": 132.61,
+      "actual_no2": 48.28,
+      "pred_no2": 41.44,
+      "actual_o3": 10.7,
+      "pred_o3": 11.85
+    },
+    {
+      "station_id": "site_1427",
+      "issue_ts": "2026-09-17 11:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-09-18 11:00:00",
+      "actual_pm25": 7.0,
+      "pred_pm25": 34.63,
+      "actual_pm10": 30.0,
+      "pred_pm10": 78.14,
+      "actual_no2": 6.48,
+      "pred_no2": 16.44,
+      "actual_o3": 35.63,
+      "pred_o3": 34.69
+    },
+    {
+      "station_id": "site_1420",
+      "issue_ts": "2026-09-19 23:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-09-20 23:00:00",
+      "actual_pm25": 74.0,
+      "pred_pm25": 62.98,
+      "actual_pm10": 188.0,
+      "pred_pm10": 169.42,
+      "actual_no2": 32.75,
+      "pred_no2": 40.62,
+      "actual_o3": 11.63,
+      "pred_o3": 12.54
+    },
+    {
+      "station_id": "site_115",
+      "issue_ts": "2026-09-22 11:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-09-23 11:00:00",
+      "actual_pm25": 37.15,
+      "pred_pm25": 31.15,
+      "actual_pm10": 122.7,
+      "pred_pm10": 143.16,
+      "actual_no2": 30.74,
+      "pred_no2": 35.57,
+      "actual_o3": 89.5,
+      "pred_o3": 61.02
+    },
+    {
+      "station_id": "site_104",
+      "issue_ts": "2026-09-24 23:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-09-25 23:00:00",
+      "actual_pm25": 22.02,
+      "pred_pm25": 63.71,
+      "actual_pm10": 58.24,
+      "pred_pm10": 165.61,
+      "actual_no2": 7.65,
+      "pred_no2": 23.38,
+      "actual_o3": 12.83,
+      "pred_o3": 26.89
+    },
+    {
+      "station_id": "site_1561",
+      "issue_ts": "2026-09-27 10:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-09-28 10:00:00",
+      "actual_pm25": 9.0,
+      "pred_pm25": 34.54,
+      "actual_pm10": 74.0,
+      "pred_pm10": 86.63,
+      "actual_no2": 63.83,
+      "pred_no2": 65.8,
+      "actual_o3": 3.97,
+      "pred_o3": 10.07
+    },
+    {
+      "station_id": "site_1429",
+      "issue_ts": "2026-09-29 22:00:00",
+      "horizon_hours": 24,
+      "target_ts": "2026-09-30 22:00:00",
+      "actual_pm25": 73.0,
+      "pred_pm25": 40.24,
+      "actual_pm10": 167.0,
+      "pred_pm10": 120.28,
+      "actual_no2": 53.2,
+      "pred_no2": 34.94,
+      "actual_o3": 5.93,
+      "pred_o3": 11.51
+    },
+    {
+      "station_id": "site_103",
+      "issue_ts": "2026-05-03 10:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-05-05 10:00:00",
+      "actual_pm25": 18.25,
+      "pred_pm25": 58.41,
+      "actual_pm10": 44.5,
+      "pred_pm10": 147.12,
+      "actual_no2": 23.25,
+      "pred_no2": 24.9,
+      "actual_o3": 47.5,
+      "pred_o3": 60.63
+    },
+    {
+      "station_id": "site_1421",
+      "issue_ts": "2026-05-05 21:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-05-07 21:00:00",
+      "actual_pm25": 25.0,
+      "pred_pm25": 45.79,
+      "actual_pm10": 72.0,
+      "pred_pm10": 140.12,
+      "actual_no2": 12.75,
+      "pred_no2": 28.75,
+      "actual_o3": 51.0,
+      "pred_o3": 32.73
+    },
+    {
+      "station_id": "site_1562",
+      "issue_ts": "2026-05-08 08:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-05-10 08:00:00",
+      "actual_pm25": 84.0,
+      "pred_pm25": 73.0,
+      "actual_pm10": 144.0,
+      "pred_pm10": 129.1,
+      "actual_no2": 16.75,
+      "pred_no2": 26.92,
+      "actual_o3": 41.5,
+      "pred_o3": 43.88
+    },
+    {
+      "station_id": "site_119",
+      "issue_ts": "2026-05-10 20:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-05-12 20:00:00",
+      "actual_pm25": 65.25,
+      "pred_pm25": 79.86,
+      "actual_pm10": 168.0,
+      "pred_pm10": 241.03,
+      "actual_no2": 12.25,
+      "pred_no2": 26.58,
+      "actual_o3": 13.25,
+      "pred_o3": 22.4
+    },
+    {
+      "station_id": "site_1432",
+      "issue_ts": "2026-05-13 07:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-05-15 07:00:00",
+      "actual_pm25": 66.0,
+      "pred_pm25": 88.26,
+      "actual_pm10": 138.0,
+      "pred_pm10": 174.89,
+      "actual_no2": 43.75,
+      "pred_no2": 26.34,
+      "actual_o3": 11.75,
+      "pred_o3": 20.52
+    },
+    {
+      "station_id": "site_113",
+      "issue_ts": "2026-05-15 19:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-05-17 19:00:00",
+      "actual_pm25": 67.35,
+      "pred_pm25": 79.66,
+      "actual_pm10": 342.35,
+      "pred_pm10": 246.95,
+      "actual_no2": 41.56,
+      "pred_no2": 43.62,
+      "actual_o3": 16.14,
+      "pred_o3": 31.19
+    },
+    {
+      "station_id": "site_104",
+      "issue_ts": "2026-05-20 18:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-05-22 18:00:00",
+      "actual_pm25": 70.63,
+      "pred_pm25": 59.94,
+      "actual_pm10": 263.91,
+      "pred_pm10": 190.91,
+      "actual_no2": 54.77,
+      "pred_no2": 29.67,
+      "actual_o3": 94.04,
+      "pred_o3": 77.59
+    },
+    {
+      "station_id": "site_1422",
+      "issue_ts": "2026-05-23 05:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-05-25 05:00:00",
+      "actual_pm25": 35.0,
+      "pred_pm25": 74.9,
+      "actual_pm10": 259.0,
+      "pred_pm10": 239.95,
+      "actual_no2": 26.9,
+      "pred_no2": 48.1,
+      "actual_o3": 19.48,
+      "pred_o3": 28.79
+    },
+    {
+      "station_id": "site_1563",
+      "issue_ts": "2026-05-25 16:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-05-27 16:00:00",
+      "actual_pm25": 31.0,
+      "pred_pm25": 46.54,
+      "actual_pm10": 237.0,
+      "pred_pm10": 231.08,
+      "actual_no2": 71.33,
+      "pred_no2": 41.88,
+      "actual_o3": 44.08,
+      "pred_o3": 26.02
+    },
+    {
+      "station_id": "site_122",
+      "issue_ts": "2026-05-28 04:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-05-30 04:00:00",
+      "actual_pm25": null,
+      "pred_pm25": 68.2,
+      "actual_pm10": 39.0,
+      "pred_pm10": 189.9,
+      "actual_no2": 10.28,
+      "pred_no2": 55.38,
+      "actual_o3": 38.58,
+      "pred_o3": 23.99
+    },
+    {
+      "station_id": "site_1434",
+      "issue_ts": "2026-05-30 15:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-06-01 15:00:00",
+      "actual_pm25": 91.0,
+      "pred_pm25": 105.72,
+      "actual_pm10": 119.0,
+      "pred_pm10": 196.07,
+      "actual_no2": 27.95,
+      "pred_no2": 30.41,
+      "actual_o3": 40.88,
+      "pred_o3": 49.62
+    },
+    {
+      "station_id": "site_114",
+      "issue_ts": "2026-06-02 03:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-06-04 03:00:00",
+      "actual_pm25": 90.85,
+      "pred_pm25": 63.48,
+      "actual_pm10": 132.88,
+      "pred_pm10": 123.75,
+      "actual_no2": 40.6,
+      "pred_no2": 51.06,
+      "actual_o3": 31.77,
+      "pred_o3": 29.72
+    },
+    {
+      "station_id": "site_1428",
+      "issue_ts": "2026-06-04 14:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-06-06 14:00:00",
+      "actual_pm25": 40.0,
+      "pred_pm25": 51.85,
+      "actual_pm10": 208.0,
+      "pred_pm10": 184.32,
+      "actual_no2": 12.45,
+      "pred_no2": 22.46,
+      "actual_o3": 63.2,
+      "pred_o3": 67.25
+    },
+    {
+      "station_id": "site_105",
+      "issue_ts": "2026-06-07 02:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-06-09 02:00:00",
+      "actual_pm25": 24.5,
+      "pred_pm25": 76.03,
+      "actual_pm10": 119.25,
+      "pred_pm10": 203.14,
+      "actual_no2": 152.45,
+      "pred_no2": 88.29,
+      "actual_o3": 9.06,
+      "pred_o3": 13.35
+    },
+    {
+      "station_id": "site_301",
+      "issue_ts": "2026-06-12 00:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-06-14 00:00:00",
+      "actual_pm25": 81.25,
+      "pred_pm25": 56.65,
+      "actual_pm10": 487.75,
+      "pred_pm10": 203.01,
+      "actual_no2": 62.78,
+      "pred_no2": 39.41,
+      "actual_o3": 1.5,
+      "pred_o3": 16.21
+    },
+    {
+      "station_id": "site_124",
+      "issue_ts": "2026-06-14 12:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-06-16 12:00:00",
+      "actual_pm25": 25.0,
+      "pred_pm25": 48.1,
+      "actual_pm10": 58.0,
+      "pred_pm10": 123.24,
+      "actual_no2": 24.05,
+      "pred_no2": 26.68,
+      "actual_o3": 14.98,
+      "pred_o3": 34.93
+    },
+    {
+      "station_id": "site_1435",
+      "issue_ts": "2026-06-16 23:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-06-18 23:00:00",
+      "actual_pm25": 19.25,
+      "pred_pm25": 47.86,
+      "actual_pm10": 114.0,
+      "pred_pm10": 143.93,
+      "actual_no2": 45.5,
+      "pred_no2": 51.44,
+      "actual_o3": 14.18,
+      "pred_o3": 11.78
+    },
+    {
+      "station_id": "site_115",
+      "issue_ts": "2026-06-19 11:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-06-21 11:00:00",
+      "actual_pm25": 33.9,
+      "pred_pm25": 64.66,
+      "actual_pm10": 101.3,
+      "pred_pm10": 121.24,
+      "actual_no2": 28.88,
+      "pred_no2": 35.35,
+      "actual_o3": 20.9,
+      "pred_o3": 83.17
+    },
+    {
+      "station_id": "site_1429",
+      "issue_ts": "2026-06-21 22:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-06-23 22:00:00",
+      "actual_pm25": 42.0,
+      "pred_pm25": 48.26,
+      "actual_pm10": 158.0,
+      "pred_pm10": 173.08,
+      "actual_no2": 60.2,
+      "pred_no2": 34.81,
+      "actual_o3": 8.37,
+      "pred_o3": 26.7
+    },
+    {
+      "station_id": "site_106",
+      "issue_ts": "2026-06-24 10:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-06-26 10:00:00",
+      "actual_pm25": 37.57,
+      "pred_pm25": 37.01,
+      "actual_pm10": 145.67,
+      "pred_pm10": 126.58,
+      "actual_no2": 53.0,
+      "pred_no2": 62.42,
+      "actual_o3": 126.75,
+      "pred_o3": 81.19
+    },
+    {
+      "station_id": "site_1424",
+      "issue_ts": "2026-06-26 21:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-06-28 21:00:00",
+      "actual_pm25": 52.0,
+      "pred_pm25": 39.53,
+      "actual_pm10": 141.0,
+      "pred_pm10": 142.18,
+      "actual_no2": 53.1,
+      "pred_no2": 47.27,
+      "actual_o3": 27.63,
+      "pred_o3": 28.91
+    },
+    {
+      "station_id": "site_5024",
+      "issue_ts": "2026-06-29 08:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-07-01 08:00:00",
+      "actual_pm25": 33.0,
+      "pred_pm25": 55.72,
+      "actual_pm10": 55.0,
+      "pred_pm10": 189.81,
+      "actual_no2": null,
+      "pred_no2": 12.57,
+      "actual_o3": 8.15,
+      "pred_o3": 12.81
+    },
+    {
+      "station_id": "site_125",
+      "issue_ts": "2026-07-01 20:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-07-03 20:00:00",
+      "actual_pm25": 34.0,
+      "pred_pm25": 48.25,
+      "actual_pm10": 95.0,
+      "pred_pm10": 169.46,
+      "actual_no2": 19.65,
+      "pred_no2": 31.72,
+      "actual_o3": 41.8,
+      "pred_o3": 23.93
+    },
+    {
+      "station_id": "site_1560",
+      "issue_ts": "2026-07-04 07:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-07-06 07:00:00",
+      "actual_pm25": 80.0,
+      "pred_pm25": 71.86,
+      "actual_pm10": 107.0,
+      "pred_pm10": 158.73,
+      "actual_no2": 38.08,
+      "pred_no2": 15.17,
+      "actual_o3": 2.98,
+      "pred_o3": 8.38
+    },
+    {
+      "station_id": "site_117",
+      "issue_ts": "2026-07-06 19:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-07-08 19:00:00",
+      "actual_pm25": 32.5,
+      "pred_pm25": 38.78,
+      "actual_pm10": 41.75,
+      "pred_pm10": 86.94,
+      "actual_no2": 53.1,
+      "pred_no2": 54.85,
+      "actual_o3": 34.23,
+      "pred_o3": 18.18
+    },
+    {
+      "station_id": "site_1430",
+      "issue_ts": "2026-07-09 06:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-07-11 06:00:00",
+      "actual_pm25": 41.0,
+      "pred_pm25": 35.02,
+      "actual_pm10": 132.0,
+      "pred_pm10": 82.17,
+      "actual_no2": 33.85,
+      "pred_no2": 18.04,
+      "actual_o3": 3.08,
+      "pred_o3": 8.21
+    },
+    {
+      "station_id": "site_107",
+      "issue_ts": "2026-07-11 18:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-07-13 18:00:00",
+      "actual_pm25": 43.93,
+      "pred_pm25": 44.77,
+      "actual_pm10": 170.23,
+      "pred_pm10": 145.4,
+      "actual_no2": 46.3,
+      "pred_no2": 39.9,
+      "actual_o3": 115.57,
+      "pred_o3": 65.1
+    },
+    {
+      "station_id": "site_1425",
+      "issue_ts": "2026-07-14 05:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-07-16 05:00:00",
+      "actual_pm25": 17.0,
+      "pred_pm25": 39.89,
+      "actual_pm10": 122.0,
+      "pred_pm10": 144.22,
+      "actual_no2": 32.58,
+      "pred_no2": 26.81,
+      "actual_o3": 5.75,
+      "pred_o3": 10.26
+    },
+    {
+      "station_id": "site_1420",
+      "issue_ts": "2026-07-19 04:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-07-21 04:00:00",
+      "actual_pm25": 45.25,
+      "pred_pm25": 53.78,
+      "actual_pm10": 83.0,
+      "pred_pm10": 169.23,
+      "actual_no2": 16.15,
+      "pred_no2": 33.1,
+      "actual_o3": 3.55,
+      "pred_o3": 8.18
+    },
+    {
+      "station_id": "site_1561",
+      "issue_ts": "2026-07-21 15:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-07-23 15:00:00",
+      "actual_pm25": 74.0,
+      "pred_pm25": 35.67,
+      "actual_pm10": 181.0,
+      "pred_pm10": 116.8,
+      "actual_no2": 21.35,
+      "pred_no2": 54.01,
+      "actual_o3": 11.58,
+      "pred_o3": 11.84
+    },
+    {
+      "station_id": "site_118",
+      "issue_ts": "2026-07-24 03:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-07-26 03:00:00",
+      "actual_pm25": 69.22,
+      "pred_pm25": 32.51,
+      "actual_pm10": 107.0,
+      "pred_pm10": 77.51,
+      "actual_no2": 23.08,
+      "pred_no2": 27.16,
+      "actual_o3": 13.9,
+      "pred_o3": 27.74
+    },
+    {
+      "station_id": "site_1431",
+      "issue_ts": "2026-07-26 14:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-07-28 14:00:00",
+      "actual_pm25": null,
+      "pred_pm25": 34.04,
+      "actual_pm10": 8.0,
+      "pred_pm10": 86.72,
+      "actual_no2": 26.6,
+      "pred_no2": 16.54,
+      "actual_o3": 10.63,
+      "pred_o3": 28.43
+    },
+    {
+      "station_id": "site_108",
+      "issue_ts": "2026-07-29 02:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-07-31 02:00:00",
+      "actual_pm25": 15.27,
+      "pred_pm25": 32.31,
+      "actual_pm10": 44.29,
+      "pred_pm10": 75.71,
+      "actual_no2": null,
+      "pred_no2": 12.33,
+      "actual_o3": null,
+      "pred_o3": 16.32
+    },
+    {
+      "station_id": "site_1426",
+      "issue_ts": "2026-07-31 13:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-08-02 13:00:00",
+      "actual_pm25": 28.0,
+      "pred_pm25": 36.47,
+      "actual_pm10": 65.5,
+      "pred_pm10": 89.59,
+      "actual_no2": 5.5,
+      "pred_no2": 13.21,
+      "actual_o3": 10.85,
+      "pred_o3": 18.26
+    },
+    {
+      "station_id": "site_103",
+      "issue_ts": "2026-08-03 01:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-08-05 01:00:00",
+      "actual_pm25": 36.38,
+      "pred_pm25": 35.0,
+      "actual_pm10": 164.71,
+      "pred_pm10": 84.96,
+      "actual_no2": null,
+      "pred_no2": 17.6,
+      "actual_o3": 24.07,
+      "pred_o3": 18.27
+    },
+    {
+      "station_id": "site_1421",
+      "issue_ts": "2026-08-05 12:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-08-07 12:00:00",
+      "actual_pm25": 31.0,
+      "pred_pm25": 32.07,
+      "actual_pm10": 35.0,
+      "pred_pm10": 71.83,
+      "actual_no2": 19.83,
+      "pred_no2": 18.36,
+      "actual_o3": 13.48,
+      "pred_o3": 23.35
+    },
+    {
+      "station_id": "site_1562",
+      "issue_ts": "2026-08-07 23:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-08-09 23:00:00",
+      "actual_pm25": 18.0,
+      "pred_pm25": 32.15,
+      "actual_pm10": 68.0,
+      "pred_pm10": 74.68,
+      "actual_no2": 11.6,
+      "pred_no2": 24.45,
+      "actual_o3": 2.38,
+      "pred_o3": 8.83
+    },
+    {
+      "station_id": "site_119",
+      "issue_ts": "2026-08-10 11:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-08-12 11:00:00",
+      "actual_pm25": 64.0,
+      "pred_pm25": 42.83,
+      "actual_pm10": 85.15,
+      "pred_pm10": 81.23,
+      "actual_no2": 21.21,
+      "pred_no2": 21.14,
+      "actual_o3": 6.81,
+      "pred_o3": 38.76
+    },
+    {
+      "station_id": "site_113",
+      "issue_ts": "2026-08-15 10:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-08-17 10:00:00",
+      "actual_pm25": 24.4,
+      "pred_pm25": 50.91,
+      "actual_pm10": 59.08,
+      "pred_pm10": 92.82,
+      "actual_no2": 19.55,
+      "pred_no2": 38.11,
+      "actual_o3": 31.98,
+      "pred_o3": 29.46
+    },
+    {
+      "station_id": "site_1427",
+      "issue_ts": "2026-08-17 21:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-08-19 21:00:00",
+      "actual_pm25": 24.0,
+      "pred_pm25": 32.62,
+      "actual_pm10": 97.0,
+      "pred_pm10": 74.64,
+      "actual_no2": 16.88,
+      "pred_no2": 18.37,
+      "actual_o3": 13.45,
+      "pred_o3": 19.33
+    },
+    {
+      "station_id": "site_104",
+      "issue_ts": "2026-08-20 09:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-08-22 09:00:00",
+      "actual_pm25": 25.36,
+      "pred_pm25": 40.62,
+      "actual_pm10": 78.22,
+      "pred_pm10": 87.13,
+      "actual_no2": 17.32,
+      "pred_no2": 19.81,
+      "actual_o3": 45.12,
+      "pred_o3": 30.92
+    },
+    {
+      "station_id": "site_1422",
+      "issue_ts": "2026-08-22 20:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-08-24 20:00:00",
+      "actual_pm25": 19.0,
+      "pred_pm25": 34.45,
+      "actual_pm10": 59.0,
+      "pred_pm10": 137.12,
+      "actual_no2": 63.85,
+      "pred_no2": 35.63,
+      "actual_o3": 6.93,
+      "pred_o3": 14.97
+    },
+    {
+      "station_id": "site_1563",
+      "issue_ts": "2026-08-25 07:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-08-27 07:00:00",
+      "actual_pm25": 53.0,
+      "pred_pm25": 34.6,
+      "actual_pm10": 234.0,
+      "pred_pm10": 107.76,
+      "actual_no2": 31.35,
+      "pred_no2": 36.4,
+      "actual_o3": 3.78,
+      "pred_o3": 5.59
+    },
+    {
+      "station_id": "site_122",
+      "issue_ts": "2026-08-27 19:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-08-29 19:00:00",
+      "actual_pm25": 33.0,
+      "pred_pm25": 40.37,
+      "actual_pm10": 122.0,
+      "pred_pm10": 86.58,
+      "actual_no2": 10.9,
+      "pred_no2": 47.71,
+      "actual_o3": 7.7,
+      "pred_o3": 10.14
+    },
+    {
+      "station_id": "site_1434",
+      "issue_ts": "2026-08-30 06:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-09-01 06:00:00",
+      "actual_pm25": 37.0,
+      "pred_pm25": 52.9,
+      "actual_pm10": 158.0,
+      "pred_pm10": 170.61,
+      "actual_no2": 35.98,
+      "pred_no2": 34.54,
+      "actual_o3": 5.13,
+      "pred_o3": 11.46
+    },
+    {
+      "station_id": "site_114",
+      "issue_ts": "2026-09-01 18:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-09-03 18:00:00",
+      "actual_pm25": 22.7,
+      "pred_pm25": 43.22,
+      "actual_pm10": 38.03,
+      "pred_pm10": 76.05,
+      "actual_no2": 39.86,
+      "pred_no2": 38.05,
+      "actual_o3": 14.59,
+      "pred_o3": 16.42
+    },
+    {
+      "station_id": "site_1428",
+      "issue_ts": "2026-09-04 05:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-09-06 05:00:00",
+      "actual_pm25": 24.0,
+      "pred_pm25": 32.94,
+      "actual_pm10": 48.0,
+      "pred_pm10": 80.86,
+      "actual_no2": 12.95,
+      "pred_no2": 24.84,
+      "actual_o3": 7.32,
+      "pred_o3": 9.81
+    },
+    {
+      "station_id": "site_105",
+      "issue_ts": "2026-09-06 17:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-09-08 17:00:00",
+      "actual_pm25": 33.73,
+      "pred_pm25": 33.27,
+      "actual_pm10": 136.2,
+      "pred_pm10": 78.06,
+      "actual_no2": 80.82,
+      "pred_no2": 57.73,
+      "actual_o3": 88.04,
+      "pred_o3": 46.2
+    },
+    {
+      "station_id": "site_1423",
+      "issue_ts": "2026-09-09 04:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-09-11 04:00:00",
+      "actual_pm25": 69.0,
+      "pred_pm25": 38.13,
+      "actual_pm10": 149.0,
+      "pred_pm10": 158.65,
+      "actual_no2": 31.4,
+      "pred_no2": 25.46,
+      "actual_o3": 12.43,
+      "pred_o3": 17.52
+    },
+    {
+      "station_id": "site_301",
+      "issue_ts": "2026-09-11 15:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-09-13 15:00:00",
+      "actual_pm25": 31.5,
+      "pred_pm25": 40.55,
+      "actual_pm10": 76.25,
+      "pred_pm10": 101.1,
+      "actual_no2": 16.88,
+      "pred_no2": 25.89,
+      "actual_o3": 4.88,
+      "pred_o3": 19.61
+    },
+    {
+      "station_id": "site_124",
+      "issue_ts": "2026-09-14 03:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-09-16 03:00:00",
+      "actual_pm25": 9.0,
+      "pred_pm25": 42.47,
+      "actual_pm10": 45.0,
+      "pred_pm10": 121.59,
+      "actual_no2": 19.65,
+      "pred_no2": 24.4,
+      "actual_o3": 10.25,
+      "pred_o3": 33.83
+    },
+    {
+      "station_id": "site_1435",
+      "issue_ts": "2026-09-16 14:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-09-18 14:00:00",
+      "actual_pm25": 19.5,
+      "pred_pm25": 41.56,
+      "actual_pm10": 61.5,
+      "pred_pm10": 118.38,
+      "actual_no2": 22.2,
+      "pred_no2": 27.66,
+      "actual_o3": 35.65,
+      "pred_o3": 34.19
+    },
+    {
+      "station_id": "site_115",
+      "issue_ts": "2026-09-19 02:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-09-21 02:00:00",
+      "actual_pm25": 19.08,
+      "pred_pm25": 44.07,
+      "actual_pm10": 88.0,
+      "pred_pm10": 130.71,
+      "actual_no2": 40.12,
+      "pred_no2": 32.71,
+      "actual_o3": 16.09,
+      "pred_o3": 17.03
+    },
+    {
+      "station_id": "site_106",
+      "issue_ts": "2026-09-24 01:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-09-26 01:00:00",
+      "actual_pm25": 21.02,
+      "pred_pm25": 58.34,
+      "actual_pm10": 43.17,
+      "pred_pm10": 182.48,
+      "actual_no2": 10.43,
+      "pred_no2": 75.2,
+      "actual_o3": 30.36,
+      "pred_o3": 28.38
+    },
+    {
+      "station_id": "site_1424",
+      "issue_ts": "2026-09-26 12:00:00",
+      "horizon_hours": 48,
+      "target_ts": "2026-09-28 12:00:00",
+      "actual_pm25": 45.0,
+      "pred_pm25": 38.46,
+      "actual_pm10": 80.0,
+      "pred_pm10": 100.29,
+      "actual_no2": 26.4,
+      "pred_no2": 25.66,
+      "actual_o3": 12.88,
+      "pred_o3": 22.68
+    },
+    {
+      "station_id": "site_103",
+      "issue_ts": "2026-05-03 10:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-05-06 10:00:00",
+      "actual_pm25": 37.0,
+      "pred_pm25": 55.04,
+      "actual_pm10": 102.75,
+      "pred_pm10": 173.98,
+      "actual_no2": 28.67,
+      "pred_no2": 24.75,
+      "actual_o3": 59.5,
+      "pred_o3": 53.84
+    },
+    {
+      "station_id": "site_104",
+      "issue_ts": "2026-05-05 21:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-05-08 21:00:00",
+      "actual_pm25": 44.25,
+      "pred_pm25": 50.43,
+      "actual_pm10": 132.0,
+      "pred_pm10": 146.69,
+      "actual_no2": 19.0,
+      "pred_no2": 20.13,
+      "actual_o3": 67.25,
+      "pred_o3": 41.34
+    },
+    {
+      "station_id": "site_105",
+      "issue_ts": "2026-05-08 08:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-05-11 08:00:00",
+      "actual_pm25": 36.5,
+      "pred_pm25": 71.17,
+      "actual_pm10": 119.5,
+      "pred_pm10": 153.76,
+      "actual_no2": 27.5,
+      "pred_no2": 32.83,
+      "actual_o3": 27.5,
+      "pred_o3": 41.19
+    },
+    {
+      "station_id": "site_106",
+      "issue_ts": "2026-05-10 19:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-05-13 19:00:00",
+      "actual_pm25": 57.75,
+      "pred_pm25": 47.67,
+      "actual_pm10": 188.25,
+      "pred_pm10": 154.35,
+      "actual_no2": 81.5,
+      "pred_no2": 59.67,
+      "actual_o3": 46.75,
+      "pred_o3": 55.46
+    },
+    {
+      "station_id": "site_107",
+      "issue_ts": "2026-05-13 06:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-05-16 06:00:00",
+      "actual_pm25": 52.68,
+      "pred_pm25": 95.02,
+      "actual_pm10": 130.33,
+      "pred_pm10": 153.21,
+      "actual_no2": 113.5,
+      "pred_no2": 14.39,
+      "actual_o3": 22.55,
+      "pred_o3": 24.0
+    },
+    {
+      "station_id": "site_108",
+      "issue_ts": "2026-05-15 17:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-05-18 17:00:00",
+      "actual_pm25": 57.04,
+      "pred_pm25": 57.84,
+      "actual_pm10": 253.52,
+      "pred_pm10": 192.74,
+      "actual_no2": 7.08,
+      "pred_no2": 22.7,
+      "actual_o3": 50.84,
+      "pred_o3": 107.18
+    },
+    {
+      "station_id": "site_113",
+      "issue_ts": "2026-05-18 04:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-05-21 04:00:00",
+      "actual_pm25": 49.8,
+      "pred_pm25": 69.95,
+      "actual_pm10": 111.43,
+      "pred_pm10": 192.67,
+      "actual_no2": 38.03,
+      "pred_no2": 50.59,
+      "actual_o3": 25.93,
+      "pred_o3": 22.9
+    },
+    {
+      "station_id": "site_114",
+      "issue_ts": "2026-05-20 15:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-05-23 15:00:00",
+      "actual_pm25": 91.9,
+      "pred_pm25": 58.11,
+      "actual_pm10": null,
+      "pred_pm10": 153.51,
+      "actual_no2": 32.79,
+      "pred_no2": 26.17,
+      "actual_o3": 79.56,
+      "pred_o3": 50.7
+    },
+    {
+      "station_id": "site_115",
+      "issue_ts": "2026-05-23 02:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-05-26 02:00:00",
+      "actual_pm25": 125.0,
+      "pred_pm25": 78.08,
+      "actual_pm10": 265.1,
+      "pred_pm10": 192.91,
+      "actual_no2": 58.02,
+      "pred_no2": 49.74,
+      "actual_o3": 56.45,
+      "pred_o3": 40.99
+    },
+    {
+      "station_id": "site_117",
+      "issue_ts": "2026-05-25 13:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-05-28 13:00:00",
+      "actual_pm25": 62.75,
+      "pred_pm25": 60.33,
+      "actual_pm10": 182.0,
+      "pred_pm10": 176.03,
+      "actual_no2": 72.43,
+      "pred_no2": 48.72,
+      "actual_o3": 63.0,
+      "pred_o3": 62.04
+    },
+    {
+      "station_id": "site_118",
+      "issue_ts": "2026-05-28 00:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-05-31 00:00:00",
+      "actual_pm25": 27.65,
+      "pred_pm25": 85.98,
+      "actual_pm10": 55.94,
+      "pred_pm10": 249.6,
+      "actual_no2": 22.81,
+      "pred_no2": 28.5,
+      "actual_o3": 19.29,
+      "pred_o3": 25.16
+    },
+    {
+      "station_id": "site_119",
+      "issue_ts": "2026-05-30 11:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-06-02 11:00:00",
+      "actual_pm25": 45.22,
+      "pred_pm25": 49.01,
+      "actual_pm10": 109.0,
+      "pred_pm10": 147.07,
+      "actual_no2": 23.3,
+      "pred_no2": 21.09,
+      "actual_o3": 26.4,
+      "pred_o3": 22.54
+    },
+    {
+      "station_id": "site_122",
+      "issue_ts": "2026-06-01 22:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-06-04 22:00:00",
+      "actual_pm25": 24.0,
+      "pred_pm25": 47.58,
+      "actual_pm10": 119.0,
+      "pred_pm10": 126.88,
+      "actual_no2": 24.28,
+      "pred_no2": 34.59,
+      "actual_o3": 5.35,
+      "pred_o3": 35.39
+    },
+    {
+      "station_id": "site_124",
+      "issue_ts": "2026-06-04 09:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-06-07 09:00:00",
+      "actual_pm25": 28.0,
+      "pred_pm25": 69.68,
+      "actual_pm10": 69.0,
+      "pred_pm10": 183.29,
+      "actual_no2": 19.5,
+      "pred_no2": 26.13,
+      "actual_o3": 5.6,
+      "pred_o3": 31.49
+    },
+    {
+      "station_id": "site_125",
+      "issue_ts": "2026-06-06 20:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-06-09 20:00:00",
+      "actual_pm25": 34.0,
+      "pred_pm25": 48.45,
+      "actual_pm10": 1000.0,
+      "pred_pm10": 221.06,
+      "actual_no2": 15.05,
+      "pred_no2": 34.97,
+      "actual_o3": 47.78,
+      "pred_o3": 28.87
+    },
+    {
+      "station_id": "site_1421",
+      "issue_ts": "2026-06-11 18:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-06-14 18:00:00",
+      "actual_pm25": 35.0,
+      "pred_pm25": 44.59,
+      "actual_pm10": 241.0,
+      "pred_pm10": 140.36,
+      "actual_no2": 25.95,
+      "pred_no2": 30.1,
+      "actual_o3": 69.5,
+      "pred_o3": 50.12
+    },
+    {
+      "station_id": "site_1422",
+      "issue_ts": "2026-06-14 05:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-06-17 05:00:00",
+      "actual_pm25": 29.0,
+      "pred_pm25": 47.75,
+      "actual_pm10": 116.0,
+      "pred_pm10": 141.06,
+      "actual_no2": 32.6,
+      "pred_no2": 36.11,
+      "actual_o3": 10.0,
+      "pred_o3": 16.01
+    },
+    {
+      "station_id": "site_1423",
+      "issue_ts": "2026-06-16 16:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-06-19 16:00:00",
+      "actual_pm25": 58.0,
+      "pred_pm25": 46.47,
+      "actual_pm10": 194.0,
+      "pred_pm10": 139.95,
+      "actual_no2": 22.1,
+      "pred_no2": 26.68,
+      "actual_o3": 34.98,
+      "pred_o3": 23.15
+    },
+    {
+      "station_id": "site_1424",
+      "issue_ts": "2026-06-19 03:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-06-22 03:00:00",
+      "actual_pm25": 23.0,
+      "pred_pm25": 52.13,
+      "actual_pm10": 426.0,
+      "pred_pm10": 128.23,
+      "actual_no2": 27.8,
+      "pred_no2": 43.62,
+      "actual_o3": 26.08,
+      "pred_o3": 22.35
+    },
+    {
+      "station_id": "site_1425",
+      "issue_ts": "2026-06-21 14:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-06-24 14:00:00",
+      "actual_pm25": 11.0,
+      "pred_pm25": 40.84,
+      "actual_pm10": 116.0,
+      "pred_pm10": 86.78,
+      "actual_no2": 17.95,
+      "pred_no2": 20.18,
+      "actual_o3": 42.2,
+      "pred_o3": 43.94
+    },
+    {
+      "station_id": "site_1426",
+      "issue_ts": "2026-06-24 01:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-06-27 01:00:00",
+      "actual_pm25": 23.0,
+      "pred_pm25": 64.24,
+      "actual_pm10": 84.0,
+      "pred_pm10": 183.74,
+      "actual_no2": 23.65,
+      "pred_no2": 26.87,
+      "actual_o3": 4.07,
+      "pred_o3": 10.77
+    },
+    {
+      "station_id": "site_1427",
+      "issue_ts": "2026-06-26 12:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-06-29 12:00:00",
+      "actual_pm25": 30.0,
+      "pred_pm25": 36.68,
+      "actual_pm10": 157.0,
+      "pred_pm10": 78.36,
+      "actual_no2": 18.58,
+      "pred_no2": 19.36,
+      "actual_o3": 31.67,
+      "pred_o3": 39.64
+    },
+    {
+      "station_id": "site_1428",
+      "issue_ts": "2026-06-28 23:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-07-01 23:00:00",
+      "actual_pm25": 29.0,
+      "pred_pm25": 56.29,
+      "actual_pm10": 92.0,
+      "pred_pm10": 201.54,
+      "actual_no2": 25.4,
+      "pred_no2": 49.5,
+      "actual_o3": 6.5,
+      "pred_o3": 20.08
+    },
+    {
+      "station_id": "site_1429",
+      "issue_ts": "2026-07-01 10:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-07-04 10:00:00",
+      "actual_pm25": 13.0,
+      "pred_pm25": 39.82,
+      "actual_pm10": 92.0,
+      "pred_pm10": 140.9,
+      "actual_no2": 18.78,
+      "pred_no2": 21.74,
+      "actual_o3": 4.73,
+      "pred_o3": 35.45
+    },
+    {
+      "station_id": "site_1430",
+      "issue_ts": "2026-07-03 21:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-07-06 21:00:00",
+      "actual_pm25": 47.0,
+      "pred_pm25": 47.27,
+      "actual_pm10": 164.0,
+      "pred_pm10": 120.46,
+      "actual_no2": 57.45,
+      "pred_no2": 33.9,
+      "actual_o3": 2.43,
+      "pred_o3": 11.62
+    },
+    {
+      "station_id": "site_1431",
+      "issue_ts": "2026-07-06 08:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-07-09 08:00:00",
+      "actual_pm25": null,
+      "pred_pm25": 48.8,
+      "actual_pm10": 5.0,
+      "pred_pm10": 89.7,
+      "actual_no2": 5.98,
+      "pred_no2": 22.94,
+      "actual_o3": 13.43,
+      "pred_o3": 10.42
+    },
+    {
+      "station_id": "site_1432",
+      "issue_ts": "2026-07-08 19:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-07-11 19:00:00",
+      "actual_pm25": 78.0,
+      "pred_pm25": 39.48,
+      "actual_pm10": 344.0,
+      "pred_pm10": 91.04,
+      "actual_no2": 4.32,
+      "pred_no2": 17.07,
+      "actual_o3": 11.08,
+      "pred_o3": 20.77
+    },
+    {
+      "station_id": "site_1434",
+      "issue_ts": "2026-07-11 06:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-07-14 06:00:00",
+      "actual_pm25": 26.0,
+      "pred_pm25": 46.49,
+      "actual_pm10": 111.0,
+      "pred_pm10": 136.3,
+      "actual_no2": 44.0,
+      "pred_no2": 31.48,
+      "actual_o3": 14.68,
+      "pred_o3": 18.71
+    },
+    {
+      "station_id": "site_1435",
+      "issue_ts": "2026-07-13 17:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-07-16 17:00:00",
+      "actual_pm25": 43.5,
+      "pred_pm25": 47.53,
+      "actual_pm10": 233.75,
+      "pred_pm10": 213.23,
+      "actual_no2": 21.95,
+      "pred_no2": 22.91,
+      "actual_o3": 36.3,
+      "pred_o3": 39.33
+    },
+    {
+      "station_id": "site_1560",
+      "issue_ts": "2026-07-16 04:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-07-19 04:00:00",
+      "actual_pm25": 96.0,
+      "pred_pm25": 56.51,
+      "actual_pm10": 184.0,
+      "pred_pm10": 136.96,
+      "actual_no2": 6.65,
+      "pred_no2": 13.55,
+      "actual_o3": 6.5,
+      "pred_o3": 11.11
+    },
+    {
+      "station_id": "site_1561",
+      "issue_ts": "2026-07-18 15:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-07-21 15:00:00",
+      "actual_pm25": 32.0,
+      "pred_pm25": 42.45,
+      "actual_pm10": 105.0,
+      "pred_pm10": 179.77,
+      "actual_no2": 63.15,
+      "pred_no2": 50.88,
+      "actual_o3": 7.38,
+      "pred_o3": 20.25
+    },
+    {
+      "station_id": "site_1562",
+      "issue_ts": "2026-07-21 02:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-07-24 02:00:00",
+      "actual_pm25": 13.0,
+      "pred_pm25": 36.54,
+      "actual_pm10": 56.0,
+      "pred_pm10": 79.87,
+      "actual_no2": 10.65,
+      "pred_no2": 22.73,
+      "actual_o3": 23.2,
+      "pred_o3": 13.4
+    },
+    {
+      "station_id": "site_1563",
+      "issue_ts": "2026-07-23 13:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-07-26 13:00:00",
+      "actual_pm25": 45.0,
+      "pred_pm25": 35.74,
+      "actual_pm10": 104.0,
+      "pred_pm10": 76.13,
+      "actual_no2": 17.7,
+      "pred_no2": 19.86,
+      "actual_o3": 21.25,
+      "pred_o3": 18.55
+    },
+    {
+      "station_id": "site_301",
+      "issue_ts": "2026-07-26 00:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-07-29 00:00:00",
+      "actual_pm25": 48.25,
+      "pred_pm25": 50.09,
+      "actual_pm10": 100.25,
+      "pred_pm10": 116.17,
+      "actual_no2": 45.3,
+      "pred_no2": 28.73,
+      "actual_o3": 4.25,
+      "pred_o3": 11.32
+    },
+    {
+      "station_id": "site_5024",
+      "issue_ts": "2026-07-28 11:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-07-31 11:00:00",
+      "actual_pm25": 16.0,
+      "pred_pm25": 37.5,
+      "actual_pm10": 115.0,
+      "pred_pm10": 100.58,
+      "actual_no2": 43.03,
+      "pred_no2": 33.64,
+      "actual_o3": 10.5,
+      "pred_o3": 16.65
+    },
+    {
+      "station_id": "site_103",
+      "issue_ts": "2026-08-02 10:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-08-05 10:00:00",
+      "actual_pm25": 11.28,
+      "pred_pm25": 35.16,
+      "actual_pm10": 29.06,
+      "pred_pm10": 71.75,
+      "actual_no2": 13.21,
+      "pred_no2": 14.19,
+      "actual_o3": 76.85,
+      "pred_o3": 20.05
+    },
+    {
+      "station_id": "site_104",
+      "issue_ts": "2026-08-04 21:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-08-07 21:00:00",
+      "actual_pm25": 22.27,
+      "pred_pm25": 36.47,
+      "actual_pm10": 30.02,
+      "pred_pm10": 77.02,
+      "actual_no2": 15.44,
+      "pred_no2": 16.95,
+      "actual_o3": 11.17,
+      "pred_o3": 13.41
+    },
+    {
+      "station_id": "site_105",
+      "issue_ts": "2026-08-07 08:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-08-10 08:00:00",
+      "actual_pm25": 19.63,
+      "pred_pm25": 36.18,
+      "actual_pm10": 66.55,
+      "pred_pm10": 73.49,
+      "actual_no2": 55.67,
+      "pred_no2": 49.15,
+      "actual_o3": 10.97,
+      "pred_o3": 23.39
+    },
+    {
+      "station_id": "site_106",
+      "issue_ts": "2026-08-09 19:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-08-12 19:00:00",
+      "actual_pm25": 37.65,
+      "pred_pm25": 35.16,
+      "actual_pm10": 131.27,
+      "pred_pm10": 75.87,
+      "actual_no2": 81.74,
+      "pred_no2": 48.12,
+      "actual_o3": 115.21,
+      "pred_o3": 42.11
+    },
+    {
+      "station_id": "site_108",
+      "issue_ts": "2026-08-14 17:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-08-17 17:00:00",
+      "actual_pm25": 13.87,
+      "pred_pm25": 43.46,
+      "actual_pm10": 69.0,
+      "pred_pm10": 74.52,
+      "actual_no2": 15.71,
+      "pred_no2": 23.96,
+      "actual_o3": 34.46,
+      "pred_o3": 30.6
+    },
+    {
+      "station_id": "site_113",
+      "issue_ts": "2026-08-17 04:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-08-20 04:00:00",
+      "actual_pm25": 19.1,
+      "pred_pm25": 49.85,
+      "actual_pm10": 40.85,
+      "pred_pm10": 94.22,
+      "actual_no2": 25.62,
+      "pred_no2": 33.11,
+      "actual_o3": 18.69,
+      "pred_o3": 29.22
+    },
+    {
+      "station_id": "site_114",
+      "issue_ts": "2026-08-19 15:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-08-22 15:00:00",
+      "actual_pm25": 36.73,
+      "pred_pm25": 36.48,
+      "actual_pm10": 68.23,
+      "pred_pm10": 67.14,
+      "actual_no2": 22.31,
+      "pred_no2": 24.12,
+      "actual_o3": 25.16,
+      "pred_o3": 28.48
+    },
+    {
+      "station_id": "site_115",
+      "issue_ts": "2026-08-22 02:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-08-25 02:00:00",
+      "actual_pm25": 13.4,
+      "pred_pm25": 36.6,
+      "actual_pm10": 62.9,
+      "pred_pm10": 74.87,
+      "actual_no2": 20.15,
+      "pred_no2": 27.5,
+      "actual_o3": 70.23,
+      "pred_o3": 23.49
+    },
+    {
+      "station_id": "site_117",
+      "issue_ts": "2026-08-24 13:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-08-27 13:00:00",
+      "actual_pm25": 54.5,
+      "pred_pm25": 36.36,
+      "actual_pm10": 177.5,
+      "pred_pm10": 66.91,
+      "actual_no2": 56.1,
+      "pred_no2": 48.13,
+      "actual_o3": 20.63,
+      "pred_o3": 47.07
+    },
+    {
+      "station_id": "site_118",
+      "issue_ts": "2026-08-27 00:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-08-30 00:00:00",
+      "actual_pm25": 44.52,
+      "pred_pm25": 48.05,
+      "actual_pm10": 135.0,
+      "pred_pm10": 93.55,
+      "actual_no2": 22.04,
+      "pred_no2": 23.85,
+      "actual_o3": 8.85,
+      "pred_o3": 17.02
+    },
+    {
+      "station_id": "site_119",
+      "issue_ts": "2026-08-29 11:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-09-01 11:00:00",
+      "actual_pm25": 32.0,
+      "pred_pm25": 42.63,
+      "actual_pm10": 109.01,
+      "pred_pm10": 117.64,
+      "actual_no2": 33.43,
+      "pred_no2": 32.91,
+      "actual_o3": 9.23,
+      "pred_o3": 15.97
+    },
+    {
+      "station_id": "site_122",
+      "issue_ts": "2026-08-31 22:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-09-03 22:00:00",
+      "actual_pm25": null,
+      "pred_pm25": 41.99,
+      "actual_pm10": 53.0,
+      "pred_pm10": 80.24,
+      "actual_no2": 22.38,
+      "pred_no2": 24.36,
+      "actual_o3": 5.55,
+      "pred_o3": 8.45
+    },
+    {
+      "station_id": "site_124",
+      "issue_ts": "2026-09-03 09:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-09-06 09:00:00",
+      "actual_pm25": 62.0,
+      "pred_pm25": 51.72,
+      "actual_pm10": 94.0,
+      "pred_pm10": 86.05,
+      "actual_no2": 25.75,
+      "pred_no2": 33.71,
+      "actual_o3": 1.0,
+      "pred_o3": 27.69
+    },
+    {
+      "station_id": "site_125",
+      "issue_ts": "2026-09-05 20:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-09-08 20:00:00",
+      "actual_pm25": 46.0,
+      "pred_pm25": 40.75,
+      "actual_pm10": 207.0,
+      "pred_pm10": 96.37,
+      "actual_no2": 47.2,
+      "pred_no2": 34.28,
+      "actual_o3": 16.85,
+      "pred_o3": 14.18
+    },
+    {
+      "station_id": "site_1420",
+      "issue_ts": "2026-09-08 07:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-09-11 07:00:00",
+      "actual_pm25": 62.0,
+      "pred_pm25": 45.95,
+      "actual_pm10": 174.0,
+      "pred_pm10": 109.25,
+      "actual_no2": 35.05,
+      "pred_no2": 32.96,
+      "actual_o3": 6.38,
+      "pred_o3": 9.02
+    },
+    {
+      "station_id": "site_1421",
+      "issue_ts": "2026-09-10 18:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-09-13 18:00:00",
+      "actual_pm25": 27.0,
+      "pred_pm25": 35.66,
+      "actual_pm10": 62.0,
+      "pred_pm10": 115.91,
+      "actual_no2": 12.63,
+      "pred_no2": 31.4,
+      "actual_o3": 19.8,
+      "pred_o3": 21.46
+    },
+    {
+      "station_id": "site_1422",
+      "issue_ts": "2026-09-13 05:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-09-16 05:00:00",
+      "actual_pm25": 14.0,
+      "pred_pm25": 43.62,
+      "actual_pm10": 68.0,
+      "pred_pm10": 111.32,
+      "actual_no2": 23.73,
+      "pred_no2": 32.53,
+      "actual_o3": 11.13,
+      "pred_o3": 12.85
+    },
+    {
+      "station_id": "site_1423",
+      "issue_ts": "2026-09-15 16:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-09-18 16:00:00",
+      "actual_pm25": 9.0,
+      "pred_pm25": 51.3,
+      "actual_pm10": 88.0,
+      "pred_pm10": 128.95,
+      "actual_no2": 11.28,
+      "pred_no2": 21.94,
+      "actual_o3": 19.88,
+      "pred_o3": 21.67
+    },
+    {
+      "station_id": "site_1424",
+      "issue_ts": "2026-09-18 03:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-09-21 03:00:00",
+      "actual_pm25": 114.0,
+      "pred_pm25": 46.87,
+      "actual_pm10": 174.0,
+      "pred_pm10": 115.58,
+      "actual_no2": 37.48,
+      "pred_no2": 22.87,
+      "actual_o3": 2.68,
+      "pred_o3": 26.81
+    },
+    {
+      "station_id": "site_1425",
+      "issue_ts": "2026-09-20 14:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-09-23 14:00:00",
+      "actual_pm25": 78.0,
+      "pred_pm25": 54.84,
+      "actual_pm10": 174.0,
+      "pred_pm10": 128.89,
+      "actual_no2": 30.6,
+      "pred_no2": 23.74,
+      "actual_o3": 72.4,
+      "pred_o3": 56.56
+    },
+    {
+      "station_id": "site_1426",
+      "issue_ts": "2026-09-23 01:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-09-26 01:00:00",
+      "actual_pm25": 22.0,
+      "pred_pm25": 83.75,
+      "actual_pm10": 79.0,
+      "pred_pm10": 186.08,
+      "actual_no2": 16.9,
+      "pred_no2": 21.68,
+      "actual_o3": 6.27,
+      "pred_o3": 18.99
+    },
+    {
+      "station_id": "site_1427",
+      "issue_ts": "2026-09-25 12:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-09-28 12:00:00",
+      "actual_pm25": 16.0,
+      "pred_pm25": 54.16,
+      "actual_pm10": 56.0,
+      "pred_pm10": 98.04,
+      "actual_no2": 9.02,
+      "pred_no2": 14.22,
+      "actual_o3": 28.18,
+      "pred_o3": 32.78
+    },
+    {
+      "station_id": "site_1428",
+      "issue_ts": "2026-09-27 23:00:00",
+      "horizon_hours": 72,
+      "target_ts": "2026-09-30 23:00:00",
+      "actual_pm25": 81.0,
+      "pred_pm25": 45.96,
+      "actual_pm10": 238.0,
+      "pred_pm10": 144.32,
+      "actual_no2": 71.95,
+      "pred_no2": 23.6,
+      "actual_o3": 5.98,
+      "pred_o3": 14.9
+    }
+  ]
+}

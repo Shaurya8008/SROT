@@ -9,8 +9,18 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-POLLUTANTS = ["pm25", "pm10", "no2", "co", "so2"]
+POLLUTANTS = ["pm25", "pm10", "no2", "o3", "co", "so2", "nh3"]
+MET_COLS = ["temp_c", "rh", "wind_speed", "wind_dir", "pressure_mmhg", "rainfall_mm"]
 OUT_COLS = ["station_id", "ts", "lat", "lon"] + POLLUTANTS + ["quality_flag"]
+POLLUTANT_MAX = {
+    "pm25": 1500.0,
+    "pm10": 2000.0,
+    "no2": 1000.0,
+    "o3": 1000.0,
+    "co": 50.0,
+    "so2": 1000.0,
+    "nh3": 1000.0,
+}
 
 _SITE_ID = re.compile(r"(site_\d+)")
 _NON_DATA_FILES = ("stations_meta", "station_coverage", "_download_log")
@@ -33,12 +43,33 @@ def _std_col(name: str):
         return "pm25"
     if n.startswith("pm10"):
         return "pm10"
-    if n.startswith("no2"):
+    if re.match(r"^no2(\s|\(|$)", n):
         return "no2"
+    if n.startswith(("ozone", "o3")):
+        return "o3"
     if n.startswith("so2"):
         return "so2"
+    if n.startswith("nh3"):
+        return "nh3"
     if re.match(r"^co(\s|\(|$)", n):
         return "co"  # CPCB reports CO in mg/m3; other pollutants in ug/m3. Do not mix units silently.
+    return None
+
+
+def _std_met_col(name: str):
+    n = str(name).lower().strip()
+    if re.match(r"^at(\s|\(|$)", n) or n.startswith(("temp", "ambient temp")):
+        return "temp_c"
+    if re.match(r"^rh(\s|\(|$)", n) or n.startswith("relative humidity"):
+        return "rh"
+    if re.match(r"^ws(\s|\(|$)", n) or n.startswith("wind speed"):
+        return "wind_speed"
+    if re.match(r"^wd(\s|\(|$)", n) or n.startswith("wind dir"):
+        return "wind_dir"
+    if re.match(r"^bp(\s|\(|$)", n) or n.startswith(("pressure", "barometric")):
+        return "pressure_mmhg"
+    if re.match(r"^(rf|tot-rf)(\s|\(|$)", n) or n.startswith(("rain", "precip")):
+        return "rainfall_mm"
     return None
 
 
@@ -56,7 +87,14 @@ def _parse_ts(values) -> pd.Series:
     return out
 
 
-def load_cpcb_csv(path, station_id: str | None = None, lat=None, lon=None) -> pd.DataFrame:
+def load_cpcb_csv(
+    path,
+    station_id: str | None = None,
+    lat=None,
+    lon=None,
+    *,
+    include_met: bool = False,
+) -> pd.DataFrame:
     """Read one CPCB-style CSV. Expects a time column ('From Date' / 'Timestamp' / 'Date') and pollutant columns."""
     raw = pd.read_csv(path)
     tcol = next((c for c in raw.columns if str(c).lower().strip() in ("from date", "timestamp", "datetime", "date")), None)
@@ -67,9 +105,19 @@ def load_cpcb_csv(path, station_id: str | None = None, lat=None, lon=None) -> pd
         s = _std_col(c)
         if s and s not in df.columns:
             df[s] = pd.to_numeric(raw[c], errors="coerce")
+        elif include_met:
+            m = _std_met_col(c)
+            if m and m not in df.columns:
+                df[m] = pd.to_numeric(raw[c], errors="coerce")
     for p in POLLUTANTS:
         if p not in df.columns:
             df[p] = np.nan
+    if include_met:
+        for m in MET_COLS:
+            if m not in df.columns:
+                df[m] = np.nan
+        if "pressure_mmhg" in df.columns and "pressure_hpa" not in df.columns:
+            df["pressure_hpa"] = df["pressure_mmhg"] * 1.33322
     df["station_id"] = station_id or Path(path).stem
     df["lat"], df["lon"] = lat, lon
     return df.dropna(subset=["ts"])
@@ -84,6 +132,8 @@ def load_cpcb_dir(
     meta_csv,
     start: str | None = None,
     end: str | None = None,
+    *,
+    include_met: bool = False,
 ) -> pd.DataFrame:
     """Load every CPCB CSV under ``cpcb_dir`` (flat or ``<year>/`` subfolders).
 
@@ -111,7 +161,7 @@ def load_cpcb_dir(
             continue
         if years and end_ts is not None and min(years) > end_ts.year:
             continue
-        df = load_cpcb_csv(f, sid, meta.loc[sid, "lat"], meta.loc[sid, "lon"])
+        df = load_cpcb_csv(f, sid, meta.loc[sid, "lat"], meta.loc[sid, "lon"], include_met=include_met)
         if start_ts is not None:
             df = df[df["ts"] >= start_ts]
         if end_ts is not None:
@@ -160,16 +210,27 @@ def fetch_openaq(api_key: str, bbox: dict, start: str, end: str) -> pd.DataFrame
     return df.groupby(["station_id", "ts"], as_index=False).first()
 
 
-def clean_stations(df: pd.DataFrame, flat_run: int = 6, spike_k: float = 8.0, pm_max: float = 1500.0) -> pd.DataFrame:
+def clean_stations(
+    df: pd.DataFrame,
+    flat_run: int = 6,
+    spike_k: float = 8.0,
+    pm_max: float = 1500.0,
+    *,
+    include_met: bool = False,
+) -> pd.DataFrame:
     """Hourly aggregate + quality flags. Rules (documented, tune on your data):
-    neg: value < 0 -> NaN | range: PM > pm_max -> NaN | flat: >= flat_run identical consecutive PM2.5 values -> NaN |
+    neg: value < 0 -> NaN | range: value > pollutant bound -> NaN | flat: >= flat_run identical consecutive PM2.5 values -> NaN |
     spike: PM2.5 far from its rolling median (kept, only flagged)."""
     d = df.copy()
     d["ts"] = pd.to_datetime(d["ts"]).dt.floor("h")
     for p in POLLUTANTS:
         if p not in d.columns:
             d[p] = np.nan
-    d = d.groupby(["station_id", "ts"], as_index=False).agg({"lat": "first", "lon": "first", **{p: "mean" for p in POLLUTANTS}})
+    agg_spec: dict[str, str] = {"lat": "first", "lon": "first", **{p: "mean" for p in POLLUTANTS}}
+    extra_met = [c for c in (*MET_COLS, "pressure_hpa") if include_met and c in d.columns]
+    for c in extra_met:
+        agg_spec[c] = "mean"
+    d = d.groupby(["station_id", "ts"], as_index=False).agg(agg_spec)
     d = d.sort_values(["station_id", "ts"]).reset_index(drop=True)
     flags = [[] for _ in range(len(d))]
 
@@ -181,8 +242,8 @@ def clean_stations(df: pd.DataFrame, flat_run: int = 6, spike_k: float = 8.0, pm
         neg = d[p] < 0
         add(neg, f"neg_{p}")
         d.loc[neg, p] = np.nan
-    for p in ("pm25", "pm10"):
-        big = d[p] > pm_max
+        upper = pm_max if p in ("pm25", "pm10") else POLLUTANT_MAX.get(p, pm_max)
+        big = d[p] > upper
         add(big, f"range_{p}")
         d.loc[big, p] = np.nan
 
@@ -200,7 +261,8 @@ def clean_stations(df: pd.DataFrame, flat_run: int = 6, spike_k: float = 8.0, pm
         add(spike.reindex(d.index, fill_value=False), "spike_pm25")
 
     d["quality_flag"] = [",".join(f) if f else "ok" for f in flags]
-    return d[OUT_COLS]
+    cols = OUT_COLS + [c for c in extra_met if c not in OUT_COLS]
+    return d[cols]
 
 
 def coverage_report(df: pd.DataFrame) -> dict:
