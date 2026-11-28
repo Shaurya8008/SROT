@@ -44,9 +44,9 @@ calculation. A training row's IDW estimate also excluded its own station.
 | Method | Pooled RMSE (µg/m³) | Pooled MAE (µg/m³) |
 |---|---:|---:|
 | Inverse-distance weighting | **61.22** | **38.67** |
-| LightGBM residual model | 67.89 | 44.32 |
+| LightGBM residual model | 61.18 | 38.62 |
 
-IDW performed better overall. LightGBM had lower RMSE at 11 of the 32 held-out stations. This
+The current LightGBM run improved pooled MAE by 0.05 µg/m³ and RMSE by 0.04 µg/m³, a marginal gain. LightGBM had lower RMSE at 17 of the 32 held-out stations. This
 evaluation measures retrospective spatial estimation for one winter with same-hour observations
 from the remaining stations. LightGBM's p10 and p90 quantile estimates are experimental and their
 held-out coverage has yet to be calibrated.
@@ -63,7 +63,7 @@ The desktop and mobile views read small, published summaries. The exporter avera
 
 The **station benchmark** explains MAE and RMSE and shows the pooled scores. The local research dashboard also exposes every station’s scores. An MAE of 38.67 means the IDW estimate missed the observed hourly concentration by 38.67 µg/m³ on average when the direction of error is ignored. RMSE squares the misses, averages them, and takes a square root. Large misses therefore have more influence. For two misses of 10 and 30 µg/m³ the MAE is 20 and the RMSE is 22.36. Neither metric estimates the error of an individual ward-day.
 
-The **source scenarios** retain the original illustrative grid, three presets, hourly source mix, and example actions. The experimental Model B components can group model contributions and combine them with pollutant fingerprint rules. A real winter source-share export, evaluation of the five proxies, and calibration of uncertainty remain open.
+The **source scenarios** retain the original illustrative grid, three presets, hourly source mix, and example actions. An experimental Model B export exists for 48,000 ward-hours across eight winter dates. The [diagnostic](MODEL_B_DIAGNOSTIC.md) found no fitted Traffic or Industry group features and Regional smoke dominant in every row; a Diwali Burning sanity check also failed. The app withholds its percentages and source-specific field actions. The five-category schema omits secondary particulates and other sources. This file is not measured source composition. Independent source validation and uncertainty calibration remain open.
 
 ## Deliverables and evidence
 
@@ -80,13 +80,13 @@ Research Parquet files and the trained model are local outputs under `data/proce
 
 ## Can SROT predict AQI?
 
-**Yes, as a separate forecasting experiment.** The first experiment would predict a monitored station’s published Indian AQI 24 hours after the issue time in IST. Predicting the published station value supplies a target with a clear timestamp and location. The map currently estimates hourly PM2.5 at ward centroids. India’s overall AQI uses the highest eligible pollutant sub-index and requires at least three pollutants, including PM2.5 or PM10. An hourly PM2.5 concentration on its own cannot establish overall AQI. [CPCB National Air Quality Index methodology](https://cpcb.nic.in/displaypdf.php?id=bmF0aW9uYWwtYWlyLXF1YWxpdHktaW5kZXgvRklOQUwtUkVQT1JUX0FRSV8ucGRm)
+**Yes, as a separate forecasting experiment.** The first daily-noon 24-hour station AQI experiment is now backtested in [the forecast pilot](AQI_FORECAST_PILOT.md). Its candidate lost to the persistence baseline overall, so it is not shown live. Predicting the published station value supplies a target with a clear timestamp and location. The map currently estimates hourly PM2.5 at ward centroids. India’s overall AQI uses the highest eligible pollutant sub-index and requires at least three pollutants, including PM2.5 or PM10. An hourly PM2.5 concentration on its own cannot establish overall AQI. [CPCB National Air Quality Index methodology](https://cpcb.nic.in/displaypdf.php?id=bmF0aW9uYWwtYWlyLXF1YWxpdHktaW5kZXgvRklOQUwtUkVQT1JUX0FRSV8ucGRm)
 
-The local portal file contains a single snapshot, with 39 non-null AQI values. The multi-year CPCB concentration archive can supply historical predictors. For the target, backfill timestamped portal station AQI and audit its coverage. A fallback is to reconstruct station AQI from sufficient measured pollutants under CPCB averaging, completeness and breakpoint rules, then reconcile it with overlapping portal observations. Retain timestamps and validity flags for both.
+The daily-noon historical portal backfill contains 151 winter days, 8,909 station-day records and 5,798 valid same-hour AQI labels. This supports a daily 24-hour experiment; an hourly operational forecast would need denser backfill. The multi-year CPCB concentration archive could supply additional issue-time predictors. Retrospective portal values may have been revised after the original issue hour, so a live-captured comparison is still needed.
 
 Train first on recent AQI, lagged pollutants, rolling summaries ending at issue time and calendar effects. Add weather only when archived forecasts with a known issue time are available. Observed future weather from ERA5 would give an operational forecast information it could never have at issue time. Score persistence first by carrying the latest available AQI forward 24 hours. A second baseline can use the median for the same station and local hour over the preceding week.
 
-Evaluate in forward-moving date blocks with a gap sufficient to keep training targets out of the test window. Keep a final time block untouched. Report MAE in AQI points, category accuracy, errors on severe episodes and coverage after missing readings. Compare errors on identical station-hours. Publish the forecast with issue time, target time and measured out-of-sample error only after it improves on persistence consistently enough to justify using it. Ward-level forecasting would require an additional spatial validation study.
+The first pilot trained on targets before January, validated in January and tested on February targets after fitting only earlier targets. On February's 1,048 station-day pairs, persistence MAE was 44.64 AQI points; the candidate MAE was 52.29. Category accuracy was 63.45% versus 50.19%. Continue with new issue-time predictors and another forward block before considering display. Ward-level forecasting would require an additional spatial validation study.
 
 ## Live concentration feed and source checks
 
@@ -102,8 +102,8 @@ An exploratory winter audit found higher measured PM2.5 alongside strong upwind 
 
 1. **Validate the source signals.** Audit the feature names, units and availability used by each fingerprint and model group. Check the residual model’s dependence on IDW before interpreting SHAP groups as source proxies. Define expected responses for Diwali, stubble-peak and rush-hour windows before checking the outputs.
 2. **Export and test Model B.** Generate `source_shares.parquet` with a unique ward and timestamp, five non-negative shares summing to one, total PM2.5 and source uncertainty. Report event, ablation and literature comparisons, including failed checks. The present dataset lacks direct chemical source labels.
-3. **Quantify uncertainty and gate actions.** Measure held-out interval coverage and interval widths by station and distance to a monitor. Validate action thresholds and show low confidence when the evidence is weak. Regional holdouts and a second winter would test generalization beyond the current benchmark.
-4. **Run the 24-hour station AQI pilot in parallel once labels exist.** Record label coverage, freeze time splits, backtest persistence, then train a candidate and compare on the same forecast targets. Show forecast AQI in a separate view only after measured performance is available.
+3. **Quantify uncertainty and gate actions.** The [distance audit](PM25_CONFIDENCE_AUDIT.md) confirms 38.67 µg/m³ pooled MAE but shows non-monotonic error by nearest-monitor distance. Measure interval coverage and widths by station and geography before attaching numeric confidence to wards. Regional holdouts and a second winter would test generalization beyond the current benchmark.
+4. **Improve the 24-hour station AQI pilot.** The first [forward test](AQI_FORECAST_PILOT.md) and persistence baseline are complete; the candidate loses overall. Add issue-time predictors and another untouched forward block. Show forecast AQI only after measured performance justifies it.
 5. **Release and operate.** Complete Streamlit Community Cloud sign-in and verify a public deployment of the archive. For operational data or forecasts, add scheduled ingestion, freshness timestamps, coverage monitoring, and a last-good snapshot. The historical atlas can run independently of this work.
 
 Optional later additions include Sentinel-5P for a supplementary validation signal and OpenAQ as a second ingestion source. Neither is required to explore the current archive.

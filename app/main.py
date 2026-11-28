@@ -12,13 +12,17 @@ import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from app.alerts import show_alerts
 from app.graphics import INK, PALETTE, UNIT, frame, timeline
-from app.today import show_today
+from app.source_evidence import nearest_fresh_pollutant
+from app.today import POLLUTANT_CHECKS, show_today, station_status
+from src.action.actions import action_for
 from src.data.synthetic import ACTIONS, COLORS, SCENARIOS, SOURCES, make_wards, simulate
 
 ASSETS = ROOT / "app/assets"
 STATION_DAILY = ROOT / "data/processed/station_daily.csv"
 LIVE_PM25 = ROOT / "data/processed/live_pm25_snapshot.json"
+WARD_STATIC = ROOT / "data/processed/ward_static.parquet"
 ACTION_VALIDATION = ROOT / "data/processed/daily_action_validation.json"
 SHARES = ROOT / "data/processed/source_shares.parquet"
 CONFIG = {"displayModeBar": False, "scrollZoom": False}
@@ -255,8 +259,13 @@ def validation():
                 pooled[method][col],
                 [(f"Pooled {metric}", f"{summary['n_stations']} station folds")],
             )
+    winner = (
+        "LightGBM correction"
+        if pooled["lightgbm"][col] < pooled["idw"][col]
+        else "IDW"
+    )
     st.caption(
-        f"LightGBM had lower RMSE at {summary['stations_with_lower_lightgbm_rmse']} of {summary['n_stations']} held-out stations. The archive uses IDW because it had the smaller pooled error."
+        f"LightGBM had lower RMSE at {summary['stations_with_lower_lightgbm_rmse']} of {summary['n_stations']} held-out stations. Lower pooled {metric}: {winner}."
     )
     if not (ROOT / "reports/model_a_folds.csv").is_file():
         st.info(
@@ -316,6 +325,31 @@ def pipeline_sources():
             "The source file needs unique ward-hours on the mapped 2022 MCD boundaries."
         )
         return
+    # A changed model output must not silently make proxy shares operational.
+    validation_path = ROOT / "reports/source_validation.json"
+    validation = json.loads(validation_path.read_text()) if validation_path.is_file() else {}
+    if not validation.get("approved_for_display"):
+        st.error(
+            "Source attribution is not validated for ward decisions. Proxy percentages "
+            "and source-specific dispatch actions are withheld."
+        )
+        st.caption("Independent source evidence and predeclared event tests are required before display.")
+        with st.expander("Why these source shares are withheld"):
+            for reason in validation.get("reasons", []):
+                st.write(f"• {reason}")
+        return
+    if saved["dominant"].nunique() == 1:
+        source = str(saved["dominant"].iloc[0])
+        st.error(
+            f"The experimental source model labels {source} as dominant in all "
+            f"{len(saved):,} ward-hours. This fails a basic plausibility check, so its "
+            "percentages and source-specific field actions are withheld."
+        )
+        st.caption(
+            "The file is a model proxy, not measured chemical composition. "
+            "Validate the feature groups and independent source evidence before displaying shares."
+        )
+        return
     stamp = st.selectbox(
         "Pipeline timestamp · IST",
         saved.ts.unique(),
@@ -339,12 +373,43 @@ def pipeline_sources():
             row["PM2.5"],
             [(s, f"{row[s]:.1%}") for s in SOURCES],
         )
+        rec = row.to_dict()
+        rec["pm25"] = rec.get("PM2.5", 0)
+        action_text = action_for(rec)
+        conf = str(row.get("confidence", "low")).lower()
+        dominant = str(row.get("dominant", "Mixed"))
+        dom_share = float(row.get(dominant, 0) or 0)
+        accent = COLORS.get(dominant, INK)
+        lead = (
+            f"Verification required · {dominant} ({dom_share:.0%})"
+            if conf == "low"
+            else f"{dominant} leads · {dom_share:.0%} estimated share"
+        )
+        meta_parts = []
         if pd.notna(row.get("lo")) and pd.notna(row.get("hi")):
-            st.caption(
-                f"Model range {row.lo:.0f}–{row.hi:.0f} {UNIT}. Calibration is pending."
-            )
+            meta_parts.append(f"Range {row.lo:.0f}–{row.hi:.0f} {UNIT}")
+        if pd.notna(row.get("nearest_km")):
+            meta_parts.append(f"Nearest monitor {row.nearest_km:.2f} km")
+        meta_html = (
+            f'<div class="action-card__meta">{escape(" · ".join(meta_parts))}</div>'
+            if meta_parts
+            else ""
+        )
+        st.html(
+            f'<div class="action-card action-card--{escape(conf)}" style="--card-accent:{accent}">'
+            f'<div class="action-card__head">'
+            f'<span class="action-card__kicker">Aaj ka action · Field dispatch</span>'
+            f'<span class="action-card__badge">{escape(conf)} confidence</span>'
+            f"</div>"
+            f'<div class="action-card__bodywrap">'
+            f'<p class="action-card__lead">{escape(lead)}</p>'
+            f'<p class="action-card__body">{escape(action_text)}</p>'
+            f"{meta_html}"
+            f"</div>"
+            f"</div>"
+        )
         st.caption(
-            "Experimental source proxies. Confirm the source with independent local evidence before choosing a response."
+            "Model-based source proxies (TreeSHAP + pollutant fingerprints). Confirm locally before enforcement."
         )
     series = saved[
         saved.ward.eq(ward)
@@ -354,13 +419,17 @@ def pipeline_sources():
     st.line_chart(series.set_index("ts")[SOURCES].mul(100), y_label="Source share (%)")
 
 
+def source_attribution_page():
+    heading(
+        "Estimated source mix",
+        "Explore model-based source proxies for an individual ward and timestamp.",
+    )
+    pipeline_sources()
+
+
 def sources():
     if SHARES.is_file() and st.toggle("Explore pipeline source estimates"):
-        heading(
-            "Estimated source mix",
-            "Explore model-based source proxies for an individual ward and timestamp.",
-        )
-        pipeline_sources()
+        source_attribution_page()
         return
     heading(
         "Source scenarios",
@@ -426,6 +495,132 @@ def sources():
         )
 
 
+@st.cache_data
+def mapped_ward_features(path, modified_ns):
+    fields = ["ward", "centroid_lat", "centroid_lon", "road_density_km_per_km2", "n_construction", "dist_industrial_km"]
+    return (
+        pd.read_parquet(path, columns=fields)
+        .assign(ward=lambda rows: rows.ward.astype(str))
+        .set_index("ward")
+    )
+
+
+def ward_pm25_evidence(snapshot, ward):
+    st.subheader("What drives this estimate?")
+    inputs = snapshot.get("ward_monitor_inputs", {}).get(ward, [])
+    if inputs:
+        for monitor in inputs:
+            st.write(f"{monitor['station']} · {monitor['measured_pm25']:.1f} {UNIT}")
+            st.caption(
+                f"{monitor['distance_km']:.2f} km away · {monitor['weight']:.1%} model weight"
+            )
+        shown_weight = sum(monitor["weight"] for monitor in inputs)
+        if shown_weight < 0.9995:
+            st.caption(
+                f"Other reporting monitors carry {1 - shown_weight:.1%} of the model weight."
+            )
+        st.caption(
+            "Weights show each monitor’s influence on the same-hour PM2.5 estimate."
+        )
+    else:
+        st.caption(
+            "This saved snapshot has the ward estimate and coverage. A regenerated snapshot includes individual monitor inputs."
+        )
+
+    ward_source_mix(ward)
+
+
+def ward_source_mix(ward):
+    st.subheader("Source evidence for field review")
+    st.write(
+        "No measured source percentages are available for this ward-hour."
+    )
+    st.caption(
+        "For separate Delhi-wide model source estimates, see "
+        "[IITM AIRWISE](https://ews.tropmet.res.in/). Its city summary is not a measured split for this ward."
+    )
+    site = None
+    if WARD_STATIC.is_file():
+        mapped = mapped_ward_features(WARD_STATIC, WARD_STATIC.stat().st_mtime_ns)
+        if ward in mapped.index:
+            site = mapped.loc[ward]
+    evidence = {
+        "Traffic": (
+            "Needs live evidence",
+            "Check traffic counts or a local exhaust report.",
+        ),
+        "Dust": ("Needs live evidence", "Check active construction and road dust."),
+        "Burning": (
+            "Needs live evidence",
+            "Check time-stamped reports of local open burning.",
+        ),
+        "Industry": (
+            "Needs live evidence",
+            "Check facility activity and same-hour wind direction.",
+        ),
+        "Regional smoke": (
+            "Needs live evidence",
+            "Match same-hour winds with upwind fire detections.",
+        ),
+    }
+    if site is not None:
+        payload = st.session_state.get("today_last_snapshot")
+        if payload:
+            nearby = nearest_fresh_pollutant(
+                station_status(payload, pd.Timestamp.now(tz="Asia/Kolkata")),
+                site.centroid_lat, site.centroid_lon,
+            )
+            if nearby:
+                st.write(
+                    f"**Nearest fresh AQI station:** {nearby['station_name']} "
+                    f"({nearby['distance_km']:.1f} km) reports AQI {nearby['aqi']:.0f}; "
+                    f"lead pollutant {nearby['predominant_pollutant']}."
+                )
+                st.caption(
+                    f"Station reading {nearby['updated']:%d %b %H:%M IST}. "
+                    "This identifies the pollutant driving that station's AQI, not the emission source or this ward's composition."
+                )
+                if nearby["distance_km"] > 5:
+                    st.warning("The AQI station is over 5 km away; treat its pollutant as regional context only.")
+                elif nearby["predominant_pollutant"] in POLLUTANT_CHECKS:
+                    check, response = POLLUTANT_CHECKS[nearby["predominant_pollutant"]]
+                    st.write(f"**Verify first:** {check}")
+                    st.write(f"**If field evidence confirms it:** {response}")
+        if pd.notna(site.road_density_km_per_km2):
+            evidence["Traffic"] = (
+                "Map context",
+                f"{site.road_density_km_per_km2:.1f} km of mapped roads per km². Check actual traffic activity.",
+            )
+        if pd.notna(site.n_construction):
+            evidence["Dust"] = (
+                "Map context",
+                f"{int(site.n_construction)} mapped construction features. Check current construction and road dust.",
+            )
+        if pd.notna(site.dist_industrial_km):
+            evidence["Industry"] = (
+                "Map context",
+                f"Nearest mapped industrial area is {site.dist_industrial_km:.2f} km away. Check operations and wind.",
+            )
+    rows = []
+    for name in SOURCES:
+        status, detail = evidence[name]
+        rows.append(
+            f'<li style="--source-color:{COLORS[name]}"><div><strong>{escape(name)}</strong>'
+            f"<span>{escape(status)}</span></div><p>{escape(detail)}</p></li>"
+        )
+    st.html(
+        '<ul class="source-evidence" aria-label="Evidence by possible PM2.5 source">'
+        + "".join(rows)
+        + "</ul>"
+    )
+    st.caption(
+        "Map context comes from static OpenStreetMap features. Total PM2.5 alone cannot resolve source percentages."
+    )
+    st.markdown(
+        "[See how a simulated mix looks in Source Scenarios](?view=Source+scenarios)"
+    )
+
+
 def recent_wards():
     if not LIVE_PM25.is_file():
         return
@@ -434,10 +629,15 @@ def recent_wards():
     start = pd.Timestamp(snapshot["window_start_ist"])
     end = pd.Timestamp(snapshot["window_end_ist"])
     now = pd.Timestamp.now(tz=end.tz)
-    st.subheader("Recent ward PM2.5 estimates")
+    st.subheader("Recent ward PM2.5 estimates", anchor="recent-ward-pm25")
     st.caption(
         f"{start:%d %b %Y · %H:%M}–{end:%H:%M} IST · {snapshot['monitors']} OpenAQ/CPCB monitors reporting in the same hour."
     )
+    refresh_status = LIVE_PM25.with_name("live_pm25_status.json")
+    if refresh_status.is_file():
+        status = json.loads(refresh_status.read_text())
+        if status.get("state") == "failed":
+            st.warning("The latest OpenAQ refresh failed. Showing the last successful ward snapshot with its original timestamp.")
     if end.date() != now.date() or now - end > pd.Timedelta(hours=3):
         st.warning(
             "This PM2.5 snapshot is older. The map below shows the timestamp above."
@@ -474,12 +674,22 @@ def recent_wards():
         show_map(geo, wards.estimated_pm25, names, ward, "recent")
     with right:
         selected = wards.loc[ward]
+        values = wards.estimated_pm25
+        median = values.median()
+        difference = round(selected.estimated_pm25 - median, 1)
+        if difference:
+            relative = "above" if difference > 0 else "below"
+            comparison = f"{abs(difference):.1f} {UNIT} {relative} median"
+        else:
+            comparison = "At the ward median"
         count = int(selected.monitors_within_5km)
         dossier(
             "Hourly PM2.5 estimate",
             names[ward],
             selected.estimated_pm25,
             [
+                ("Same-hour ward median", f"{median:.1f} {UNIT}"),
+                ("Compared with median", comparison),
                 ("Nearest reporting monitor", f"{selected.nearest_km:.2f} km"),
                 ("Reporting monitors within 5 km", str(count)),
             ],
@@ -488,6 +698,22 @@ def recent_wards():
             st.warning(
                 "Low local coverage. Verify with a local monitor before acting on this estimate."
             )
+        ward_pm25_evidence(snapshot, ward)
+        brief = "\n".join(
+            [
+                f"SROT Ward Inspection Brief — {names[ward]} (Ward {int(ward):03})",
+                f"Window: {start:%d %b %Y %H:%M}-{end:%H:%M} IST",
+                f"Estimated PM2.5: {selected.estimated_pm25:.1f} {UNIT} ({comparison})",
+                f"Nearest reporting monitor: {selected.nearest_km:.2f} km ({count} within 5 km)",
+                f"Coverage status: {'Low local coverage - verify locally' if not count else 'Monitor coverage within 5 km'}",
+            ]
+        )
+        st.download_button(
+            "Download ward inspection brief · TXT",
+            brief.encode(),
+            f"srot-ward-{ward}-brief.txt",
+            "text/plain",
+        )
     st.markdown(
         "[OpenAQ hourly measurements](https://docs.openaq.org/api/operations/sensor_hourly_measurements_get_v3_sensors__sensors_id__hours_get)"
     )
@@ -539,16 +765,22 @@ st.html(
     '<header class="mast"><div><span class="wordmark">SROT</span><small>Delhi air observatory</small></div>'
     '<span class="folio">Delhi &nbsp; / &nbsp; Air quality</span></header>'
 )
+def municipal_alerts():
+    show_alerts()
+
+
 pages = {
+    "🚨 Alerts": municipal_alerts,
     "Today": today,
     "Ward atlas": winter,
     "Station benchmark": validation,
+    **({"Source attribution": source_attribution_page} if SHARES.is_file() else {}),
     "Source scenarios": sources,
 }
 page = st.segmented_control(
     "View",
     list(pages),
-    default="Ward atlas",
+    default="🚨 Alerts",
     key="view",
     bind="query-params",
     required=True,

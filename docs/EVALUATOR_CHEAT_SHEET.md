@@ -6,11 +6,12 @@ SROT is a Delhi air-quality decision-support prototype. Today shows what governm
 
 ## Demo in one minute
 
-1. Open [Today and the Action plan](http://127.0.0.1:8501/?view=Today#action-plan-of-the-day). Use the current readings on the screen. The action section is directly under the Today heading. The top three cards, when available, show the station, AQI, last reading time, lead pollutant and what to verify.
-2. In Today, scroll to **Recent ward PM2.5 estimates**. Pick Chhawala or another low-coverage ward. Show the snapshot hour, PM2.5 unit, nearest monitor distance and count of reporting monitors within 5 km.
-3. Open **Ward atlas** for the historical dataset. Search for Anand Vihar, pick a date, compare it with another ward or the median, and show the CSV option.
-4. Open **Station benchmark**. Show the same held-out test rows for IDW and LightGBM, then switch MAE to RMSE. **Source scenarios** illustrates possible source behaviour using simulated inputs.
-5. If the portal is delayed or has no fresh Very Poor or Severe station, explain the status message. Use the saved ward snapshot with its visible hour or continue in the historical atlas. The 27 November 2026 17:00 IST demo check recorded IGI Airport T3 at 336, CRRI Mathura Road at 308, and DTU at 306. Those values are a timestamped example.
+1. Open the [station alert publisher](http://127.0.0.1:8501/?view=%F0%9F%9A%A8+Alerts), then the [separate municipal desk](http://127.0.0.1:8502). The desk receives fresh station AQI alerts through the local receiver and records reviewer name, acknowledgement, dispatch, resolution note and history. This is a local prototype, not a government integration.
+2. Open [Today and the Action plan](http://127.0.0.1:8501/?view=Today#action-plan-of-the-day). Use the current readings on the screen. The top three cards, when available, show the station, AQI, last reading time, lead pollutant and what to verify.
+3. In Today, scroll to **Recent ward PM2.5 estimates**. Pick Chhawala or another low-coverage ward. Show the snapshot hour, PM2.5 unit, nearest monitor distance and count of reporting monitors within 5 km.
+4. Open **Ward atlas** for the historical dataset. Search for Anand Vihar, pick a date, compare it with another ward or the median, and show the CSV option.
+5. Open **Station benchmark**. Show the same held-out test rows for IDW and LightGBM, then switch MAE to RMSE. **Source scenarios** illustrates possible source behaviour using simulated inputs.
+6. If the portal is delayed or has no fresh Very Poor or Severe station, explain the status message. Use the saved ward snapshot with its visible hour or continue in the historical atlas. The 27 November 2026 17:00 IST demo check recorded IGI Airport T3 at 336, CRRI Mathura Road at 308, and DTU at 306. Those values are a timestamped example.
 
 ## Terms in plain language
 
@@ -43,6 +44,10 @@ SROT is a Delhi air-quality decision-support prototype. Today shows what governm
 
 **What problem are you solving?** A single city AQI compresses differences between locations. SROT shows measured station variation, estimates PM2.5 between them, and tells the operator where evidence is strong enough to verify a hotspot.
 
+**Data is already available. What does SROT add?** The Delhi portal publishes station AQI and the lead pollutant. SROT turns fresh station readings into a review queue, delivers them to a separate local desk, and records what a reviewer did. It also shows ward estimates with monitor coverage and held-out error. A PM2.5 or PM10 lead pollutant does not reveal whether traffic, dust, burning, industry or transported smoke caused it. DPCC publishes source-apportionment studies, but this prototype has no validated live ward-hour source composition.
+
+**Have municipal officers received these alerts?** No. The receiver and desk here run on local loopback. The end-to-end HTTP delivery and action-history path is tested. An official integration needs a municipal endpoint and authorized user access.
+
 **Why 250 wards and only 32 benchmark stations?** We have boundaries for 250 MCD wards. The historical CPCB input had 37 stations. After quality and ward-location filters, 32 stations in 30 wards entered the test. The 59 entries in the live portal are a different roster.
 
 **How much data?** The study spans 1 October 2025 to 28 February 2026. It has 906,000 ward-hour feature rows and 113,018 observed station-hour test rows. A ward-hour is one ward at one hour.
@@ -57,7 +62,7 @@ SROT is a Delhi air-quality decision-support prototype. Today shows what governm
 
 **How do you estimate a ward without a sensor?** Use the same-hour readings of surrounding monitors and inverse-square distance at the ward centroid. A ward can contain different streets and exposure levels. We show the input distances to explain the estimate's coverage.
 
-**What did Model A score?** On identical 113,018 held-out hourly readings, IDW MAE was 38.67 and RMSE was 61.22. LightGBM MAE was 44.32 and RMSE was 67.89. Units are µg/m³. IDW was better overall in this study and is the map baseline.
+**What did Model A score?** On identical 113,018 held-out hourly readings, IDW MAE was 38.67 and RMSE was 61.22. The current LightGBM residual run scored MAE 38.62 and RMSE 61.18. Units are µg/m³. The gain is only 0.05 MAE and 0.04 RMSE, so the map retains IDW as its transparent baseline. These figures come from `reports/model_a_summary.json`; recheck them after retraining.
 
 **Is 38.67 a score out of 100?** It is a concentration error, not a percentage. Absolute errors do not cancel. It is material near a threshold. The separate complete-day MAE of original IDW was 29.53 µg/m³ at held-out station locations.
 
@@ -67,7 +72,7 @@ SROT is a Delhi air-quality decision-support prototype. Today shows what governm
 
 **What about NCR stations?** In one like-for-like Nov 27 hour, 12 extra monitors beyond the original search box reduced nearest-monitor distance for zero wards. The number of ward centroids without a reporting monitor within 5 km stayed 17. This is a one-hour coverage result.
 
-**Can you say today's spike is traffic, dust or stubble burning?** The app marks source unconfirmed. A lead pollutant or a nearby fire can motivate an investigation. A source claim needs independent local evidence and a test that distinguishes the proposed source from alternatives.
+**Can you say today's spike is traffic, dust or stubble burning?** The app marks source unconfirmed. A lead pollutant or a nearby fire can motivate an investigation. A source claim needs independent local evidence and a test that distinguishes the proposed source from alternatives. The experimental Phase 6 export fails a basic plausibility check: all 48,000 ward-hours have Regional smoke as the largest proxy. Its percentages and field actions are withheld in the app.
 
 **What did the smoke test show?** Early winter analysis associated strong upwind fire signals with about 31 µg/m³ higher measured PM2.5 after matching on several factors. The later directional check had too few comparable groups to confirm the result. No validated smoke percentage is shown.
 

@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_atlas_station_overlay_and_archive_edges():
     app = AppTest.from_file(str(ROOT / "app/main.py"), default_timeout=15).run()
+    app.segmented_control[0].set_value("Ward atlas").run()
     if (ROOT / "data/processed/station_daily.csv").is_file():
         app.checkbox[0].check().run()
     else:
@@ -150,6 +151,36 @@ def test_today_shows_saved_ward_coverage_during_portal_outage(tmp_path, monkeypa
     assert any("snapshot is older" in warning.value for warning in app.warning)
     assert any("Low local coverage" in warning.value for warning in app.warning)
 
+    assert any("A regenerated snapshot" in caption.value for caption in app.caption)
+    snapshot["ward_monitor_inputs"] = {
+        "206": [
+            {
+                "station": "Test monitor",
+                "distance_km": 6.5,
+                "measured_pm25": 150.0,
+                "weight": 0.55,
+            }
+        ]
+    }
+    data.write_text(json.dumps(snapshot))
+    app.run()
+    assert not app.exception
+    assert any("Test monitor · 150.0" in item.value for item in app.markdown)
+    assert any("55.0% model weight" in item.value for item in app.caption)
+    assert any(
+            "No measured source percentages are available" in item.value
+        for item in app.markdown
+    )
+
+    source_panel = next(
+        item.proto.body
+        for item in app.get("html")
+        if "source-evidence" in item.proto.body and "<ul " in item.proto.body
+    )
+    for source in ("Traffic", "Dust", "Burning", "Industry", "Regional smoke"):
+        assert f"<strong>{source}</strong>" in source_panel
+    assert "Needs live evidence" in source_panel
+
 
 def test_daily_actions_use_fresh_measured_hotspots_only(monkeypatch):
     import pandas as pd
@@ -184,11 +215,10 @@ def test_daily_actions_use_fresh_measured_hotspots_only(monkeypatch):
     app = AppTest.from_file(str(ROOT / "app/main.py"), default_timeout=15).run()
     app.segmented_control[0].set_value("Today").run()
     assert not app.exception
-    cards = [element.value for element in app.markdown if " · AQI " in element.value]
-    assert cards == [
-        "**Fresh severe · AQI 412 · Severe**",
-        "**Fresh very poor · AQI 312 · Very Poor**",
-    ]
+    cards = [element.body for element in app.get("html") if '<div class="hotspot-banner' in element.body]
+    assert len(cards) == 2
+    assert "Fresh severe" in cards[0] and "AQI 412 · Severe" in cards[0]
+    assert "Fresh very poor" in cards[1] and "AQI 312 · Very Poor" in cards[1]
     assert len([c for c in app.caption if "Source: unconfirmed" in c.value]) == 2
     assert any("PM10 led at 3 of 3 fresh stations" in m.value for m in app.markdown)
     assert any("cover stockpiles and loads" in m.value for m in app.markdown)

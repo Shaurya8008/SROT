@@ -11,13 +11,33 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.models.baseline import hourly_idw
 from src.models.cv import leave_one_group_out
-from src.models.model_a import DEFAULT_FEATURES, predict_model_a, train_model_a
+from src.models.model_a import predict_model_a, train_model_a
 from src.models.pm25_field import PM25FieldModel
 from src.utils.config import load_config, resolve
 
-FEATURES = [*DEFAULT_FEATURES, "dist_landfill_km", "u10", "v10", "blh", "t2m", "rh",
-            "wind_speed", "ventilation_coefficient", "pm25_idw"]
-PARAMS = {"num_threads": 4, "deterministic": True, "force_col_wise": True}
+# Exclude station-level static features during CV so trees do not memorize the 31 training stations.
+FEATURES = [
+    "hour", "weekday", "month", "festival_flag",
+    "upwind_fire_50km", "upwind_fire_100km", "upwind_fire_200km", "upwind_frp_sum_200km",
+    "u10", "v10", "blh", "t2m", "rh", "wind_speed", "ventilation_coefficient", "pm25_idw",
+]
+PARAMS = {
+    "objective": "huber",
+    "alpha": 40.0,
+    "metric": "rmse",
+    "learning_rate": 0.02,
+    "max_depth": 3,
+    "num_leaves": 7,
+    "min_data_in_leaf": 1500,
+    "lambda_l2": 200.0,
+    "feature_fraction": 0.7,
+    "bagging_fraction": 0.8,
+    "bagging_freq": 1,
+    "num_iterations": 100,
+    "num_threads": 4,
+    "deterministic": True,
+    "force_col_wise": True,
+}
 
 
 def training_context(rows: pd.DataFrame) -> pd.DataFrame:

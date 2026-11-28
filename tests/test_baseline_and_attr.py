@@ -42,3 +42,38 @@ def test_blend_sums_to_one():
     b = {s: 0.2 for s in SOURCES}
     out = blend_shares(a, b)
     assert abs(sum(out.values()) - 1.0) < 1e-9
+
+
+def test_hourly_idw_supports_other_pollutant_columns():
+    ts = pd.Timestamp("2025-11-01 12:00")
+    stations = pd.DataFrame({
+        "station_id": ["a", "b"], "ts": [ts, ts],
+        "lat": [28.6, 28.6], "lon": [77.2, 77.3], "no2": [40.0, 80.0],
+    })
+    targets = stations.loc[stations.station_id.eq("a")]
+    np.testing.assert_allclose(hourly_idw(stations, targets, "station_id", value_col="no2", exclude_self=True), [80.0])
+
+
+def test_source_attribution_handles_residual_pm25_model():
+    from src.attribution.source_attribution import SourceAttributionModel
+    from src.models.pm25_field import PM25FieldModel
+
+    dummy = PM25FieldModel(target_col="residual")
+
+    class _Stub:
+        def predict(self, X):
+            return np.full(len(X), 10.0)
+
+    dummy.model = _Stub()
+    dummy.lower_model = _Stub()
+    dummy.upper_model = _Stub()
+
+    df = pd.DataFrame({
+        "ward": ["1"], "ts": [pd.Timestamp("2025-11-01 12:00")],
+        "pm25_idw": [100.0], "pm10": [220.0], "no2": [50.0], "co": [1.0],
+        "so2": [10.0], "upwind_fire_50km": [0.0], "upwind_fire_200km": [0.0],
+        "upwind_frp_sum_200km": [0.0], "hour": [9], "has_station": [True],
+    })
+    out = SourceAttributionModel(pm25_model=dummy).attribute(df)
+    assert abs(out["pm25"].iloc[0] - 110.0) < 1e-6
+    assert abs(out[SOURCES].sum(axis=1).iloc[0] - 1.0) < 1e-6

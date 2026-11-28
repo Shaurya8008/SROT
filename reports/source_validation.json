@@ -1,0 +1,11 @@
+{
+  "approved_for_display": false,
+  "status": "research proxy only",
+  "reasons": [
+    "All 48000 exported ward-hours select Regional smoke as the dominant proxy.",
+    "Historical wind-direction smoke checks did not provide enough matched groups to validate directional attribution.",
+    "No independent ward-hour chemical composition labels establish five-source mass shares.",
+    "The five categories omit secondary particulate formation and other sources; they cannot exhaust observed PM2.5 mass.",
+    "Current source uncertainty bounds are heuristic rather than calibrated."
+  ]
+}

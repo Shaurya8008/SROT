@@ -37,6 +37,7 @@ class PM25FieldModel:
     params: dict[str, Any] = field(default_factory=dict)
     seed: int = 42
     quantiles: tuple[float, float] = (0.1, 0.9)
+    target_col: str = "pm25"
     model: Any = None
     lower_model: Any = None
     upper_model: Any = None
@@ -46,6 +47,7 @@ class PM25FieldModel:
         """Fit the point model and the two quantile models."""
         if not _HAS_LGB:
             raise RuntimeError("lightgbm is not installed. pip install -r requirements.txt")
+        self.target_col = target_col
         self.model = train_model_a(df, target_col=target_col, feature_cols=self.feature_cols,
                                    params=self.params, seed=self.seed)
         lo_q, hi_q = self.quantiles

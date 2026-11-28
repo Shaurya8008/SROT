@@ -85,6 +85,14 @@ class SourceAttributionModel:
         shap_matrix = self._shap_batch(features)
         pm25 = features["pm25"].to_numpy(float) if "pm25" in features.columns else None
         interval = self.pm25_model.predict_interval(features) if self.pm25_model is not None else None
+        if interval is not None and getattr(self.pm25_model, "target_col", "pm25") == "residual":
+            if "pm25_idw" in features.columns:
+                baseline = features["pm25_idw"].to_numpy(float)
+                for col in ("pm25", "lo", "hi"):
+                    interval[col] = np.maximum(interval[col].to_numpy(float) + baseline, 0.0)
+            elif pm25 is not None:
+                for col in ("pm25", "lo", "hi"):
+                    interval[col] = np.maximum(interval[col].to_numpy(float) + pm25, 0.0)
 
         rows: list[dict] = []
         for i, (_, row) in enumerate(features.iterrows()):
@@ -95,10 +103,11 @@ class SourceAttributionModel:
             else:
                 shares = fp
 
-            base = float(pm25[i]) if pm25 is not None else float(row.get("pm25", 0) or 0)
             if interval is not None:
+                base = float(pm25[i]) if pm25 is not None else float(interval["pm25"].iloc[i])
                 lo, hi = float(interval["lo"].iloc[i]), float(interval["hi"].iloc[i])
             else:
+                base = float(pm25[i]) if pm25 is not None else float(row.get("pm25", 0) or 0)
                 has_station = bool(row.get("has_station", False))
                 lo, hi = (base * 0.90, base * 1.10) if has_station else (base * 0.78, base * 1.24)
 

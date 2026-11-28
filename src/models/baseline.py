@@ -44,10 +44,20 @@ def idw_predict(
     return out
 
 
+def inverse_square_weights(distance: np.ndarray, eligible=True) -> np.ndarray:
+    """Unnormalized IDW weights for positive distances in kilometres."""
+    return np.divide(1, distance**2, out=np.zeros_like(distance), where=(distance > 0) & eligible)
+
+
 def hourly_idw(
-    stations: pd.DataFrame, targets: pd.DataFrame, point_col: str, *, exclude_self: bool = False
+    stations: pd.DataFrame,
+    targets: pd.DataFrame,
+    point_col: str,
+    *,
+    value_col: str = "pm25",
+    exclude_self: bool = False,
 ) -> np.ndarray:
-    """Interpolate same-hour PM2.5 using inverse-square distance and available stations.
+    """Interpolate same-hour ``value_col`` using inverse-square distance and available stations.
 
     With exclude_self, point_col must identify the target station. Holdout folds must
     also remove their held-out stations from the supplied observations.
@@ -58,7 +68,7 @@ def hourly_idw(
     if station_points.index.has_duplicates or target_points.index.has_duplicates:
         raise ValueError("Each station and prediction point must have one set of coordinates")
 
-    observed = stations.pivot(index="ts", columns="station_id", values="pm25")
+    observed = stations.pivot(index="ts", columns="station_id", values=value_col)
     observed = observed.reindex(index=pd.Index(targets["ts"].unique()), columns=station_points.index)
     values = observed.to_numpy(dtype=float)
     available = np.isfinite(values).astype(float)
@@ -69,7 +79,7 @@ def hourly_idw(
     eligible = np.ones_like(distance, dtype=bool)
     if exclude_self:
         eligible &= target_points.index.to_numpy()[:, None] != station_points.index.to_numpy()
-    weights = np.divide(1, distance**2, out=np.zeros_like(distance), where=(distance > 0) & eligible)
+    weights = inverse_square_weights(distance, eligible)
     numerator, denominator = values @ weights.T, available @ weights.T
 
     coincident = (distance == 0) & eligible

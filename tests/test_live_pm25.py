@@ -68,6 +68,14 @@ def test_live_snapshot_uses_latest_well_covered_common_hour(monkeypatch):
             "monitors_within_5km": 3,
         }
     ]
+    assert snapshot["ward_monitor_inputs"]["1"] == [
+        {
+            "station": "OpenAQ 1",
+            "distance_km": 0.0,
+            "measured_pm25": 160.0,
+            "weight": 1.0,
+        }
+    ]
 
 
 def test_ncr_coverage_compares_the_same_monitor_hour_by_distance():

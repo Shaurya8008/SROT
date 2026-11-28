@@ -14,6 +14,10 @@ For 27 November 2026, 14:00–15:00 IST, OpenAQ returned 38 eligible CPCB monito
 
 Run `python scripts/run_live_pm25.py --include-ncr` with a local OpenAQ API key and the prepared ward centroids. The script compares both monitor sets in the same selected hour and refreshes the local snapshot within API quotas. [OpenAQ hourly data](https://docs.openaq.org/api/operations/sensor_hourly_measurements_get_v3_sensors__sensors_id__hours_get)
 
+The ward detail compares a selected estimate with the median across the mapped wards in the same hour. It lists the three highest-weight monitor observations and the remaining combined inverse-distance weighting. Monitor weights explain how the estimate was calculated. Local OpenStreetMap layers give sites for follow-up. Measuring particle composition or attributing the mass to emission sources requires separate evidence.
+
+The selected ward now also shows the nearest fresh portal station's reported AQI lead pollutant, its distance and reading time. If it is within 5 km, the card presents a pollutant-specific verification step and a conditional response. A farther station is labeled as regional context. This is station-level pollutant evidence, not a measured ward source share. The [Model B diagnostic](MODEL_B_DIAGNOSTIC.md) explains why source percentages and source-specific dispatch remain withheld.
+
 ## Would an estimate trigger the right daily review?
 
 The backtest uses the exploratory cutoff of **150 µg/m³** for 24-hour mean PM2.5. This cutoff is for this evaluation. The live review cards use station AQI categories. Each test station is held out for the entire October 2025–February 2026 window. The sparse-area simulation also holds out all monitors within 5 km of the test station. Both methods are scored on the same 4,062 complete 24-hour station-days at 32 monitors.

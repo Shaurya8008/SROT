@@ -16,7 +16,7 @@ from dotenv import dotenv_values
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.data.delhi_aqi import IST
-from src.models.baseline import hourly_idw
+from src.models.baseline import hourly_idw, inverse_square_weights
 from src.utils.config import load_config, resolve
 from src.utils.geo import haversine_km
 
@@ -75,6 +75,7 @@ def read_sensor(job, key, start, end):
         rows.append(
             {
                 "station_id": str(location["id"]),
+                "station_name": location.get("name") or f"OpenAQ {location['id']}",
                 "ts": begin,
                 "end": finish,
                 "pm25": value,
@@ -100,6 +101,28 @@ def ward_distances(wards, monitors):
         monitors.lat.to_numpy(),
         monitors.lon.to_numpy(),
     )
+
+
+def top_monitor_inputs(wards, monitors, distances):
+    """Explain the same-hour IDW estimate with its highest-weight inputs."""
+    weights = inverse_square_weights(distances)
+    coincident = distances == 0
+    weights = np.where(coincident.any(axis=1, keepdims=True), coincident, weights)
+    weights /= weights.sum(axis=1, keepdims=True)
+    monitors = list(monitors.itertuples(index=False))
+    return {
+        ward: [
+            {
+                "station": monitors[index].station_name,
+                "distance_km": round(float(distances[row, index]), 2),
+                "measured_pm25": float(monitors[index].pm25),
+                "weight": float(weights[row, index]),
+            }
+            for index in np.argsort(-weights[row], kind="stable")[:3]
+            if weights[row, index] > 0
+        ]
+        for row, ward in enumerate(wards.ward.astype(str))
+    }
 
 
 def compare_ncr(targets, baseline, expanded, box):
@@ -227,8 +250,9 @@ def build_snapshot(config, key, now, *, include_ncr=False):
         **ncr_audit,
         "window_start_ist": current.ts.iloc[0].tz_convert(IST).isoformat(),
         "window_end_ist": end.tz_convert(IST).isoformat(),
-        "checked_at_ist": now.tz_convert(IST).isoformat(),
+        "selection_as_of_ist": now.tz_convert(IST).isoformat(),
         "monitors": len(baseline),
+        "ward_monitor_inputs": top_monitor_inputs(targets, baseline, distances),
         "located": len(locations),
         "sensor_requests": len(jobs),
         "failed_sensor_requests": len(errors),
@@ -254,25 +278,34 @@ def main():
         action="store_true",
         help="Compare the Delhi study box with a 0.25-degree expansion",
     )
+    parser.add_argument(
+        "--as-of",
+        help="Replay the selection at a timestamp with an explicit UTC offset",
+    )
     args = parser.parse_args()
+    as_of = pd.Timestamp(args.as_of) if args.as_of else pd.Timestamp.now(tz="UTC")
+    if as_of.tzinfo is None:
+        parser.error("--as-of needs a UTC offset")
+    as_of = as_of.tz_convert("UTC")
     key = dotenv_values(resolve(".env")).get("OPENAQ_API_KEY")
     if not key:
         raise SystemExit("Set OPENAQ_API_KEY in the project's .env file")
     config = load_config()
     try:
-        snapshot = build_snapshot(
-            config, key, pd.Timestamp.now(tz="UTC"), include_ncr=args.include_ncr
-        )
+        snapshot = build_snapshot(config, key, as_of, include_ncr=args.include_ncr)
     except RuntimeError as exc:
         raise SystemExit(str(exc)) from None
     except requests.RequestException as exc:
         raise SystemExit(f"Could not reach OpenAQ: {type(exc).__name__}") from None
+    snapshot["checked_at_ist"] = pd.Timestamp.now(tz=IST).isoformat()
     destination = resolve(config["paths"]["processed"]) / "live_pm25_snapshot.json"
     content = json.dumps(snapshot, indent=2, allow_nan=False) + "\n"
     with NamedTemporaryFile(mode="w", dir=destination.parent, delete=False) as staged:
         staged.write(content)
     Path(staged.name).replace(destination)
-    summary = {k: v for k, v in snapshot.items() if k != "wards"}
+    summary = {
+        k: v for k, v in snapshot.items() if k not in {"wards", "ward_monitor_inputs"}
+    }
     if "ncr_audit" in summary:
         summary["ncr_audit"] = {
             k: v for k, v in summary["ncr_audit"].items() if k != "baseline_nearest_km"

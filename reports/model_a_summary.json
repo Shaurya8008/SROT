@@ -7,9 +7,9 @@
       "mae": 38.66900346017902
     },
     "lightgbm": {
-      "rmse": 67.8867464529426,
-      "mae": 44.320242368572075
+      "rmse": 61.17938577558657,
+      "mae": 38.617591752692114
     }
   },
-  "stations_with_lower_lightgbm_rmse": 11
+  "stations_with_lower_lightgbm_rmse": 17
 }

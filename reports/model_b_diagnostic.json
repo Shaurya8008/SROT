@@ -1,0 +1,81 @@
+{
+  "ward_hours": 48000,
+  "dominant_counts": {
+    "Regional smoke": 48000
+  },
+  "mean_proxy_shares": {
+    "Traffic": 0.0771,
+    "Dust": 0.0774,
+    "Burning": 0.0913,
+    "Industry": 0.0655,
+    "Regional smoke": 0.6887
+  },
+  "share_sum_within_1pct": true,
+  "source_group_model_feature_coverage": {
+    "Traffic": {
+      "model_features": [],
+      "configured_but_missing": [
+        "co",
+        "no2",
+        "road_density_km_per_km2",
+        "road_len_km_total"
+      ]
+    },
+    "Dust": {
+      "model_features": [
+        "wind_speed"
+      ],
+      "configured_but_missing": [
+        "dist_industrial_km",
+        "n_construction",
+        "pm10"
+      ]
+    },
+    "Burning": {
+      "model_features": [
+        "upwind_fire_50km"
+      ],
+      "configured_but_missing": [
+        "co"
+      ]
+    },
+    "Industry": {
+      "model_features": [],
+      "configured_but_missing": [
+        "dist_industrial_km",
+        "no2",
+        "so2"
+      ]
+    },
+    "Regional smoke": {
+      "model_features": [
+        "upwind_fire_100km",
+        "upwind_fire_200km",
+        "upwind_frp_sum_200km"
+      ],
+      "configured_but_missing": []
+    }
+  },
+  "unassigned_model_features": [
+    "blh",
+    "festival_flag",
+    "hour",
+    "month",
+    "pm25_idw",
+    "rh",
+    "t2m",
+    "u10",
+    "v10",
+    "ventilation_coefficient",
+    "weekday"
+  ],
+  "episode_checks": {
+    "diwali_burning_minus_december_reference": -0.0125,
+    "rush_traffic_minus_midday": 0.0434,
+    "note": "These contrasts are confounded and are only sanity checks, not source ground truth."
+  },
+  "structural_pass": false,
+  "response_pass": false,
+  "independent_source_validation": false,
+  "approved_for_display": false
+}

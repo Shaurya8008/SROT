@@ -17,7 +17,7 @@ SOURCES = ["Traffic", "Dust", "Burning", "Industry", "Regional smoke"]
 SOURCE_FEATURE_GROUPS = {
     "Traffic": ["road_len_km_total", "road_density_km_per_km2", "no2", "co"],
     "Dust": ["n_construction", "dist_industrial_km", "pm10", "wind_speed"],
-    "Burning": ["upwind_fire_50km", "upwind_fire_100km", "upwind_frp_sum_200km", "co"],
+    "Burning": ["upwind_fire_50km", "co"],
     "Industry": ["dist_industrial_km", "so2", "no2"],
     "Regional smoke": ["upwind_fire_100km", "upwind_fire_200km", "upwind_frp_sum_200km"],
 }
@@ -73,10 +73,12 @@ def fingerprint_shares(row: pd.Series) -> dict[str, float]:
     pm25 = float(row.get("pm25", 0) or 0)
     if pm25 and pm10 / pm25 > 1.8:
         shares["Dust"] += 0.2
-    # burning: upwind fires
-    if float(row.get("upwind_fire_200km", 0) or 0) > 0:
+    # burning: local fires within 50 km or elevated CO
+    if float(row.get("upwind_fire_50km", 0) or 0) > 0 or co > 2.0:
         shares["Burning"] += 0.15
-        shares["Regional smoke"] += 0.15
+    # regional smoke: broader upwind fire detections / high FRP
+    if float(row.get("upwind_fire_200km", 0) or 0) > 0 or float(row.get("upwind_frp_sum_200km", 0) or 0) > 40.0:
+        shares["Regional smoke"] += 0.20
     # industry: SO2
     if float(row.get("so2", 0) or 0) > 20:
         shares["Industry"] += 0.15

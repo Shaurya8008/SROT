@@ -1,0 +1,33 @@
+{
+  "method": "Same-hour inverse-distance weighting, target station excluded",
+  "station_hours": 113018,
+  "stations": 32,
+  "pooled_mae_ug_m3": 38.67,
+  "distance_to_nearest_other_reporting_monitor": {
+    "0\u20132 km": {
+      "station_hours": 34773,
+      "stations": 10,
+      "mae_ug_m3": 44.84,
+      "p90_absolute_error_ug_m3": 103.28
+    },
+    "2\u20135 km": {
+      "station_hours": 50128,
+      "stations": 24,
+      "mae_ug_m3": 33.2,
+      "p90_absolute_error_ug_m3": 75.87
+    },
+    "5\u201310 km": {
+      "station_hours": 28083,
+      "stations": 19,
+      "mae_ug_m3": 40.78,
+      "p90_absolute_error_ug_m3": 94.97
+    },
+    ">10 km": {
+      "station_hours": 34,
+      "stations": 5,
+      "mae_ug_m3": 48.56,
+      "p90_absolute_error_ug_m3": 123.48
+    }
+  },
+  "limitation": "These are station-site errors, not calibrated prediction intervals for unmonitored wards."
+}

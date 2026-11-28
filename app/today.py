@@ -1,5 +1,7 @@
 """Show the Delhi government's reported AQI and station freshness."""
 
+from html import escape
+
 import pandas as pd
 import streamlit as st
 
@@ -178,12 +180,18 @@ def hotspot_review(stations):
     for row in hotspots.head(3).itertuples(index=False):
         with st.container(border=True):
             category = "Severe" if row.aqi >= 401 else "Very Poor"
+            banner_cls = "hotspot-banner hotspot-banner--severe" if row.aqi >= 401 else "hotspot-banner"
             pollutant = (
                 row.predominant_pollutant
                 if pd.notna(row.predominant_pollutant) and row.predominant_pollutant
                 else "unavailable"
             )
-            st.markdown(f"**{row.station_name} · AQI {row.aqi:.0f} · {category}**")
+            st.html(
+                f'<div class="{banner_cls}">'
+                f'<span class="hotspot-banner__title">{escape(str(row.station_name))}</span>'
+                f'<span class="hotspot-banner__pill">AQI {row.aqi:.0f} · {escape(category)}</span>'
+                f"</div>"
+            )
             st.caption(
                 f"Reported {format_stamp(row.updated)} · Lead pollutant: {pollutant} · Source: unconfirmed"
             )

@@ -1,0 +1,11 @@
+{
+  "forecast": "At 12:00 IST, carry each valid station AQI forward exactly 24 hours",
+  "test_start_utc": "2026-02-01",
+  "test_station_days": 1048,
+  "test_days": 28,
+  "stations": 39,
+  "mae_aqi_points": 44.64,
+  "category_accuracy": 0.6345,
+  "severe_observed_days": 147,
+  "severe_mae_aqi_points": 65.54
+}
